@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.0 — Part 4: Candy Pop design
+- New bright theme across every screen.
+- Game dashboard: level badge, big Play button (continues the campaign), Daily Challenge and six mode tiles.
+- New colour icons for modes, navigation, power-ups, coins and locks.
+- Campaign levels as candy buttons with stars.
+- Removed marketing and filler text.
+
 ## 2.1.0 — Part 3: icons and Android build
 - New logo, web install icons and Android launcher icons.
 - The APK build copies `web/` automatically.
