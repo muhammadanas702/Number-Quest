@@ -79,3 +79,9 @@ It has **no INTERNET permission** in its manifest.
   update and the old app must be uninstalled first.
 - No APK (`.apk` / `.aab`) is committed either — build it from source.
 - No API keys, tokens or passwords are stored in this repo.
+
+## Development workflow
+
+GitHub is the source of truth: code goes to GitHub first, version
+control lives on GitHub, and every deploy (web or APK) is built from
+the code already on GitHub. See `WORKFLOW.md` for the full rule.
