@@ -36,7 +36,7 @@ h1,h2,h3,h4{font-family:var(--font-display);text-wrap:balance;margin:0}
 @media(min-width:600px){.app{padding:20px 20px 12px}}
 /* HUD */
 .hud{position:sticky;top:10px;z-index:30;display:flex;align-items:center;gap:10px;margin-bottom:14px;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:9px 11px;box-shadow:var(--shadow2)}
-.hud .logo{width:44px;height:44px;border-radius:12px;border:2px solid var(--amber);flex-shrink:0;background:#0f2a3e;color:var(--amber2);display:grid;place-items:center;font:800 22px var(--font-num)}
+.hud .logo{width:44px;height:44px;border-radius:12px;border:2px solid var(--amber);flex-shrink:0;background:#0f2a3e}
 .hud-mid{flex:1;min-width:0}
 .hud-mid .name{font-family:var(--font-display);font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rank-line{display:flex;align-items:center;gap:7px;margin-top:3px}
@@ -302,7 +302,7 @@ body.playing .toast{bottom:auto;top:60px}
 <div class="app">
   <!-- HUD — clean: logo, rank, coins, streak only -->
   <div class="hud">
-    <div class="logo" aria-hidden="true">?</div>
+    <img class="logo" src="assets/logo.png" alt="">
     <div class="hud-mid">
       <div class="name">Number Quest</div>
       <div class="rank-line"><span class="rank-badge" id="rankBadge">NOVICE • LVL 1</span><div class="xp-track"><div class="xp-fill" id="xpFill" style="width:0%"></div></div><span class="xp-text" id="xpText">0/100</span></div>
@@ -439,7 +439,7 @@ body.playing .toast{bottom:auto;top:60px}
 
   <!-- SETTINGS — cleaned, essentials only -->
   <section class="screen" id="screen-settings">
-    <div class="sec-head" style="margin-top:2px"><h2><svg class="icn" aria-hidden="true"><use href="#i-settings"/></svg> Settings</h2><span>v2.0 Advanced</span></div>
+    <div class="sec-head" style="margin-top:2px"><h2><svg class="icn" aria-hidden="true"><use href="#i-settings"/></svg> Settings</h2><span>v2.1</span></div>
     <div class="set-card">
       <div class="set-row"><span class="si"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-volume"/></svg></span><div><b>Sound</b><p>Taps, wins &amp; cues</p></div><button class="switch on" id="swSound" aria-label="Toggle sound"></button></div>
       <div class="set-row"><span class="si"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-phone"/></svg></span><div><b>Vibration</b><p>Haptics on guesses</p></div><button class="switch on" id="swVibrate" aria-label="Toggle vibration"></button></div>
@@ -457,7 +457,7 @@ body.playing .toast{bottom:auto;top:60px}
     <button class="list-btn" id="importBtn"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-upload"/></svg> Restore Save File</span><span>›</span></button>
     <input type="file" id="importFile" accept="application/json,.json" style="display:none">
     <button class="list-btn" id="resetAllBtn" style="color:#dc2626"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-trash"/></svg> Reset All Progress</span><span>›</span></button>
-    <p class="footer-note">Number Quest Advanced v2.0 • Made for Muhammad Anas<br>Save file holds coins, XP, ranks, campaign stars &amp; scores.</p>
+    <p class="footer-note">Number Quest v2.1 • Made for Muhammad Anas<br>Save file holds coins, XP, ranks, campaign stars &amp; scores.</p>
   </section>
 </div>
 

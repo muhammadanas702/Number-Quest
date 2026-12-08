@@ -3,7 +3,7 @@
 An advanced number-guessing game with 6 modes, a 20-level campaign across
 3 worlds, coins, XP, ranks, power-ups and achievements.
 
-**Version: Advanced v2.0**
+**Version: 2.1.0**
 
 ## Modes
 
@@ -33,42 +33,30 @@ Progress can be backed up from inside the game with **Download Save File**
 and restored with **Restore Save File**. The game auto-saves on the device, not to a
 server.
 
-> Note: `web/assets/` only contains `manifest.webmanifest` in this repo.
-> The PNG icons (`logo.png`, `icon-192.png`, `icon-512.png`,
-> `icon-maskable-512.png`, `apple-touch-icon.png`) are binary files and
-> were not included in the initial push — add them to `web/assets/`
-> via the GitHub web upload if you want the logo and install icons back.
-
 ## Build the Android app
 
 `android/` is a standalone WebView wrapper — no remote URL is ever loaded,
 so the app works fully offline and never shows a browser address bar.
 It has **no INTERNET permission** in its manifest.
 
-1. Copy the game into the wrapper before building:
+The build copies `web/` into the APK by itself, so there is nothing to copy by hand.
 
-   ```bash
-   cp web/index.html android/app/src/main/assets/index.html
-   mkdir -p android/app/src/main/assets/assets
-   cp web/assets/manifest.webmanifest android/app/src/main/assets/assets/
-   # also copy web/assets/*.png into android/app/src/main/assets/assets/
-   ```
+**Easiest: GitHub Actions.** Open the repo's **Actions** tab, pick the latest
+**Build APK** run and download the `number-quest-apk` artifact.
 
-2. Add launcher icons under `android/app/src/main/res/mipmap-*/`
-   (`ic_launcher.png` and `ic_launcher_round.png`).
+- Without signing secrets the artifact holds a **debug APK**, for testing only.
+- For a signed release APK, add these repository secrets: `KEYSTORE_BASE64`
+  (the keystore file, base64 encoded), `KEYSTORE_PASSWORD`, `KEY_ALIAS`,
+  `KEY_PASSWORD`.
 
-3. Build with Android Studio or Gradle 8.2, JDK 17, Android SDK 34
-   (`compileSdk 34`, `minSdk 24`, `targetSdk 34`):
+**Locally:** Gradle 8.2, JDK 17 and Android SDK 34:
 
-   ```bash
-   cd android
-   ./gradlew assembleRelease \
-     -PstoreFile=/path/to/numberquest-release.keystore \
-     -PstorePass=... -PkeyAlias=numberquest -PkeyPass=...
-   ```
+```bash
+cd android
+gradle assembleDebug
+```
 
-   Package ID: `ai.muse.numberquest.twa`
-   Version: **2.0.0** (versionCode 3)
+Package ID: `ai.muse.numberquest.twa` — Version **2.1.0** (versionCode 4)
 
 ## Security — read this
 
