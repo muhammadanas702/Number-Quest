@@ -489,8 +489,9 @@ body{background:linear-gradient(180deg,#7fd8ff 0,#c9f1ff 45%,#fff3d6 100%) fixed
     <button class="list-btn" id="exportBtn"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-download"/></svg> Download Save File</span><span>›</span></button>
     <button class="list-btn" id="importBtn"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-upload"/></svg> Restore Save File</span><span>›</span></button>
     <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+    <button class="list-btn" id="updateCheckBtn" style="display:none"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> Check for updates</span><span>›</span></button>
     <button class="list-btn" id="resetAllBtn" style="color:#dc2626"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-trash"/></svg> Reset All Progress</span><span>›</span></button>
-    <p class="footer-note">Number Quest v2.2</p>
+    <p class="footer-note">Number Quest v2.3</p>
   </section>
 </div>
 
@@ -544,6 +545,13 @@ body{background:linear-gradient(180deg,#7fd8ff 0,#c9f1ff 45%,#fff3d6 100%) fixed
       <button class="chip-sel" data-diff="expert">Expert 1–1000</button>
     </div>
   <button class="btn btn-outline" id="modeCloseBtn">Close</button>
+</div></div>
+
+<div class="overlay" id="updateOverlay"><div class="sheet">
+  <div class="sheet-badge"><svg width="46" height="46" aria-hidden="true"><use href="#a-gift"/></svg></div>
+  <h2>Update available!</h2><p class="sub" id="updText"></p>
+  <button class="btn btn-teal" id="updBtn">Update now</button>
+  <button class="btn btn-outline" id="updLaterBtn">Later</button>
 </div></div>
 
 <div class="toast" id="toast"></div>
@@ -954,6 +962,13 @@ window.nqBack=function(){
   return false;
 };
 if(window.AndroidSave)$("installBtn2").style.display="none";
+/* In-app update (Android app only) */
+window.nqUpdate=function(v){$("updText").textContent="Version "+v+" is ready. Your progress stays safe.";$("updateOverlay").classList.add("show");};
+window.nqUpdateStatus=function(m){if($("updateOverlay").classList.contains("show"))$("updText").textContent=m;else toast(m);};
+$("updBtn").addEventListener("click",function(){persist();window.AndroidUpdate.install();});
+$("updLaterBtn").addEventListener("click",function(){$("updateOverlay").classList.remove("show");});
+$("updateCheckBtn").addEventListener("click",function(){toast("Checking…");window.AndroidUpdate.check(true);});
+if(window.AndroidUpdate)$("updateCheckBtn").style.display="flex";
 /* Init */
 loadSaved(); updateHUD(); renderHome(); renderLevels(); syncSettingsUI(); newGame();
 </script>

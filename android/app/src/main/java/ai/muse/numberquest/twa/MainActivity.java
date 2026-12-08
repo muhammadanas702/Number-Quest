@@ -34,6 +34,7 @@ import java.io.OutputStream;
 public class MainActivity extends Activity {
 
     private WebView webView;
+    private Updater updater;
     private ValueCallback<Uri[]> fileChooserCallback;
     private static final int FILE_CHOOSER_REQUEST = 1001;
 
@@ -65,7 +66,15 @@ public class MainActivity extends Activity {
         // Bridge used to save the game's blob downloads (Save File) into Downloads.
         webView.addJavascriptInterface(new SaveBridge(), "AndroidSave");
 
+        updater = new Updater(this, webView);
+        webView.addJavascriptInterface(updater, "AndroidUpdate");
+
         webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                updater.check(false);
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String url = request.getUrl().toString();
@@ -149,6 +158,12 @@ public class MainActivity extends Activity {
         webView.evaluateJavascript("window.nqBack ? window.nqBack() : false", handled -> {
             if (!"true".equals(handled)) finish();
         });
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (Updater.ACTION_STATUS.equals(intent.getAction())) updater.onStatus(intent);
     }
 
     @Override
