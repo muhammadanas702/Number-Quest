@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="Number Quest Advanced — 6 modes including Reverse & Survival, Smart Coach, combo streaks, 20-level campaign and ranks.">
-<meta name="theme-color" content="#0b0a1f">
+<meta name="theme-color" content="#7fd8ff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,10 +14,13 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <title>Number Quest — Advanced</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Outfit:wght@600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Fredoka";font-weight:600;font-display:swap;src:url(assets/fonts/fredoka-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-weight:700;font-display:swap;src:url(assets/fonts/fredoka-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:500;font-display:swap;src:url(assets/fonts/poppins-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:600;font-display:swap;src:url(assets/fonts/poppins-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:700;font-display:swap;src:url(assets/fonts/poppins-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:800;font-display:swap;src:url(assets/fonts/poppins-latin-800-normal.woff2) format("woff2")}
 :root{color-scheme:dark;
   --bg:#0b0a1f; --surface:#17163a; --surface2:#1f1d4a; --surface3:#171640;
   --ink:#f4f3ff; --ink2:#dcdaf5; --muted:#a5a2cf; --muted2:#74719e; --line:#2d2b60; --line2:#403d80;
@@ -251,6 +254,52 @@ body.playing .toast{bottom:auto;top:60px}
 .sheet-badge{width:70px;height:70px;margin:0 auto;border-radius:50%;background:var(--amber-soft);color:#d97706;display:grid;place-items:center;border:1px solid #6b4a12}
 .hearts{display:inline-flex;align-items:center;gap:2px}
 .heart-on{fill:#ef4444;stroke:#ef4444;width:15px;height:15px}.heart-off{fill:none;stroke:var(--muted);opacity:.45;width:15px;height:15px}
+/* ===== Candy Pop theme ===== */
+:root{color-scheme:light;--bg:#fff3d6;--surface:#fff;--surface2:#f3f0ff;--surface3:#e9f7ff;--ink:#2b2350;--ink2:#453b73;--muted:#6f688f;--muted2:#a19bbd;--line:#e5e0f5;--line2:#d3ccee;--teal:#2a9df4;--teal-d:#1668c7;--teal-soft:#dcefff;--amber-soft:#fff3c4;--green-soft:#dcfce7;--shadow:0 6px 0 rgba(43,35,80,.12),0 12px 28px rgba(43,35,80,.12);--shadow2:0 4px 0 rgba(43,35,80,.12);--font-body:"Poppins","Manrope",system-ui,sans-serif;--font-display:"Fredoka","Outfit",system-ui,sans-serif;--font-num:"Fredoka",system-ui,sans-serif}
+body{background:linear-gradient(180deg,#7fd8ff 0,#c9f1ff 45%,#fff3d6 100%) fixed #c9f1ff}
+.art{flex-shrink:0;display:block}
+.hud{border:0;border-radius:24px;background:#fff;box-shadow:var(--shadow2)}
+.ava{width:46px;height:46px;flex-shrink:0;border-radius:50%;background:linear-gradient(#ffe169,#f59e0b);border:3px solid #fff;box-shadow:0 0 0 2px #f59e0b;display:grid;place-items:center;font:700 20px var(--font-display);color:#5a3200}
+.hud-mid .name{margin-bottom:3px}.xp-track{position:relative;height:15px;background:var(--line)}.xp-fill{background:linear-gradient(#8ef05a,#35b81f)}.xp-text{position:absolute;inset:0;text-align:center;font-size:10px;line-height:15px;color:var(--ink)}
+.pill{background:var(--amber-soft);border:0;color:var(--ink);padding:6px 10px 6px 6px}
+#screen-home.active{display:flex;flex-direction:column;gap:12px;min-height:calc(100dvh - 214px)}
+.title{text-align:center;line-height:.95;font-family:var(--font-display);font-weight:700}.title span{display:block;font-size:34px;color:#2b2350;text-shadow:0 3px 0 #fff}.title em{display:block;font-style:normal;font-size:52px;color:#ffc61a;-webkit-text-stroke:6px #8a4b00;paint-order:stroke fill;filter:drop-shadow(0 4px 0 #0002)}
+.play-big{position:relative;overflow:hidden;border:3px solid #fff;border-radius:28px;padding:10px 10px 14px;background:linear-gradient(#9bf564,#2fb11a);box-shadow:0 7px 0 #1f7a0e;color:#fff;text-shadow:0 2px 0 #1f7a0e;animation:breathe 2.2s ease-in-out infinite}
+.play-big b{display:flex;justify-content:center;align-items:center;gap:8px;font:700 34px var(--font-display)}.play-big small{font-weight:700;font-size:13px}.play-big i{position:absolute;left:0;bottom:0;height:6px;background:#ffe169}
+.play-big:active,.mode-card:active{transform:translateY(4px);box-shadow:none}
+@keyframes breathe{50%{transform:scale(1.025)}}.no-anim .play-big{animation:none}@media(prefers-reduced-motion:reduce){.play-big{animation:none}}
+.daily{margin:0;background:#fff;border:0;border-radius:22px;padding:10px 12px}.daily b{font-size:16px}.daily button{background:linear-gradient(#ff7b93,#f0335a);color:#fff;font-size:15px;box-shadow:0 4px 0 #b81d40;padding:8px 18px}.daily button.done{background:#c9c5dd;box-shadow:none}
+.modes{flex:1;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(104px,1fr);gap:12px}
+.mode-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 4px;border:3px solid #ffffffb0;border-radius:24px;color:#fff;box-shadow:0 6px 0 var(--d);background:linear-gradient(var(--c),var(--d2))}
+.mode-card h3{font-size:15px;text-shadow:0 2px 0 var(--d)}
+.m-classic{--c:#ff8a65;--d2:#ee3b5f;--d:#b3203f}.m-timed{--c:#ffc233;--d2:#f77200;--d:#b34e00}.m-duel{--c:#5cb4ff;--d2:#2f57e0;--d:#1d389c}.m-zen{--c:#5ee68a;--d2:#12a05c;--d:#0b6b3d}.m-reverse{--c:#c18bff;--d2:#7432d9;--d:#4c1d95}.m-survival{--c:#ff7eab;--d2:#c41d55;--d:#85103a}
+.bottom-nav{background:#fff;border:0;border-radius:26px;box-shadow:0 6px 24px #2b235033}
+.nav-btn{justify-content:flex-end}.nav-btn.active{background:#fff0b3;color:#5a3200}.nav-btn.play .ni{background:linear-gradient(#9bf564,#2fb11a);color:#fff;border:4px solid #fff;box-shadow:0 5px 0 #1f7a0e}.nav-btn.play.active{background:transparent}
+.icon-btn,.mode-btn,.g-wallet{border:0;background:#fff;box-shadow:var(--shadow2);color:var(--ink)}
+.stage{background:#fff;border:0}.orb{background:radial-gradient(circle at 32% 28%,#8fd6ff,#2a9df4 60%,#1668c7);border:5px solid #fff;box-shadow:0 0 0 3px #ffc61a,0 8px 18px #1668c755}
+.fb-main.hot{color:#e11d48}.fb-main.warm{color:#d97706}.fb-main.cold{color:#0369a1}.fb-main.win{color:#15803d}
+.meta-pill{background:var(--surface2)}.range-track{background:#fff}.range-fill{background:linear-gradient(#8ef05a,#35b81f);box-shadow:none}.meter-track{background:#fff}
+.range-nums,.empty,#historyCount,#aiLog,#reverseHint{color:var(--ink2)}
+.chip{background:#fff}.chip.high{color:#be123c}.chip.low{color:#0369a1}.chip.correct{color:#166534}
+.coach{background:#fff;border:2px dashed #2a9df4}.coach button{background:var(--teal);color:#fff}
+.display{background:#fff;border:3px solid #fff;box-shadow:inset 0 3px 8px #2b235022}.display.has{border-color:#ffc61a}
+.power{background:#fff;border:0;box-shadow:var(--shadow2);display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px}.power span{display:flex;align-items:center;gap:3px;color:#a15c00}
+.pad-btn{background:#fff;border:0;box-shadow:0 4px 0 #b9b2de;color:var(--ink)}.pad-btn.util{background:#ffe0e6;box-shadow:0 4px 0 #eba3b2;color:#a3123a}
+#guessBtn,.btn-teal{background:linear-gradient(#9bf564,#2fb11a);color:#fff;box-shadow:0 5px 0 #1f7a0e;text-shadow:0 2px 0 #1f7a0e}
+.chip-sel.active{background:#ffc61a;border-color:#ffc61a;color:#4a2b00}
+.survival-bar{background:#ffe0e6;border:0;color:#a3123a}
+.sheet{background:#fffaf0;border-radius:30px 30px 0 0}.stars{font-size:46px;text-shadow:0 3px 0 #b36b00}.sheet-badge{background:#fff0b3;border:3px solid #ffc61a}
+.world-label{font:700 15px var(--font-display);color:#fff;background:linear-gradient(90deg,#7432d9,#2f57e0);border-radius:999px;padding:6px 14px;width:fit-content;margin-top:16px}
+.level-cell{border:3px solid #fff;border-radius:22px;background:linear-gradient(#5cb4ff,#2f6fe0);color:#fff;box-shadow:0 5px 0 #1d4399;font-size:24px;opacity:1}
+.level-cell small{color:#ffe169;font-size:13px}.level-cell small u{text-decoration:none;color:#ffffff66}
+.level-cell.done{background:linear-gradient(#7ee65a,#2fb11a);border-color:#fff;box-shadow:0 5px 0 #1f7a0e}.level-cell.locked{background:#e4e1f2;box-shadow:0 5px 0 #bcb7d6;opacity:1}.level-cell small.ln{color:#6f688f}
+.level-cell.current{outline:4px solid #ffc61a;background:linear-gradient(#ffc233,#f77200);box-shadow:0 5px 0 #b34e00}
+.rank-card{background:linear-gradient(135deg,#7432d9,#2f57e0);border:3px solid #fff}
+.stat-card,.ach,.lb,.set-card,.list-btn{border:0}.stat-card strong{color:var(--teal-d)}
+.ach{text-align:center}.ach .ai{width:52px;height:52px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:#e4e1f2;color:#8d88ad}.ach.unlocked{background:#fff7d1}.ach.unlocked .ai{background:linear-gradient(#ffe169,#f59e0b);color:#fff}
+.switch.on{background:#35b81f}
+@media(min-width:860px){.modes{grid-template-columns:repeat(6,1fr)}#screen-home.active{max-width:760px;margin:0 auto}}
+@media(max-height:700px){#screen-home.active{gap:8px;min-height:calc(100dvh - 222px)}.play-big{padding:6px 10px 10px}.play-big b{font-size:28px}.title span{font-size:24px}.title em{font-size:36px}.modes{grid-auto-rows:minmax(86px,1fr)}.power .art{display:none}}
 @media(max-width:380px){.app{padding:12px}.hero h1{font-size:26px}.quick-stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -297,59 +346,44 @@ body.playing .toast{bottom:auto;top:60px}
 <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 14V3"/><path d="m6.5 7.5 5.5-5.5 5.5 5.5"/><path d="M3.5 17.5v2A1.5 1.5 0 0 0 5 21h14a1.5 1.5 0 0 0 1.5-1.5v-2"/></symbol>
 <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/></symbol>
+<symbol id="a-target" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#fff"/><circle cx="24" cy="24" r="14" fill="#ff4d6d"/><circle cx="24" cy="24" r="8" fill="#fff"/><circle cx="24" cy="24" r="3.5" fill="#ff4d6d"/><path d="M26 22 41 7" stroke="#2b2350" stroke-width="3.5" stroke-linecap="round"/><path d="M36 5l2 6 6 2-5 3-6-2-2-5z" fill="#ffd23f"/></symbol>
+<symbol id="a-clock" viewBox="0 0 48 48"><rect x="20" y="2" width="8" height="8" rx="2" fill="#fff"/><circle cx="24" cy="27" r="19" fill="#fff"/><path d="M24 27V13a14 14 0 0 1 14 14z" fill="#ffb703"/><path d="M24 27l-7 6" stroke="#2b2350" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="27" r="3.5" fill="#2b2350"/></symbol>
+<symbol id="a-bot" viewBox="0 0 48 48"><path d="M24 13V6" stroke="#fff" stroke-width="4"/><circle cx="24" cy="5" r="4" fill="#ffd23f"/><rect x="2" y="21" width="7" height="12" rx="3" fill="#ffd23f"/><rect x="39" y="21" width="7" height="12" rx="3" fill="#ffd23f"/><rect x="7" y="12" width="34" height="30" rx="11" fill="#fff"/><circle cx="17" cy="25" r="5" fill="#2a52d9"/><circle cx="31" cy="25" r="5" fill="#2a52d9"/><circle cx="18.5" cy="23.5" r="1.8" fill="#fff"/><circle cx="32.5" cy="23.5" r="1.8" fill="#fff"/><path d="M17 34q7 5 14 0" stroke="#2b2350" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="a-leaf" viewBox="0 0 48 48"><path d="M7 40C5 17 20 5 43 6c2 23-11 37-32 33z" fill="#fff"/><path d="M7 44C16 30 26 22 36 14M18 31l-1-10M26 24h10" stroke="#0f9d58" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="a-swap" viewBox="0 0 48 48"><path d="M5 13h24V4l15 13-15 13v-9H5z" fill="#fff"/><path d="M43 32H21v-7L6 36l15 11v-7h22z" fill="#ffd23f"/></symbol>
+<symbol id="a-heart" viewBox="0 0 48 48"><path d="M24 44C-9 24 10-3 24 13 38-3 57 24 24 44z" fill="#fff"/><path d="M11 18q2-7 9-5" stroke="#ff6b9a" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="a-gift" viewBox="0 0 48 48"><rect x="7" y="21" width="34" height="23" rx="4" fill="#ff4d6d"/><rect x="4" y="13" width="40" height="11" rx="3" fill="#ff7b93"/><rect x="21" y="13" width="6" height="31" fill="#ffd23f"/><path d="M24 13C9 15 11-1 24 13 37-1 39 15 24 13z" fill="#ffd23f" stroke="#e59a00" stroke-width="1.5"/></symbol>
+<symbol id="a-coin" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#f29f05"/><circle cx="24" cy="23" r="17" fill="#ffd23f"/><path d="M24 11l3.6 7.4 8 1.1-5.8 5.7 1.4 8.1-7.2-3.9-7.2 3.9 1.4-8.1-5.8-5.7 8-1.1z" fill="#fff"/></symbol>
+<symbol id="a-flame" viewBox="0 0 48 48"><path d="M25 3c2 11 15 14 15 28a16 15 0 0 1-32 0c0-7 4-11 7-14 0 5 2 7 4 8-2-9 2-17 6-22z" fill="#ff6a2b"/><path d="M24 25c1 6 8 8 8 13a8 7 0 0 1-16 0c0-5 6-8 8-13z" fill="#ffd23f"/></symbol>
+<symbol id="a-home" viewBox="0 0 48 48"><path d="M9 21h30v22H9z" fill="#ffd9a0"/><path d="M3 23 24 5l21 18-3 4L24 12 6 27z" fill="#ff5d73"/><rect x="19" y="29" width="10" height="14" rx="2" fill="#7a4a24"/></symbol>
+<symbol id="a-map" viewBox="0 0 48 48"><path d="M4 10l13-5 14 5 13-5v33l-13 5-14-5-13 5z" fill="#8ee07a"/><path d="M17 5l14 5v33l-14-5z" fill="#c8f2a8"/><path d="M24 12a8 8 0 0 1 8 8c0 6-8 13-8 13s-8-7-8-13a8 8 0 0 1 8-8z" fill="#ff4d6d"/><circle cx="24" cy="20" r="3" fill="#fff"/></symbol>
+<symbol id="a-trophy" viewBox="0 0 48 48"><path d="M12 8H4c0 11 4 15 11 16M36 8h8c0 11-4 15-11 16" stroke="#f29f05" stroke-width="4" fill="none"/><path d="M12 4h24v14a12 13 0 0 1-24 0z" fill="#ffc524"/><path d="M21 29h6v9h-6z" fill="#f29f05"/><rect x="13" y="37" width="22" height="7" rx="2" fill="#7a4a24"/><path d="M18 9v9" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></symbol>
+<symbol id="a-gear" viewBox="0 0 48 48"><path d="M20 3h8l1 6 5 2 5-3 5 6-4 5 2 5 5 1v8l-6 1-2 4 3 5-6 5-5-4-4 2-1 5h-8l-1-6-5-2-5 3-5-6 4-5-2-4-5-1v-8l6-1 2-5-3-4 6-5 5 3 4-2z" fill="#8c9cc4"/><circle cx="24" cy="25" r="8" fill="#fff"/></symbol>
+<symbol id="a-lock" viewBox="0 0 48 48"><path d="M14 22v-6a10 10 0 0 1 20 0v6" stroke="#8d88ad" stroke-width="5" fill="none"/><rect x="9" y="21" width="30" height="23" rx="6" fill="#a9a4c8"/><circle cx="24" cy="31" r="4" fill="#fff"/><path d="M24 32v6" stroke="#fff" stroke-width="3"/></symbol>
+<symbol id="a-parity" viewBox="0 0 48 48"><circle cx="17" cy="24" r="14" fill="#4ea8ff"/><circle cx="31" cy="24" r="14" fill="#ff7b93" opacity=".9"/><path d="M11 24h12M31 18v12M25 24h12" stroke="#fff" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="a-narrow" viewBox="0 0 48 48"><circle cx="20" cy="20" r="15" fill="#bfe6ff" stroke="#2a52d9" stroke-width="5"/><path d="M31 31l12 12" stroke="#7a4a24" stroke-width="7" stroke-linecap="round"/></symbol>
+<symbol id="a-plus" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#35b81f"/><path d="M24 13v22M13 24h22" stroke="#fff" stroke-width="7" stroke-linecap="round"/></symbol>
+<symbol id="a-eye" viewBox="0 0 48 48"><path d="M2 24Q24-2 46 24 24 50 2 24z" fill="#fff" stroke="#6d28d9" stroke-width="4"/><circle cx="24" cy="24" r="9" fill="#6d28d9"/><circle cx="27" cy="21" r="3" fill="#fff"/></symbol>
 </defs></svg>
 
 <div class="app">
-  <!-- HUD — clean: logo, rank, coins, streak only -->
+  <!-- HUD -->
   <div class="hud">
-    <img class="logo" src="assets/logo.png" alt="">
+    <div class="ava" id="avaLvl">1</div>
     <div class="hud-mid">
-      <div class="name">Number Quest</div>
-      <div class="rank-line"><span class="rank-badge" id="rankBadge">NOVICE • LVL 1</span><div class="xp-track"><div class="xp-fill" id="xpFill" style="width:0%"></div></div><span class="xp-text" id="xpText">0/100</span></div>
+      <div class="name" id="rankBadge">Novice</div>
+      <div class="xp-track"><div class="xp-fill" id="xpFill" style="width:0%"></div><span class="xp-text" id="xpText">0/100</span></div>
     </div>
-    <div class="streak-pill" title="Win streak"><svg class="icn icn-sm" style="color:#f59e0b" aria-hidden="true"><use href="#i-flame"/></svg><span id="streakVal">0</span></div>
-    <div class="pill"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-coin"/></svg> <span id="coinVal">250</span></div>
+    <div class="pill" title="Win streak"><svg class="art " width="22" height="22" aria-hidden="true"><use href="#a-flame"/></svg><span id="streakVal">0</span></div>
+    <div class="pill"><svg class="art " width="22" height="22" aria-hidden="true"><use href="#a-coin"/></svg><span id="coinVal">250</span></div>
   </div>
 
   <!-- HOME -->
   <section class="screen active" id="screen-home">
-    <div class="hero">
-      <h1>Number <em>Quest</em> Advanced</h1>
-      <p>6 modes, Smart Coach, combo streaks &amp; a 20-level campaign across 3 worlds. Think sharper, guess smarter.</p>
-      <div class="hero-actions">
-        <button class="btn btn-amber" data-goto="game" data-mode="classic"><svg class="icn" aria-hidden="true"><use href="#i-play"/></svg> Play Now</button>
-        <button class="btn btn-ghost" data-goto="levels"><svg class="icn" aria-hidden="true"><use href="#i-map"/></svg> Campaign</button>
-      </div>
-    </div>
-
-    <div class="daily">
-      <div style="color:var(--teal);display:grid;place-items:center"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-calendar"/></svg></div>
-      <div><b>Daily Challenge</b><p id="dailyText">Guess 1–200 in 7 tries. Reward: +80 coins.</p></div>
-      <button id="dailyBtn">Play</button>
-    </div>
-
-    <div class="sec-head"><h2>Game Modes</h2><span>6 ways to play</span></div>
-    <div class="modes">
-      <button class="mode-card" data-goto="game" data-mode="classic"><div class="ic" style="background:#ccfbf1;color:#0d9488"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-target"/></svg></div><h3>Classic</h3><p>Hints, range tracker &amp; hot/cold meter.</p><small>Learn &amp; master</small></button>
-      <button class="mode-card" data-goto="game" data-mode="timed"><div class="ic" style="background:#ffe4e6;color:#e11d48"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-clock"/></svg></div><h3>Timed Rush</h3><p>60 seconds. Fast guesses = bonus coins.</p><small>Speed test</small></button>
-      <button class="mode-card" data-goto="game" data-mode="duel"><div class="ic" style="background:#fef3c7;color:#d97706"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-bot"/></svg></div><h3>AI Duel</h3><p>Race the AI on the same secret number.</p><small>Beat the bot</small></button>
-      <button class="mode-card" data-goto="game" data-mode="zen"><div class="ic" style="background:#dbeafe;color:#0284c7"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-leaf"/></svg></div><h3>Zen</h3><p>Unlimited tries. Practice in peace.</p><small>No pressure</small></button>
-      <button class="mode-card" data-goto="game" data-mode="reverse"><div class="ic" style="background:#ede9fe;color:#6d28d9"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-swap"/></svg></div><h3>Reverse</h3><p>You pick the number — the AI has to find it. Fool it for longer to score more.</p><small>Mind games</small></button>
-      <button class="mode-card" data-goto="game" data-mode="survival"><div class="ic" style="background:#ffe4e6;color:#be123c"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Survival</h3><p>Endless chain, 3 lives. How many rounds can you clear?</p><small>Endless run</small></button>
-    </div>
-
-    <div class="quick-stats">
-      <div class="qs"><svg class="icn" aria-hidden="true"><use href="#i-play"/></svg><strong id="qsPlayed">0</strong><span>Played</span></div>
-      <div class="qs"><svg class="icn" aria-hidden="true"><use href="#i-trophy"/></svg><strong id="qsWon">0</strong><span>Won</span></div>
-      <div class="qs"><svg class="icn" aria-hidden="true"><use href="#i-flame"/></svg><strong id="qsStreak">0</strong><span>Streak</span></div>
-      <div class="qs"><svg class="icn" aria-hidden="true"><use href="#i-zap"/></svg><strong id="qsBest">—</strong><span>Best</span></div>
-    </div>
-
-    <div class="campaign-bar">
-      <div class="row"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-map"/></svg> Campaign Progress</span><span id="campText">0 / 20 levels</span></div>
-      <div class="track"><div class="fill" id="campFill" style="width:0%"></div></div>
-      <p id="campSub">Clear World 1 to unlock bigger ranges and harder worlds.</p>
-    </div>
+    <div class="title" aria-label="Number Quest"><span>NUMBER</span><em>QUEST</em></div>
+    <button class="play-big" id="playBig"><b><svg class="icn icn-lg" aria-hidden="true"><use href="#i-play"/></svg>PLAY</b><small id="playSub">Level 1 · World 1</small><i id="campFill"></i></button>
+    <div class="daily"><svg class="art " width="48" height="48" aria-hidden="true"><use href="#a-gift"/></svg><div><b>Daily Challenge</b><p id="dailyText"></p></div><button id="dailyBtn">GO</button></div>
+    <div class="modes"><button class="mode-card m-classic" data-goto="game" data-mode="classic"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-target"/></svg><h3>Classic</h3></button><button class="mode-card m-timed" data-goto="game" data-mode="timed"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-clock"/></svg><h3>Rush</h3></button><button class="mode-card m-duel" data-goto="game" data-mode="duel"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-bot"/></svg><h3>AI Duel</h3></button><button class="mode-card m-zen" data-goto="game" data-mode="zen"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-leaf"/></svg><h3>Zen</h3></button><button class="mode-card m-reverse" data-goto="game" data-mode="reverse"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-swap"/></svg><h3>Reverse</h3></button><button class="mode-card m-survival" data-goto="game" data-mode="survival"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-heart"/></svg><h3>Survival</h3></button></div>
   </section>
 
   <!-- GAME -->
@@ -390,10 +424,10 @@ body.playing .toast{bottom:auto;top:60px}
       </div>
       <p id="reverseHint" style="display:none;margin:8px 18px 0;font-size:12.5px;color:var(--muted);font-weight:600;text-align:center;line-height:1.5">Answer honestly: is your secret Higher or Lower than the AI's guess?</p>
       <div class="powers" id="powersRow">
-        <button class="power" id="powParity"><b>Parity</b><span>15 coins</span></button>
-        <button class="power" id="powNarrow"><b>Narrow</b><span>30 coins</span></button>
-        <button class="power" id="powTry"><b>+1 Try</b><span>40 coins</span></button>
-        <button class="power" id="powReveal"><b>Reveal</b><span>60 coins</span></button>
+        <button class="power" id="powParity"><svg class="art " width="26" height="26" aria-hidden="true"><use href="#a-parity"/></svg><b>Parity</b><span><svg class="art " width="12" height="12" aria-hidden="true"><use href="#a-coin"/></svg>15</span></button>
+        <button class="power" id="powNarrow"><svg class="art " width="26" height="26" aria-hidden="true"><use href="#a-narrow"/></svg><b>Narrow</b><span><svg class="art " width="12" height="12" aria-hidden="true"><use href="#a-coin"/></svg>30</span></button>
+        <button class="power" id="powTry"><svg class="art " width="26" height="26" aria-hidden="true"><use href="#a-plus"/></svg><b>+1 Try</b><span><svg class="art " width="12" height="12" aria-hidden="true"><use href="#a-coin"/></svg>40</span></button>
+        <button class="power" id="powReveal"><svg class="art " width="26" height="26" aria-hidden="true"><use href="#a-eye"/></svg><b>Reveal</b><span><svg class="art " width="12" height="12" aria-hidden="true"><use href="#a-coin"/></svg>60</span></button>
       </div>
       <div class="pad-grid" id="padGrid">
           <button class="pad-btn" data-key="1">1</button><button class="pad-btn" data-key="2">2</button><button class="pad-btn" data-key="3">3</button>
@@ -407,8 +441,7 @@ body.playing .toast{bottom:auto;top:60px}
 
   <!-- LEVELS -->
   <section class="screen" id="screen-levels">
-    <div class="sec-head" style="margin-top:2px"><h2><svg class="icn" aria-hidden="true"><use href="#i-map"/></svg> Campaign</h2><span id="levelProgress">1 / 20 unlocked</span></div>
-    <p style="color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.55;margin:0 2px 4px">3 worlds, 20 levels. Fewer guesses = more stars. Win to unlock the next level.</p>
+    <div class="sec-head" style="margin-top:2px"><h2><svg class="art" width="28" height="28" aria-hidden="true"><use href="#a-map"/></svg> Campaign</h2><span id="levelProgress">1 / 20 unlocked</span></div>
     <div id="levelWrap"></div>
     <button class="list-btn" id="resetCampaignBtn"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> Reset campaign</span><span>›</span></button>
   </section>
@@ -422,33 +455,33 @@ body.playing .toast{bottom:auto;top:60px}
       <div class="track"><div class="fill" id="rankFill" style="width:0%"></div></div>
       <p style="margin-top:8px;font-size:12px" id="rankXpText">0 / 100 XP to next level</p>
     </div>
-    <div class="sec-head"><h2><svg class="icn" aria-hidden="true"><use href="#i-chart"/></svg> Stats</h2></div>
+    <div class="sec-head"><h2><svg class="art" width="28" height="28" aria-hidden="true"><use href="#a-trophy"/></svg> Stats</h2></div>
     <div class="stat-grid">
-      <div class="stat-card"><label>Score</label><strong id="stScore">0</strong><p>Total points</p></div>
-      <div class="stat-card"><label>Coins</label><strong id="stCoins">250</strong><p>For power-ups</p></div>
+      <div class="stat-card"><label>Score</label><strong id="stScore">0</strong></div>
+      <div class="stat-card"><label>Coins</label><strong id="stCoins">250</strong></div>
       <div class="stat-card"><label>Win Rate</label><strong id="stWinRate">—</strong><p id="stWinDetail">No games yet</p></div>
-      <div class="stat-card"><label>Best Streak</label><strong id="stBestStreak">0</strong><p>Wins in a row</p></div>
-      <div class="stat-card"><label>Avg. Guesses</label><strong id="stAvg">—</strong><p>Per win</p></div>
-      <div class="stat-card"><label>Survival</label><strong id="stSurvival">0</strong><p>Best rounds</p></div>
+      <div class="stat-card"><label>Best Streak</label><strong id="stBestStreak">0</strong></div>
+      <div class="stat-card"><label>Avg. Guesses</label><strong id="stAvg">—</strong></div>
+      <div class="stat-card"><label>Survival</label><strong id="stSurvival">0</strong></div>
     </div>
-    <div class="sec-head"><h2><svg class="icn" aria-hidden="true"><use href="#i-trophy"/></svg> Top Scores</h2><span>Your best games</span></div>
+    <div class="sec-head"><h2><svg class="art" width="28" height="28" aria-hidden="true"><use href="#a-coin"/></svg> Top Scores</h2></div>
     <div class="lb" id="leaderboard"><div class="lb-row"><span class="rank">–</span><span>No scores yet — win a game to appear here.</span></div></div>
-    <div class="sec-head"><h2><svg class="icn" aria-hidden="true"><use href="#i-award"/></svg> Achievements</h2><span id="achCount">0 / 12</span></div>
+    <div class="sec-head"><h2><svg class="art" width="28" height="28" aria-hidden="true"><use href="#a-target"/></svg> Achievements</h2><span id="achCount">0 / 12</span></div>
     <div class="ach-grid" id="achGrid"></div>
   </section>
 
   <!-- SETTINGS — cleaned, essentials only -->
   <section class="screen" id="screen-settings">
-    <div class="sec-head" style="margin-top:2px"><h2><svg class="icn" aria-hidden="true"><use href="#i-settings"/></svg> Settings</h2><span>v2.1</span></div>
+    <div class="sec-head" style="margin-top:2px"><h2><svg class="art" width="28" height="28" aria-hidden="true"><use href="#a-gear"/></svg> Settings</h2></div>
     <div class="set-card">
-      <div class="set-row"><span class="si"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-volume"/></svg></span><div><b>Sound</b><p>Taps, wins &amp; cues</p></div><button class="switch on" id="swSound" aria-label="Toggle sound"></button></div>
-      <div class="set-row"><span class="si"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-phone"/></svg></span><div><b>Vibration</b><p>Haptics on guesses</p></div><button class="switch on" id="swVibrate" aria-label="Toggle vibration"></button></div>
-      <div class="set-row"><span class="si"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-sparkle"/></svg></span><div><b>Animations &amp; Confetti</b><p>Orb pulse &amp; win celebration</p></div><button class="switch on" id="swAnim" aria-label="Toggle animations"></button></div>
-      <div class="set-row"><span class="si"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Smart Coach</b><p>Shows the optimal next guess &amp; why</p></div><button class="switch on" id="swCoach" aria-label="Toggle coach"></button></div>
+      <div class="set-row"><span class="si"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-volume"/></svg></span><div><b>Sound</b></div><button class="switch on" id="swSound" aria-label="Toggle sound"></button></div>
+      <div class="set-row"><span class="si"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-phone"/></svg></span><div><b>Vibration</b></div><button class="switch on" id="swVibrate" aria-label="Toggle vibration"></button></div>
+      <div class="set-row"><span class="si"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-sparkle"/></svg></span><div><b>Animations &amp; Confetti</b></div><button class="switch on" id="swAnim" aria-label="Toggle animations"></button></div>
+      <div class="set-row"><span class="si"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Smart Coach</b></div><button class="switch on" id="swCoach" aria-label="Toggle coach"></button></div>
     </div>
 
     <div class="sec-head"><h2>Help</h2></div>
-    <button class="list-btn" id="howBtn"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-help"/></svg> How to Play — all 6 modes</span><span>›</span></button>
+    <button class="list-btn" id="howBtn"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-help"/></svg> How to Play</span><span>›</span></button>
     <button class="list-btn" id="strategyBtn"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-book"/></svg> Pro Strategy Guide</span><span>›</span></button>
 
     <div class="sec-head"><h2>App &amp; Data</h2></div>
@@ -457,16 +490,12 @@ body.playing .toast{bottom:auto;top:60px}
     <button class="list-btn" id="importBtn"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-upload"/></svg> Restore Save File</span><span>›</span></button>
     <input type="file" id="importFile" accept="application/json,.json" style="display:none">
     <button class="list-btn" id="resetAllBtn" style="color:#dc2626"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-trash"/></svg> Reset All Progress</span><span>›</span></button>
-    <p class="footer-note">Number Quest v2.1 • Made for Muhammad Anas<br>Save file holds coins, XP, ranks, campaign stars &amp; scores.</p>
+    <p class="footer-note">Number Quest v2.2</p>
   </section>
 </div>
 
 <nav class="bottom-nav">
-  <button class="nav-btn active" data-nav="home"><span class="ni"><svg class="icn" aria-hidden="true"><use href="#i-home"/></svg></span>Home</button>
-  <button class="nav-btn" data-nav="levels"><span class="ni"><svg class="icn" aria-hidden="true"><use href="#i-map"/></svg></span>Levels</button>
-  <button class="nav-btn play" data-nav="game"><span class="ni"><svg class="icn" aria-hidden="true"><use href="#i-play"/></svg></span>Play</button>
-  <button class="nav-btn" data-nav="stats"><span class="ni"><svg class="icn" aria-hidden="true"><use href="#i-chart"/></svg></span>Stats</button>
-  <button class="nav-btn" data-nav="settings"><span class="ni"><svg class="icn" aria-hidden="true"><use href="#i-settings"/></svg></span>More</button>
+  <button class="nav-btn active" data-nav="home"><span class="ni"><svg class="art " width="30" height="30" aria-hidden="true"><use href="#a-home"/></svg></span>Home</button><button class="nav-btn" data-nav="levels"><span class="ni"><svg class="art " width="30" height="30" aria-hidden="true"><use href="#a-map"/></svg></span>Map</button><button class="nav-btn play" data-nav="game"><span class="ni"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-play"/></svg></span>Play</button><button class="nav-btn" data-nav="stats"><span class="ni"><svg class="art " width="30" height="30" aria-hidden="true"><use href="#a-trophy"/></svg></span>Awards</button><button class="nav-btn" data-nav="settings"><span class="ni"><svg class="art " width="30" height="30" aria-hidden="true"><use href="#a-gear"/></svg></span>Settings</button>
 </nav>
 
 <div class="overlay" id="resultOverlay"><div class="sheet">
@@ -573,7 +602,7 @@ function applySave(data){
 function addScore(e){scores.push(e);scores.sort(function(a,b){return b.pts-a.pts});scores.length=Math.min(scores.length,20);}
 function later(fn,ms){G.pending=setTimeout(fn,ms);}
 function showResult(ms){later(function(){$("resultOverlay").classList.add("show");},ms);}
-function renderDaily(){var done=meta.dailyDate===today();$("dailyBtn").textContent=done?"Done ✓":"Play";$("dailyText").textContent=done?"Today's challenge is used. Come back tomorrow.":"Guess 1–200 in 8 tries. One attempt a day. Reward: +80 coins.";}
+function renderDaily(){var done=meta.dailyDate===today();$("dailyBtn").textContent=done?"DONE":"GO";$("dailyBtn").classList.toggle("done",done);$("dailyText").textContent=done?"Come back tomorrow":"Win +80 coins";}
 function $(id){return document.getElementById(id)}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
 function beep(f,d,type){if(!settings.sound)return;try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.12,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+(d||.12));o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+(d||.12));}catch(e){}}
@@ -590,19 +619,17 @@ function showScreen(name){
 }
 function xpNeeded(){return player.level*100;}
 function addXP(n){player.xp+=n;while(player.xp>=xpNeeded()){player.xp-=xpNeeded();player.level++;toast("Level Up! "+rankFor(player.level).name+" — Level "+player.level);beep(880,.15);setTimeout(function(){beep(1180,.2)},140);}updateHUD();}
-function updateHUD(){ $("coinVal").textContent=player.coins; $("gameCoins").textContent=player.coins; $("streakVal").textContent=player.streak; var need=xpNeeded(); $("xpFill").style.width=Math.round(player.xp/need*100)+"%"; $("xpText").textContent=player.xp+"/"+need; $("rankBadge").textContent=rankFor(player.level).name.toUpperCase()+" • LVL "+player.level; updateComboBadge(); persist(); }
+function updateHUD(){ $("coinVal").textContent=player.coins; $("gameCoins").textContent=player.coins; $("streakVal").textContent=player.streak; var need=xpNeeded(); $("xpFill").style.width=Math.round(player.xp/need*100)+"%"; $("xpText").textContent=player.xp+"/"+need; $("rankBadge").textContent=rankFor(player.level).name; $("avaLvl").textContent=player.level; updateComboBadge(); persist(); }
 function updateComboBadge(){ var m=comboMult(); var b=$("comboBadge"); if(m>1&&!G.over){ b.textContent="COMBO ×"+m+" — "+player.streak+" win streak bonus"; b.classList.add("show"); } else b.classList.remove("show"); }
-function renderHome(){ $("qsPlayed").textContent=player.played; $("qsWon").textContent=player.won; $("qsStreak").textContent=player.streak; $("qsBest").textContent=player.fastest?player.fastest:"—";
-  var done=Object.keys(campaign.stars).length; $("campText").textContent=done+" / 20 levels"; $("campFill").style.width=(done/20*100)+"%";
-  $("campSub").textContent=done>=20?"Campaign complete — replay levels for ★★★!":(done>=14?"World 3: Expert ranges up to 1–2000.":done>=7?"World 2 unlocked — ranges up to 1–400.":"Clear World 1 (levels 1–7) to unlock bigger ranges."); renderDaily(); persist(); }
+function renderHome(){ var n=campaign.unlocked, done=Object.keys(campaign.stars).length; $("playSub").textContent=done>=20?"All 20 levels cleared!":"Level "+n+" · World "+worldOf(n); $("campFill").style.width=(done/20*100)+"%"; renderDaily(); persist(); }
 function levelConfig(n){var max=[30,40,50,60,75,90,100,120,150,180,200,250,300,400,500,600,750,1000,1500,2000][n-1];var tries=Math.max(need(max),max<=100?8:(max<=300?9:10));return {min:1,max:max,tries:tries};}
 function worldOf(n){ return n<=7?1:(n<=14?2:3); }
 function renderLevels(){
-  var worlds=[{n:1,label:"World 1 — Warm-Up • 1–100",from:1,to:7},{n:2,label:"World 2 — Hunter • 1–400",from:8,to:14},{n:3,label:"World 3 — Expert • 1–2000",from:15,to:20}];
+  var worlds=[{n:1,label:"Warm-Up",from:1,to:7},{n:2,label:"Hunter",from:8,to:14},{n:3,label:"Expert",from:15,to:20}];
   var html="";
   worlds.forEach(function(w){ html+='<div class="world-label">'+w.label+'</div><div class="level-grid">';
     for(var i=w.from;i<=w.to;i++){ var locked=i>campaign.unlocked; var st=campaign.stars[i]||0; var stars=st?("★".repeat(st)+"☆".repeat(3-st)):(locked?"🔒 locked":"☆☆☆"); if(locked) stars="Locked"; else if(!st) stars="☆☆☆";
-      html+='<button class="level-cell '+(locked?"locked":"")+(campaign.stars[i]?" done":"")+(i===campaign.unlocked&&!campaign.stars[i]?" current":"")+'" data-level="'+i+'" '+(locked?"disabled":"")+'><span>'+i+'</span><small>'+(locked?"Locked":("★".repeat(st)+"☆".repeat(3-st)))+'</small><small>1–'+levelConfig(i).max+'</small></button>'; }
+      html+='<button class="level-cell '+(locked?"locked":"")+(st?" done":"")+(i===campaign.unlocked&&!st?" current":"")+'" data-level="'+i+'" aria-label="Level '+i+', 1 to '+levelConfig(i).max+(locked?", locked":"")+'" '+(locked?"disabled":"")+'>'+(locked?'<svg width="24" height="24" aria-hidden="true"><use href="#a-lock"/></svg><small class="ln">'+i+'</small>':'<span>'+i+'</span><small>'+"★".repeat(st)+"<u>"+"★".repeat(3-st)+"</u></small>")+'</button>'; }
     html+='</div>'; });
   $("levelWrap").innerHTML=html; $("levelProgress").textContent=Math.min(20,campaign.unlocked)+" / 20 unlocked";
   document.querySelectorAll(".level-cell").forEach(function(c){c.addEventListener("click",function(){startCampaign(parseInt(c.getAttribute("data-level"),10));});});
@@ -883,6 +910,7 @@ $("gameHomeBtn").addEventListener("click",function(){showScreen("home");});
 $("modeBtn").addEventListener("click",function(){$("modeOverlay").classList.add("show");});
 $("modeCloseBtn").addEventListener("click",function(){$("modeOverlay").classList.remove("show");});
 document.querySelectorAll("#modeOverlay .chip-sel").forEach(function(b){b.addEventListener("click",function(){$("modeOverlay").classList.remove("show");});});
+$("playBig").addEventListener("click",function(){startCampaign(campaign.unlocked);beep(660,.08);});
 /* Settings */
 function bindSwitch(id,key,after){$(id).addEventListener("click",function(){settings[key]=!settings[key];syncSettingsUI();if(after)after();});}
 function syncSettingsUI(){
