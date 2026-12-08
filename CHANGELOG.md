@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — Part 2: UI redesign
+- New dark arcade theme.
+- Play screen fits on one screen on phones (keypad and Guess always visible); two columns on desktop.
+- Mode and difficulty moved into a "Choose your game" sheet, opened from the mode name.
+- Restart, Give Up and Sound moved into the Pause sheet.
+- Reverse mode shows large Higher / Correct / Lower buttons instead of the keypad.
+- Compact mode cards and stats; campaign level rows fill the full width.
+
 ## Unreleased — Part 1: bug fixes and auto-save
 
 ### Progress
