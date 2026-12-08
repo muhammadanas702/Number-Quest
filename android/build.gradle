@@ -1,0 +1,4 @@
+// Top-level build file for Number Quest (standalone WebView wrapper, no remote URLs).
+plugins {
+    id 'com.android.application' version '8.2.2' apply false
+}

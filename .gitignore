@@ -1,0 +1,17 @@
+# Signing keys — never commit these
+*.keystore
+*.jks
+keystore-pass.txt
+*.apk
+*.aab
+
+# Android build outputs
+local.properties
+/build
+/app/build
+.gradle/
+*.iml
+
+# OS / editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ai.muse.numberquest.twa'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'ai.muse.numberquest.twa'
+        minSdk 24
+        targetSdk 34
+        versionCode 3
+        versionName '2.0.0'
+    }
+
+    signingConfigs {
+        release {
+            // Values are passed on the command line (-PstoreFile etc.),
+            // never stored in this file.
+            storeFile file(findProperty('storeFile') ?: 'numberquest-release.keystore')
+            storePassword findProperty('storePass')
+            keyAlias findProperty('keyAlias') ?: 'numberquest'
+            keyPassword findProperty('keyPass')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // No third-party dependencies: plain android.webkit.WebView only.
+}

@@ -1,0 +1,213 @@
+package ai.muse.numberquest.twa;
+
+import android.app.Activity;
+import android.content.ContentResolver;
+import android.content.ContentValues;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.util.Base64;
+import android.view.View;
+import android.webkit.DownloadListener;
+import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+
+import java.io.OutputStream;
+
+/**
+ * Number Quest — standalone wrapper.
+ * Loads the game from files bundled inside the APK (android_asset/index.html).
+ * No remote URL is ever loaded, so the app works offline and never shows
+ * a browser address bar or muse.ai.
+ */
+public class MainActivity extends Activity {
+
+    private WebView webView;
+    private ValueCallback<Uri[]> fileChooserCallback;
+    private static final int FILE_CHOOSER_REQUEST = 1001;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        // Full-screen, immersive.
+        getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                        | View.SYSTEM_UI_FLAG_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                        | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+
+        webView = new WebView(this);
+        setContentView(webView);
+
+        WebSettings s = webView.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);          // localStorage / sessionStorage
+        s.setDatabaseEnabled(true);
+        s.setAllowFileAccess(true);
+        s.setAllowContentAccess(true);
+        s.setAllowFileAccessFromFileURLs(true);
+        s.setAllowUniversalAccessFromFileURLs(true);
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        s.setMediaPlaybackRequiresUserGesture(false);
+
+        // Bridge used to save the game's blob downloads (Save File) into Downloads.
+        webView.addJavascriptInterface(new SaveBridge(), "AndroidSave");
+
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                String url = request.getUrl().toString();
+                // Stay inside the app for local files; block any remote navigation.
+                if (url.startsWith("file://") || url.startsWith("data:") || url.startsWith("blob:")) {
+                    return false;
+                }
+                return true;
+            }
+        });
+
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView w, ValueCallback<Uri[]> filePathCallback,
+                                             FileChooserParams params) {
+                if (fileChooserCallback != null) fileChooserCallback.onReceiveValue(null);
+                fileChooserCallback = filePathCallback;
+                Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("*/*");
+                startActivityForResult(Intent.createChooser(intent, "Choose save file"),
+                        FILE_CHOOSER_REQUEST);
+                return true;
+            }
+        });
+
+        webView.setDownloadListener(new DownloadListener() {
+            @Override
+            public void onDownloadStart(String url, String userAgent,
+                                        String contentDisposition, String mimetype,
+                                        long contentLength) {
+                String fileName = parseFileName(contentDisposition);
+                if (fileName == null) fileName = "number-quest-save.json";
+                if (url.startsWith("blob:")) {
+                    // WebView/DownloadManager cannot fetch blob: URLs directly.
+                    // Read the blob in-page and hand the data to the Java bridge.
+                    String js = "fetch('" + url + "').then(function(r){return r.blob();})"
+                            + ".then(function(b){var fr=new FileReader();"
+                            + "fr.onload=function(){AndroidSave.saveFile(fr.result,'"
+                            + fileName.replace("'", "") + "');};"
+                            + "fr.readAsDataURL(b);})"
+                            + ".catch(function(e){AndroidSave.saveFailed(String(e));});";
+                    webView.evaluateJavascript(js, null);
+                } else {
+                    Toast.makeText(MainActivity.this,
+                            "Download not supported for: " + url, Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+
+        if (savedInstanceState == null) {
+            webView.loadUrl("file:///android_asset/index.html");
+        }
+    }
+
+    private static String parseFileName(String contentDisposition) {
+        if (contentDisposition == null) return null;
+        int i = contentDisposition.indexOf("filename=");
+        if (i < 0) return null;
+        String f = contentDisposition.substring(i + 9).trim();
+        if (f.startsWith("\"") && f.endsWith("\"") && f.length() > 1) {
+            f = f.substring(1, f.length() - 1);
+        }
+        return f.isEmpty() ? null : f;
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == FILE_CHOOSER_REQUEST && fileChooserCallback != null) {
+            Uri[] uris = null;
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                uris = new Uri[]{data.getData()};
+            }
+            fileChooserCallback.onReceiveValue(uris);
+            fileChooserCallback = null;
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (webView != null && webView.canGoBack()) {
+            webView.goBack();
+        } else {
+            super.onBackPressed();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (webView != null) webView.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (webView != null) webView.onResume();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (webView != null) webView.destroy();
+        super.onDestroy();
+    }
+
+    /** Receives a data: URL from the page and writes it into Downloads. */
+    public class SaveBridge {
+        @JavascriptInterface
+        public void saveFile(String dataUrl, String fileName) {
+            runOnUiThread(() -> {
+                try {
+                    int comma = dataUrl.indexOf(',');
+                    byte[] bytes = Base64.decode(dataUrl.substring(comma + 1), Base64.DEFAULT);
+                    ContentValues values = new ContentValues();
+                    values.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
+                    values.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        values.put(MediaStore.MediaColumns.RELATIVE_PATH,
+                                Environment.DIRECTORY_DOWNLOADS);
+                    }
+                    ContentResolver resolver = getContentResolver();
+                    Uri uri = resolver.insert(
+                            MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
+                    if (uri == null) throw new IllegalStateException("Could not create file");
+                    try (OutputStream out = resolver.openOutputStream(uri)) {
+                        out.write(bytes);
+                    }
+                    Toast.makeText(MainActivity.this,
+                            "Save file saved to Downloads: " + fileName,
+                            Toast.LENGTH_LONG).show();
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this,
+                            "Save failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void saveFailed(String error) {
+            runOnUiThread(() -> Toast.makeText(MainActivity.this,
+                    "Save failed: " + error, Toast.LENGTH_LONG).show());
+        }
+    }
+}

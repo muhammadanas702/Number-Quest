@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Number Quest Advanced — 6 modes including Reverse & Survival, Smart Coach, combo streaks, 20-level campaign and ranks.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0e2a3f">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08111d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Number Quest">
+<link rel="manifest" href="assets/manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<title>Number Quest — Advanced</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Outfit:wght@600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f6; --surface:#fff; --surface2:#f6f8fb; --surface3:#eef3f7;
+  --ink:#0f2233; --ink2:#243b4d; --muted:#5b7183; --muted2:#8aa0b2; --line:#dde6ee; --line2:#cbd8e4;
+  --teal:#0d9488; --teal-d:#0f766e; --teal-soft:#ccfbf1; --navy:#0e2a3f; --navy2:#16405e;
+  --amber:#f59e0b; --amber2:#fbbf24; --amber-soft:#fef3c7; --coral:#f43f5e; --green:#16a34a; --green-soft:#dcfce7;
+  --shadow:0 12px 32px rgba(14,42,63,.10),0 2px 8px rgba(14,42,63,.06);
+  --shadow2:0 4px 16px rgba(14,42,63,.07); --shadow-nav:0 -8px 28px rgba(14,42,63,.12);
+  --font-body:"Manrope",system-ui,sans-serif; --font-display:"Outfit","Manrope",system-ui,sans-serif; --font-num:"JetBrains Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#08111d; --surface:#122136; --surface2:#16293f; --surface3:#1a3049; --ink:#f0f7ff; --ink2:#d7e6f3; --muted:#9db2c4; --line:#243a52; --line2:#2e4a68; --teal-soft:#0f3531; --shadow:0 12px 32px rgba(0,0,0,.45); --shadow2:0 4px 16px rgba(0,0,0,.32); --shadow-nav:0 -8px 28px rgba(0,0,0,.5); }
+}
+*{box-sizing:border-box} html,body{margin:0;padding:0}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);min-height:100dvh;padding-bottom:106px;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:10px}
+h1,h2,h3,h4{font-family:var(--font-display);text-wrap:balance;margin:0}
+.mono{font-family:var(--font-num)}
+.app{max-width:560px;margin:0 auto;padding:14px 16px 12px}
+@media(min-width:600px){.app{padding:20px 20px 12px}}
+/* HUD */
+.hud{position:sticky;top:10px;z-index:30;display:flex;align-items:center;gap:10px;margin-bottom:14px;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:9px 11px;box-shadow:var(--shadow2)}
+.hud img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:2px solid var(--amber);flex-shrink:0;background:#0f2a3e}
+.hud-mid{flex:1;min-width:0}
+.hud-mid .name{font-family:var(--font-display);font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-line{display:flex;align-items:center;gap:7px;margin-top:3px}
+.rank-badge{font-size:10px;font-weight:900;letter-spacing:.06em;padding:3px 7px;border-radius:999px;background:var(--navy);color:#fff;white-space:nowrap}
+@media(prefers-color-scheme:dark){.rank-badge{background:var(--teal)}}
+.xp-track{flex:1;height:7px;background:var(--line);border-radius:999px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--amber2));border-radius:999px;transition:width .5s}
+.xp-text{font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+.pill{display:flex;align-items:center;gap:5px;background:var(--amber-soft);border:1px solid #fde68a;border-radius:999px;padding:8px 11px;font-weight:800;font-size:14px}
+@media(prefers-color-scheme:dark){.pill{background:#2a2110;border-color:#57400f;color:var(--amber2)}}
+.streak-pill{display:flex;align-items:center;gap:4px;font-weight:800;font-size:13px;padding:8px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+/* Screens */
+.screen{display:none}.screen.active{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.no-anim .screen.active{animation:none}
+@media(prefers-reduced-motion:reduce){.screen.active{animation:none}}
+/* Hero - compact, no clutter */
+.hero{background:linear-gradient(150deg,var(--navy2),var(--navy) 58%,#0b3d3a 135%);color:#fff;border-radius:24px;padding:22px 20px 20px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero::after{content:"?";position:absolute;right:14px;top:-18px;font-family:var(--font-num);font-weight:800;font-size:120px;opacity:.08}
+.hero h1{font-size:30px;line-height:1.05;letter-spacing:-.03em;font-weight:900;max-width:300px}
+.hero h1 em{color:var(--amber2);font-style:normal}
+.hero p{margin:9px 0 0;color:#cfe0ee;font-size:14px;line-height:1.6;font-weight:600;max-width:360px}
+.hero-actions{display:flex;gap:10px;margin-top:18px;position:relative;z-index:1}
+.btn{border:0;border-radius:14px;font-family:var(--font-display);font-weight:700;min-height:52px;padding:0 18px;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s;touch-action:manipulation}
+.btn:active{transform:scale(.97)}
+.btn-amber{background:linear-gradient(180deg,var(--amber2),var(--amber));color:#231300;flex:1;box-shadow:0 8px 18px rgba(245,158,11,.32)}
+.btn-ghost{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btn-teal{background:linear-gradient(180deg,#14b8a6,var(--teal));color:#fff}
+.btn-outline{background:var(--surface);border:1.5px solid var(--line2);color:var(--ink)}
+.btn:disabled{opacity:.45}
+.daily{margin-top:12px;background:#fff8ec;border:1px solid #fde0a8;border-radius:16px;padding:13px 14px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow2)}
+@media(prefers-color-scheme:dark){.daily{background:#241b07;border-color:#57400f}}
+.daily b{font-family:var(--font-display);font-size:14px}.daily p{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.5}
+.daily button{margin-left:auto;flex-shrink:0;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:10px 15px;font-weight:800;font-size:13px;min-height:42px}
+/* Sections */
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 2px 11px}
+.sec-head h2{font-size:18px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.sec-head span{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:15px;text-align:left;box-shadow:var(--shadow2);transition:transform .15s,border-color .15s}
+.mode-card:active{transform:scale(.97);border-color:var(--teal)}
+.mode-card .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:10px}
+.mode-card h3{font-size:15px;font-weight:700}.mode-card p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5;font-weight:600}
+.mode-card small{display:inline-block;margin-top:9px;font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+.mode-card.new{border-color:#fbbf24}
+.badge-new{font-size:9px;letter-spacing:.08em;background:var(--amber);color:#231300;padding:2px 6px;border-radius:999px;font-weight:900;vertical-align:2px;margin-left:5px}
+.quick-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.qs{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:11px 4px 9px;text-align:center;box-shadow:var(--shadow2)}
+.qs strong{display:block;font-family:var(--font-num);font-size:17px;font-weight:800;margin-top:2px}
+.qs span{font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.07em}
+.qs .icn{color:var(--teal)}
+.campaign-bar{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin-top:12px;box-shadow:var(--shadow2)}
+.campaign-bar .row{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13.5px}
+.campaign-bar .track{height:9px;background:var(--line);border-radius:999px;margin-top:9px;overflow:hidden}
+.campaign-bar .fill{height:100%;background:linear-gradient(90deg,var(--teal-d),var(--teal));border-radius:999px;transition:width .5s}
+.campaign-bar p{margin:7px 0 0;font-size:12.5px;color:var(--muted);font-weight:600}
+/* Game */
+.game-top{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.chip-sel{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 13px;font-weight:700;font-size:12.5px;color:var(--muted);min-height:42px;display:inline-flex;align-items:center;gap:6px}
+.chip-sel.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;margin-top:4px}
+.stage{padding:20px 18px 15px;text-align:center;background:linear-gradient(180deg,var(--surface2),var(--surface3));border-bottom:1px solid var(--line)}
+.timerbar{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:10px;display:none}
+.timerbar.show{display:block}.timer-fill{height:100%;background:var(--coral);transition:width 1s linear}
+.timer-text{font-family:var(--font-num);font-weight:800;font-size:13px;display:none;margin-bottom:8px}.timer-text.show{display:block}
+.orb{width:104px;height:104px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 32% 28%,#2dd4bf,var(--teal) 62%,var(--teal-d));color:#fff;display:grid;place-items:center;border:6px solid var(--surface);box-shadow:0 14px 28px rgba(13,148,136,.3)}
+.orb span{font-family:var(--font-num);font-size:46px;font-weight:800;line-height:1}
+.orb.shake{animation:shake .45s}.orb.pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1)}.orb.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.stage h2{margin:13px 0 4px;font-size:19px;font-weight:800;letter-spacing:-.015em}
+.stage p{margin:0;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.5}
+.meta-row{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:11px}
+.meta-pill{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:5px}
+.combo-badge{display:none;margin:10px auto 0;background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;font-weight:900;font-size:12px;letter-spacing:.04em;padding:6px 12px;border-radius:999px;width:fit-content}
+.combo-badge.show{display:block}
+.feedback{padding:15px 18px 2px;text-align:center;min-height:66px}
+.fb-main{font-family:var(--font-display);font-size:18px;font-weight:800}.fb-main.hot{color:#dc2626}.fb-main.warm{color:#b45309}.fb-main.cold{color:#0284c7}.fb-main.win{color:var(--green)}
+@media(prefers-color-scheme:dark){.fb-main.warm{color:var(--amber2)}}
+.fb-sub{font-size:13px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.55}
+.coach{margin:10px 18px 0;background:#f0fdfa;border:1px solid #99f6e4;border-radius:14px;padding:11px 13px;display:none;gap:10px;align-items:flex-start;text-align:left}
+@media(prefers-color-scheme:dark){.coach{background:#0b2e2a;border-color:#134e4a}}
+.coach.show{display:flex}
+.coach b{font-size:13px}.coach p{margin:2px 0 0;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.5}
+.coach button{margin-left:auto;flex-shrink:0;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:8px 12px;font-weight:800;font-size:12px}
+.meter{margin:10px 18px 0}.meter-head{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.meter-track{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:6px}
+.meter-fill{height:100%;width:8%;background:linear-gradient(90deg,#38bdf8,#f59e0b,#ef4444);transition:width .5s}
+.rangebar{margin:13px 18px 0}.range-track{position:relative;height:30px;background:var(--teal-soft);border-radius:999px;border:1px solid var(--line);overflow:hidden}
+.range-fill{position:absolute;top:0;bottom:0;background:var(--teal);opacity:.24;transition:all .4s}
+.range-nums{display:flex;justify-content:space-between;margin-top:5px;font-family:var(--font-num);font-size:12px;font-weight:700;color:var(--muted)}
+.display{margin:14px 18px 0;background:var(--surface2);border:2px solid var(--line);border-radius:16px;min-height:62px;display:flex;align-items:center;justify-content:center;position:relative}
+.display.has{border-color:var(--teal);background:var(--surface)}
+.display-value{font-family:var(--font-num);font-size:32px;font-weight:800}
+.display-ph{color:var(--muted2);font-weight:700;font-size:14px}
+.display-clear{position:absolute;right:9px;width:38px;height:38px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+.powers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 18px 0}
+.power{border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:10px 4px 8px;text-align:center;min-height:72px}
+.power:active{transform:scale(.95)}
+.power b{display:block;font-size:11.5px;margin-top:3px;font-weight:800}.power span{font-size:11px;color:#92400e;font-weight:800}
+@media(prefers-color-scheme:dark){.power span{color:var(--amber2)}}
+.power:disabled{opacity:.4}
+.pad{padding:13px 18px 17px}.pad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.pad-btn{height:56px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-family:var(--font-num);font-size:21px;font-weight:800;box-shadow:0 3px 0 var(--line)}
+.pad-btn:active{transform:translateY(2px);box-shadow:none;background:var(--teal-soft)}
+.pad-btn.util{font-family:var(--font-body);font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--muted)}
+.actions{display:grid;grid-template-columns:1fr 1.5fr;gap:9px;margin-top:11px}
+.game-tools{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:9px}
+.tool-btn{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.reverse-controls{display:none;grid-template-columns:1fr 1fr 1fr;gap:9px;padding:0 18px 4px}
+.reverse-controls.show{display:grid}
+.reverse-controls button{min-height:52px;border-radius:14px;border:0;font-family:var(--font-display);font-weight:800;font-size:14px}
+.rc-high{background:#dbeafe;color:#1d4ed8}.rc-low{background:#ffe4e6;color:#be123c}.rc-yes{background:var(--green);color:#fff}
+.survival-bar{display:none;margin:0 18px;background:#fff1f2;border:1px solid #fecdd3;border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:800;justify-content:space-between}
+@media(prefers-color-scheme:dark){.survival-bar{background:#2a0f16;border-color:#5b1a28}}
+.survival-bar.show{display:flex}
+.history{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 15px;box-shadow:var(--shadow2)}
+.history-head{display:flex;justify-content:space-between;align-items:baseline}.history-head h3{font-size:14px;font-weight:800}.history-head span{font-size:12px;color:var(--muted);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.chip{display:inline-flex;gap:6px;padding:7px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);font-family:var(--font-num);font-weight:800;font-size:13px}
+.chip small{font-family:var(--font-body);font-weight:800;font-size:11px}.chip.high{color:#b91c1c}.chip.low{color:#0369a1}.chip.correct{background:var(--green-soft);border-color:#86efac;color:#166534}
+@media(prefers-color-scheme:dark){.chip.high{color:#fca5a5}.chip.low{color:#7dd3fc}.chip.correct{background:#0f2a1a;color:#86efac}}
+.empty{color:var(--muted);font-size:13px;font-weight:600;line-height:1.55}
+/* Levels */
+.world-label{font-size:11px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);margin:18px 2px 9px}
+.world-label:first-of-type{margin-top:4px}
+.level-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.level-cell{aspect-ratio:1;border-radius:15px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:var(--font-display);font-weight:800;font-size:16px;box-shadow:var(--shadow2)}
+.level-cell small{font-size:9.5px;color:var(--muted);font-weight:700}
+.level-cell.locked{opacity:.45}.level-cell.done{background:#f0fdf4;border-color:#86efac}
+@media(prefers-color-scheme:dark){.level-cell.done{background:#0f2a1a}}
+.level-cell.current{outline:3px solid var(--amber);outline-offset:1px}
+.list-btn{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 16px;font-weight:700;font-size:14px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;min-height:52px;box-shadow:var(--shadow2)}
+/* Stats */
+.rank-card{background:linear-gradient(150deg,var(--navy2),var(--navy));color:#fff;border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.rank-card .big{font-family:var(--font-display);font-size:22px;font-weight:900}
+.rank-card p{margin:5px 0 0;color:#cfe0ee;font-size:13px;font-weight:600;line-height:1.55}
+.rank-card .track{height:9px;background:rgba(255,255,255,.18);border-radius:999px;margin-top:12px;overflow:hidden}
+.rank-card .fill{height:100%;background:linear-gradient(90deg,var(--amber),var(--amber2));border-radius:999px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:var(--shadow2)}
+.stat-card label{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}
+.stat-card strong{display:block;font-size:24px;font-family:var(--font-num);font-weight:800;margin-top:3px}
+.stat-card p{margin:3px 0 0;font-size:12px;color:var(--muted);font-weight:600}
+.lb{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:10px;box-shadow:var(--shadow2)}
+.lb-row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700}
+.lb-row:last-child{border-bottom:0}.lb-row .rank{width:28px;height:28px;border-radius:50%;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:900;flex-shrink:0}
+.lb-row .pts{margin-left:auto;font-family:var(--font-num);font-weight:800}
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ach{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow2)}
+.ach h4{margin:6px 0 3px;font-size:13.5px;font-weight:700}.ach p{margin:0;font-size:12px;color:var(--muted);font-weight:600;line-height:1.5}
+.ach.locked{opacity:.6}.ach.unlocked{border-color:#fbbf24;background:#fffbeb}
+@media(prefers-color-scheme:dark){.ach.unlocked{background:#2a2110}}
+.ach .ai{color:var(--teal)}.ach.unlocked .ai{color:var(--amber)}
+/* Settings */
+.set-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow2)}
+.set-row{display:flex;align-items:center;gap:12px;padding:15px 16px;border-bottom:1px solid var(--line);min-height:68px}
+.set-row:last-child{border-bottom:0}.set-row .si{color:var(--teal);display:grid;place-items:center}
+.set-row b{font-family:var(--font-display);font-size:14.5px}.set-row p{margin:2px 0 0;font-size:12px;color:var(--muted);font-weight:600}
+.switch{margin-left:auto;width:52px;height:30px;border-radius:999px;background:var(--line2);border:0;position:relative;flex-shrink:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.switch.on{background:var(--teal)}.switch.on::after{left:25px}
+.footer-note{text-align:center;color:var(--muted);font-size:12px;font-weight:600;line-height:1.6;margin:18px 10px 4px}
+/* Nav */
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:calc(100% - 20px);max-width:520px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-nav);display:grid;grid-template-columns:repeat(5,1fr);padding:7px 6px;z-index:40}
+.nav-btn{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:var(--muted);padding:7px 2px 5px;border-radius:13px;min-height:50px}
+.nav-btn.active{color:var(--teal-d);background:var(--teal-soft)}
+@media(prefers-color-scheme:dark){.nav-btn.active{color:#5eead4}}
+.nav-btn.play .ni{width:48px;height:48px;margin-top:-24px;border-radius:50%;background:linear-gradient(180deg,var(--amber2),var(--amber));color:#231300;display:grid;place-items:center;border:4px solid var(--bg);box-shadow:0 10px 20px rgba(245,158,11,.4)}
+.nav-btn.play.active{background:transparent}
+/* Sheets */
+.overlay{position:fixed;inset:0;background:rgba(5,15,25,.58);backdrop-filter:blur(3px);display:none;place-items:end center;z-index:60}
+.overlay.show{display:grid}
+.sheet{background:var(--surface);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto;animation:sheetUp .3s cubic-bezier(.2,.9,.3,1)}
+.sheet::before{content:"";display:block;width:44px;height:5px;border-radius:999px;background:var(--line2);margin:0 auto 14px}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sheet h2{font-size:21px;font-weight:800;letter-spacing:-.02em;text-align:center}
+.sheet .sub{text-align:center;color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.6;margin:7px 0 0}
+.stars{font-size:32px;text-align:center;letter-spacing:5px;margin:10px 0 2px;color:var(--amber)}
+.reward-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0 4px}
+.reward{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:11px 6px;text-align:center}
+.reward strong{display:block;font-family:var(--font-num);font-size:17px;font-weight:800}.reward span{font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.eff-box{margin-top:10px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:13px;font-weight:700;text-align:center;line-height:1.6}
+.sheet .btn{width:100%;margin-top:9px}
+.how-step{display:flex;gap:12px;margin-top:14px;text-align:left}
+.how-step .n{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;flex-shrink:0;font-size:13px;font-family:var(--font-display)}
+.how-step b{font-size:14px}.how-step p{margin:3px 0 0;font-size:13px;color:var(--muted);font-weight:600;line-height:1.6}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(14px);bottom:100px;background:var(--ink);color:var(--bg);padding:11px 17px;border-radius:999px;font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:all .3s;z-index:80;max-width:92%;text-align:center;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:70}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.icn{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:-4px}
+.icn-sm{width:15px;height:15px;vertical-align:-2px}.icn-lg{width:26px;height:26px}.icn-xl{width:34px;height:34px}
+.sheet-badge{width:70px;height:70px;margin:0 auto;border-radius:50%;background:var(--amber-soft);color:#d97706;display:grid;place-items:center;border:1px solid #fde68a}
+@media(prefers-color-scheme:dark){.sheet-badge{background:#2a2110;border-color:#57400f}}
+.hearts{display:inline-flex;align-items:center;gap:2px}
+.heart-on{fill:#ef4444;stroke:#ef4444;width:15px;height:15px}.heart-off{fill:none;stroke:var(--muted);opacity:.45;width:15px;height:15px}
+@media(max-width:380px){.app{padding:12px}.hero h1{font-size:26px}.orb{width:92px;height:92px}.orb span{font-size:40px}.powers{grid-template-columns:repeat(2,1fr)}.quick-stats{grid-template-columns:repeat(2,1fr)}.pad-btn{height:52px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14"/><path d="M15 6v14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-6"/><path d="M13 17V7"/><path d="M18 17v-9"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h8"/><path d="M18 7h2"/><circle cx="15" cy="7" r="2.2"/><path d="M4 17h2"/><path d="M12 17h8"/><circle cx="9" cy="17" r="2.2"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11"/><path d="M15 8.4c-.7-.9-1.8-1.4-3-1.4-1.8 0-3.2.9-3.2 2.1 0 3 6.4 1.7 6.4 4.5 0 1.2-1.4 2.1-3.2 2.1-1.2 0-2.3-.5-3-1.4"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10.5 11.5 4.5 20 4.5c0 8.5-5.5 14.5-13.5 14.5"/><path d="M5 19c2.5-4.8 6.5-8.3 11-10.2"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9V5"/><circle cx="12" cy="3.4" r="1.3"/><circle cx="9" cy="14" r=".7" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r=".7" fill="currentColor" stroke="none"/><path d="M9.5 17.5h5"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.8 3.2-3.2 4.8-3.2 7.2a3.2 3.2 0 0 0 6.4 0c0-1-.4-1.9-1-2.7 2.1 1.1 3.8 3 3.8 5.5a6 6 0 0 1-12 0C6 8.2 11 6.8 12 3Z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 5.5H4.5a2.8 2.8 0 0 0 2.6 3.9"/><path d="M17 5.5h2.5a2.8 2.8 0 0 1-2.6 3.9"/><path d="M12 14v3"/><path d="M8.5 21h7"/><path d="M10 17h4l.6 4H9.4L10 17Z"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5C7 16.6 3 13.4 3 9.4A4.9 4.9 0 0 1 12 6a4.9 4.9 0 0 1 9 3.4c0 4-4 7.2-9 11.1Z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 18h5"/><path d="M10.5 21h3"/><path d="M12 3a6 6 0 0 1 3.4 10.8c-.7.5-.9 1.1-.9 2.2h-5c0-1.1-.2-1.7-.9-2.2A6 6 0 0 1 12 3Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14"/><path d="M15 5v14"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.9-6.6"/><path d="M3 4v5h5"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21.5v-17"/><path d="M5 4.5h12.5l-2.4 3.8 2.4 3.7H5"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.8v4.4h3.2L12 18V6l-4.8 3.8H4Z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.8a7.5 7.5 0 0 1 0 10.4"/></symbol>
+<symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M4 9.8v4.4h3.2L12 18V6l-4.8 3.8H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.5v19"/><path d="m4.2 7 15.6 10"/><path d="M19.8 7 4.2 17"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V4h5v3"/><path d="M6 7l.9 13.5h10.2L18 7"/><path d="M10 11v6M14 11v6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4A2.6 2.6 0 0 1 12 7.4c1.4 0 2.5 1 2.5 2.2 0 1.7-2.4 1.9-2.4 3.6"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2.5H6.5A2.5 2.5 0 0 0 4 5v14.5Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.6 14-1.9 7.5L12 18.4l5.3 3.1L15.4 14"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 8 4.6 4L12 5l4.4 7L21 8l-1.4 11H4.4L3 8Z"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4L12 3Z"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9"/><path d="M12 8v13"/><path d="M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3ZM12 8a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-delete" viewBox="0 0 24 24"><path d="M20.5 6.5h-11L4 12l5.5 5.5h11a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1Z"/><path d="m12 10 4.5 4.5M16.5 10 12 14.5"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/><path d="M3.5 17.5v2A1.5 1.5 0 0 0 5 21h14a1.5 1.5 0 0 0 1.5-1.5v-2"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 14V3"/><path d="m6.5 7.5 5.5-5.5 5.5 5.5"/><path d="M3.5 17.5v2A1.5 1.5 0 0 0 5 21h14a1.5 1.5 0 0 0 1.5-1.5v-2"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/></symbol>
+</defs></svg>
+
+<div class="app">
+  <!-- HUD — clean: logo, rank, coins, streak only -->
+  <div class="hud">
+    <img src="assets/logo.png" alt="Number Quest logo">
+    <div class="hud-mid">
+      <div class="name">Number Quest</div>
+      <div class="rank-line"><span class="rank-badge" id="rankBadge">NOVICE • LVL 1</span><div class="xp-track"><div class="xp-fill" id="xpFill" style="width:0%"></div></div><span class="xp-text" id="xpText">0/100</span></div>
+    </div>
+    <div class="streak-pill" title="Win streak"><svg class="icn icn-sm" style="color:#f59e0b" aria-hidden="true"><use href="#i-flame"/></svg><span id="streakVal">0</span></div>
+    <div class="pill"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-coin"/></svg> <span id="coinVal">250</span></div>
+  </div>
+
+  <!-- HOME -->
+  <section class="screen active" id="screen-home">
+    <div class="hero">
+      <h1>Number <em>Quest</em> Advanced</h1>
+      <p>6 modes, Smart Coach, combo streaks &amp; a 20-level campaign across 3 worlds. Think sharper, guess smarter.</p>
+      <div class="hero-actions">
+        <button class="btn btn-amber" data-goto="game" data-mode="classic"><svg class="icn" aria-hidden="true"><use href="#i-play"/></svg> Play Now</button>
+        <button class="btn btn-ghost" data-goto="levels"><svg class="icn" aria-hidden="true"><use href="#i-map"/></svg> Campaign</button>
+      </div>
+    </div>
+
+    <div class="daily">
+      <div style="color:var(--teal);display:grid;place-items:center"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-calendar"/></svg></div>
+      <div><b>Daily Challenge</b><p id="dailyText">Guess 1–200 in 7 tries. Reward: +80 coins.</p></div>
+      <button id="dailyBtn">Play</button>
+    </div>
+
+    <div class="sec-head"><h2>Game Modes</h2><span>6 ways to play</span></div>
+    <div class="modes">
+      <button class="mode-card" data-goto="game" data-mode="classic"><div class="ic" style="background:#ccfbf1;color:#0d9488"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-target"/></svg></div><h3>Classic</h3><p>Hints, range tracker &amp; hot/cold meter.</p><small>Learn &amp; master</small></button>
+      <button class="mode-card" data-goto="game" data-mode="timed"><div class="ic" style="background:#ffe4e6;color:#e11d48"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-clock"/></svg></div><h3>Timed Rush</h3><p>60 seconds. Fast guesses = bonus coins.</p><small>Speed test</small></button>
+      <button class="mode-card" data-goto="game" data-mode="duel"><div class="ic" style="background:#fef3c7;color:#d97706"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-bot"/></svg></div><h3>AI Duel</h3><p>Race the AI on the same secret number.</p><small>Beat the bot</small></button>
+      <button class="mode-card" data-goto="game" data-mode="zen"><div class="ic" style="background:#dbeafe;color:#0284c7"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-leaf"/></svg></div><h3>Zen</h3><p>Unlimited tries. Practice in peace.</p><small>No pressure</small></button>
+      <button class="mode-card new" data-goto="game" data-mode="reverse"><div class="ic" style="background:#ede9fe;color:#6d28d9"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-swap"/></svg></div><h3>Reverse<span class="badge-new">NEW</span></h3><p>You pick the number — the AI has to find it. Fool it for longer to score more.</p><small>Mind games</small></button>
+      <button class="mode-card new" data-goto="game" data-mode="survival"><div class="ic" style="background:#ffe4e6;color:#be123c"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Survival<span class="badge-new">NEW</span></h3><p>Endless chain, 3 lives. How many rounds can you clear?</p><small>Endless run</small></button>
+    </div>
+
+    <div class="quick-stats">
+      <div class="qs"><svg class="icn" aria-hidden="true"><use href="#i-play"/></svg><strong id="qsPlayed">0</strong><span>Played</span></div>
+      <div class="qs"><svg class="icn" aria-hidden="true"><use href="#i-trophy"/></svg><strong id="qsWon">0</strong><span>Won</span></div>
+      <div class="qs"><svg class="icn" aria-hidden="true"><use href="#i-flame"/></svg><strong id="qsStreak">0</strong><span>Streak</span></div>
+      <div class="qs"><svg class="icn" aria-hidden="true"><use href="#i-zap"/></svg><strong id="qsBest">—</strong><span>Best</span></div>
+    </div>
+
+    <div class="campaign-bar">
+      <div class="row"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-map"/></svg> Campaign Progress</span><span id="campText">0 / 20 levels</span></div>
+      <div class="track"><div class="fill" id="campFill" style="width:0%"></div></div>
+      <p id="campSub">Clear World 1 to unlock bigger ranges and harder worlds.</p>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section class="screen" id="screen-game">
+    <div class="game-top" id="modeChips">
+      <button class="chip-sel active" data-mode="classic">Classic</button>
+      <button class="chip-sel" data-mode="timed">Timed</button>
+      <button class="chip-sel" data-mode="zen">Zen</button>
+      <button class="chip-sel" data-mode="duel">Duel</button>
+      <button class="chip-sel" data-mode="reverse">Reverse</button>
+      <button class="chip-sel" data-mode="survival">Survival</button>
+    </div>
+    <div class="game-top" id="diffChips">
+      <button class="chip-sel active" data-diff="easy">Easy 1–50</button>
+      <button class="chip-sel" data-diff="medium">Medium 1–100</button>
+      <button class="chip-sel" data-diff="hard">Hard 1–500</button>
+      <button class="chip-sel" data-diff="expert">Expert 1–1000</button>
+    </div>
+
+    <div class="card">
+      <div class="stage">
+        <div class="timer-text" id="timerText"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-clock"/></svg> <span id="timerNum">60s</span></div>
+        <div class="timerbar" id="timerBar"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>
+        <div class="orb pulse" id="orb"><span id="orbText">?</span></div>
+        <h2 id="heroTitle">I'm thinking of a number…</h2>
+        <p id="heroSub">Use hints &amp; power-ups to find it fast.</p>
+        <div class="combo-badge" id="comboBadge">COMBO ×1.5 — Streak Bonus Active</div>
+        <div class="meta-row">
+          <span class="meta-pill"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-target"/></svg> <span id="rangeLabel">1 to 50</span></span>
+          <span class="meta-pill hearts" id="heartsLabel"></span>
+          <span class="meta-pill" id="modeLabel">Classic</span>
+          <span class="meta-pill" id="aiLabel" style="display:none"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-bot"/></svg> AI: —</span>
+        </div>
+      </div>
+
+      <div class="survival-bar" id="survivalBar"><span id="survRound">Round 1</span><span id="survLives">♥♥♥ Lives</span><span id="survScore">Score 0</span></div>
+
+      <div class="feedback"><div class="fb-main" id="fbMain">Make your first guess</div><div class="fb-sub" id="fbSub">Tap numbers, then hit Guess. Closer = hotter.</div></div>
+
+      <div class="coach" id="coachBox">
+        <div style="color:var(--teal)"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-bulb"/></svg></div>
+        <div><b>Smart Coach</b><p id="coachText">Guess the middle of the range to cut it in half.</p></div>
+        <button id="coachUseBtn">Use</button>
+      </div>
+
+      <div class="meter"><div class="meter-head"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-snow"/></svg> Cold</span><span>Proximity</span><span>Hot <svg class="icn icn-sm" aria-hidden="true"><use href="#i-flame"/></svg></span></div><div class="meter-track"><div class="meter-fill" id="meterFill"></div></div></div>
+      <div class="rangebar"><div class="range-track"><div class="range-fill" id="rangeFill"></div></div><div class="range-nums"><span id="lowNum">1</span><span>Possible range</span><span id="highNum">50</span></div></div>
+
+      <div class="display" id="displayBox"><span class="display-ph" id="displayPh">Enter a number</span><span class="display-value" id="displayValue" style="display:none"></span><button class="display-clear" id="clearBtn" aria-label="Clear"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-delete"/></svg></button></div>
+
+      <div class="reverse-controls" id="reverseControls">
+        <button class="rc-high" id="rcHigher">↑ Higher</button>
+        <button class="rc-yes" id="rcCorrect">✓ Correct</button>
+        <button class="rc-low" id="rcLower">↓ Lower</button>
+      </div>
+      <p id="reverseHint" style="display:none;margin:8px 18px 0;font-size:12.5px;color:var(--muted);font-weight:600;text-align:center;line-height:1.5">Answer honestly: is your secret Higher or Lower than the AI's guess?</p>
+
+      <div class="powers" id="powersRow">
+        <button class="power" id="powParity"><span style="color:var(--teal);display:grid;place-items:center"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-bulb"/></svg></span><b>Parity</b><span>15 coins</span></button>
+        <button class="power" id="powNarrow"><span style="color:var(--teal);display:grid;place-items:center"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-search"/></svg></span><b>Narrow</b><span>30 coins</span></button>
+        <button class="power" id="powTry"><span style="color:var(--teal);display:grid;place-items:center"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-plus"/></svg></span><b>+1 Try</b><span>40 coins</span></button>
+        <button class="power" id="powReveal"><span style="color:var(--teal);display:grid;place-items:center"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-eye"/></svg></span><b>Reveal</b><span>60 coins</span></button>
+      </div>
+
+      <div class="pad">
+        <div class="pad-grid" id="padGrid">
+          <button class="pad-btn" data-key="1">1</button><button class="pad-btn" data-key="2">2</button><button class="pad-btn" data-key="3">3</button>
+          <button class="pad-btn" data-key="4">4</button><button class="pad-btn" data-key="5">5</button><button class="pad-btn" data-key="6">6</button>
+          <button class="pad-btn" data-key="7">7</button><button class="pad-btn" data-key="8">8</button><button class="pad-btn" data-key="9">9</button>
+          <button class="pad-btn util" data-key="clear">CLEAR</button><button class="pad-btn" data-key="0">0</button><button class="pad-btn util" data-key="back" aria-label="Delete"><svg class="icn" aria-hidden="true"><use href="#i-delete"/></svg></button>
+        </div>
+        <div class="actions"><button class="btn btn-outline" id="pauseBtn"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-pause"/></svg> Pause</button><button class="btn btn-teal" id="guessBtn" disabled>Guess →</button></div>
+        <div class="game-tools"><button class="tool-btn" id="restartBtn"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> Restart</button><button class="tool-btn" id="giveUpBtn"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-flag"/></svg> Give Up</button><button class="tool-btn" id="soundBtn2"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-volume"/></svg> Sound</button></div>
+      </div>
+    </div>
+
+    <section class="history"><div class="history-head"><h3>Guess history</h3><span id="historyCount">0 guesses</span></div><div id="historyEmpty" class="empty" style="margin-top:8px">No guesses yet — ↑ too low / ↓ too high.</div><div class="chips" id="chips"></div>
+    <div id="aiLog" style="margin-top:9px;font-size:13px;font-weight:600;color:var(--muted);line-height:1.6"></div></section>
+  </section>
+
+  <!-- LEVELS -->
+  <section class="screen" id="screen-levels">
+    <div class="sec-head" style="margin-top:2px"><h2><svg class="icn" aria-hidden="true"><use href="#i-map"/></svg> Campaign</h2><span id="levelProgress">1 / 20 unlocked</span></div>
+    <p style="color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.55;margin:0 2px 4px">3 worlds, 20 levels. Fewer guesses = more stars. Win to unlock the next level.</p>
+    <div id="levelWrap"></div>
+    <button class="list-btn" id="resetCampaignBtn"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> Reset campaign</span><span>›</span></button>
+  </section>
+
+  <!-- STATS -->
+  <section class="screen" id="screen-stats">
+    <div class="rank-card">
+      <div style="font-size:11px;font-weight:900;letter-spacing:.1em;opacity:.85">YOUR RANK</div>
+      <div class="big" id="rankBig">Novice — Level 1</div>
+      <p id="rankNext">Earn XP to reach Explorer. Win games, clear campaign levels and finish the Daily Challenge.</p>
+      <div class="track"><div class="fill" id="rankFill" style="width:0%"></div></div>
+      <p style="margin-top:8px;font-size:12px" id="rankXpText">0 / 100 XP to next level</p>
+    </div>
+    <div class="sec-head"><h2><svg class="icn" aria-hidden="true"><use href="#i-chart"/></svg> Stats</h2></div>
+    <div class="stat-grid">
+      <div class="stat-card"><label>Score</label><strong id="stScore">0</strong><p>Total points</p></div>
+      <div class="stat-card"><label>Coins</label><strong id="stCoins">250</strong><p>For power-ups</p></div>
+      <div class="stat-card"><label>Win Rate</label><strong id="stWinRate">—</strong><p id="stWinDetail">No games yet</p></div>
+      <div class="stat-card"><label>Best Streak</label><strong id="stBestStreak">0</strong><p>Wins in a row</p></div>
+      <div class="stat-card"><label>Avg. Guesses</label><strong id="stAvg">—</strong><p>Per win</p></div>
+      <div class="stat-card"><label>Best Survival</label><strong id="stSurvival">0</strong><p>Rounds cleared</p></div>
+    </div>
+    <div class="sec-head"><h2><svg class="icn" aria-hidden="true"><use href="#i-trophy"/></svg> Top Scores</h2><span>Your best games</span></div>
+    <div class="lb" id="leaderboard"><div class="lb-row"><span class="rank">–</span><span>No scores yet — win a game to appear here.</span></div></div>
+    <div class="sec-head"><h2><svg class="icn" aria-hidden="true"><use href="#i-award"/></svg> Achievements</h2><span id="achCount">0 / 12</span></div>
+    <div class="ach-grid" id="achGrid"></div>
+  </section>
+
+  <!-- SETTINGS — cleaned, essentials only -->
+  <section class="screen" id="screen-settings">
+    <div class="sec-head" style="margin-top:2px"><h2><svg class="icn" aria-hidden="true"><use href="#i-settings"/></svg> Settings</h2><span>v2.0 Advanced</span></div>
+    <div class="set-card">
+      <div class="set-row"><span class="si"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-volume"/></svg></span><div><b>Sound</b><p>Taps, wins &amp; cues</p></div><button class="switch on" id="swSound" aria-label="Toggle sound"></button></div>
+      <div class="set-row"><span class="si"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-phone"/></svg></span><div><b>Vibration</b><p>Haptics on guesses</p></div><button class="switch on" id="swVibrate" aria-label="Toggle vibration"></button></div>
+      <div class="set-row"><span class="si"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-sparkle"/></svg></span><div><b>Animations &amp; Confetti</b><p>Orb pulse &amp; win celebration</p></div><button class="switch on" id="swAnim" aria-label="Toggle animations"></button></div>
+      <div class="set-row"><span class="si"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Smart Coach</b><p>Shows the optimal next guess &amp; why</p></div><button class="switch on" id="swCoach" aria-label="Toggle coach"></button></div>
+    </div>
+
+    <div class="sec-head"><h2>Help</h2></div>
+    <button class="list-btn" id="howBtn"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-help"/></svg> How to Play — all 6 modes</span><span>›</span></button>
+    <button class="list-btn" id="strategyBtn"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-book"/></svg> Pro Strategy Guide</span><span>›</span></button>
+
+    <div class="sec-head"><h2>App &amp; Data</h2></div>
+    <button class="list-btn" id="installBtn2"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-download"/></svg> Install to Home Screen</span><span>›</span></button>
+    <button class="list-btn" id="exportBtn"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-download"/></svg> Download Save File</span><span>›</span></button>
+    <button class="list-btn" id="importBtn"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-upload"/></svg> Restore Save File</span><span>›</span></button>
+    <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+    <button class="list-btn" id="resetAllBtn" style="color:#dc2626"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-trash"/></svg> Reset All Progress</span><span>›</span></button>
+    <p class="footer-note">Number Quest Advanced v2.0 • Made for Muhammad Anas<br>Save file holds coins, XP, ranks, campaign stars &amp; scores.</p>
+  </section>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-nav="home"><span class="ni"><svg class="icn" aria-hidden="true"><use href="#i-home"/></svg></span>Home</button>
+  <button class="nav-btn" data-nav="levels"><span class="ni"><svg class="icn" aria-hidden="true"><use href="#i-map"/></svg></span>Levels</button>
+  <button class="nav-btn play" data-nav="game"><span class="ni"><svg class="icn" aria-hidden="true"><use href="#i-play"/></svg></span>Play</button>
+  <button class="nav-btn" data-nav="stats"><span class="ni"><svg class="icn" aria-hidden="true"><use href="#i-chart"/></svg></span>Stats</button>
+  <button class="nav-btn" data-nav="settings"><span class="ni"><svg class="icn" aria-hidden="true"><use href="#i-settings"/></svg></span>More</button>
+</nav>
+
+<div class="overlay" id="resultOverlay"><div class="sheet">
+  <div class="sheet-badge" id="resEmoji"><svg class="icn icn-xl" aria-hidden="true"><use href="#i-trophy"/></svg></div>
+  <h2 id="resTitle">You got it!</h2><p class="sub" id="resText"></p>
+  <div class="stars" id="resStars">★★★</div>
+  <div class="eff-box" id="resEff">Efficiency: —</div>
+  <div class="reward-row"><div class="reward"><strong id="resPoints">+0</strong><span>Points</span></div><div class="reward"><strong id="resCoins">+0</strong><span>Coins</span></div><div class="reward"><strong id="resXp">+0</strong><span>XP</span></div></div>
+  <button class="btn btn-amber" id="resNextBtn">Next Game</button>
+  <button class="btn btn-outline" id="resHomeBtn"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-home"/></svg> Back to Home</button>
+</div></div>
+
+<div class="overlay" id="pauseOverlay"><div class="sheet">
+  <div class="sheet-badge"><svg class="icn icn-xl" aria-hidden="true"><use href="#i-pause"/></svg></div><h2>Paused</h2><p class="sub">Take a breath — the number isn't going anywhere.</p>
+  <button class="btn btn-teal" id="resumeBtn"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-play"/></svg> Resume</button>
+  <button class="btn btn-outline" id="pauseRestartBtn"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> Restart Round</button>
+  <button class="btn btn-outline" id="pauseHomeBtn"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-home"/></svg> Quit to Home</button>
+</div></div>
+
+<div class="overlay" id="installOverlay"><div class="sheet">
+  <div class="sheet-badge"><svg class="icn icn-xl" aria-hidden="true"><use href="#i-download"/></svg></div>
+  <h2>Install Number Quest</h2><p class="sub">Add it to your Home Screen — full-screen, with its own icon.</p>
+  <div id="installSteps"></div>
+  <button class="btn btn-teal" id="installCloseBtn">Got it <svg class="icn icn-sm" aria-hidden="true"><use href="#i-check"/></svg></button>
+</div></div>
+
+<div class="overlay" id="infoOverlay"><div class="sheet">
+  <h2 id="infoTitle">How to Play</h2><div id="infoBody"></div>
+  <button class="btn btn-teal" id="infoCloseBtn">Got it <svg class="icn icn-sm" aria-hidden="true"><use href="#i-check"/></svg></button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+var DIFFS={
+  easy:{min:1,max:50,tries:10,label:"1 to 50",base:100,coins:20,xp:20},
+  medium:{min:1,max:100,tries:8,label:"1 to 100",base:180,coins:35,xp:35},
+  hard:{min:1,max:500,tries:10,label:"1 to 500",base:320,coins:60,xp:55},
+  expert:{min:1,max:1000,tries:10,label:"1 to 1000",base:500,coins:100,xp:85}
+};
+var MODES={classic:{name:"Classic"},timed:{name:"Timed Rush"},zen:{name:"Zen Mode"},duel:{name:"AI Duel"},reverse:{name:"Reverse"},survival:{name:"Survival"},daily:{name:"Daily Challenge"},campaign:{name:"Campaign"}};
+var RANKS=[{min:1,name:"Novice"},{min:3,name:"Explorer"},{min:5,name:"Hunter"},{min:8,name:"Strategist"},{min:12,name:"Mastermind"},{min:18,name:"Legend"}];
+function rankFor(level){ var r=RANKS[0]; for(var i=0;i<RANKS.length;i++) if(level>=RANKS[i].min) r=RANKS[i]; return r; }
+function nextRank(level){ for(var i=0;i<RANKS.length;i++) if(level<RANKS[i].min) return RANKS[i]; return null; }
+var ACHS=[
+  {id:"first",icon:"target",name:"First Crack",desc:"Win your first game",test:function(p){return p.won>=1}},
+  {id:"sharp",icon:"zap",name:"Sharp Mind",desc:"Win in 3 guesses or fewer",test:function(p){return p.fastest!==null&&p.fastest<=3}},
+  {id:"perfect",icon:"sparkle",name:"Perfect Guess",desc:"Win on the very first guess",test:function(p){return p.perfectWin}},
+  {id:"streak3",icon:"flame",name:"On Fire",desc:"Win 3 games in a row",test:function(p){return p.bestStreak>=3}},
+  {id:"streak5",icon:"flame",name:"Unstoppable",desc:"Win 5 games in a row",test:function(p){return p.bestStreak>=5}},
+  {id:"rich",icon:"coin",name:"Coin Collector",desc:"Hold 400+ coins at once",test:function(p){return p.coins>=400}},
+  {id:"expert",icon:"crown",name:"Expert Hunter",desc:"Win an Expert game",test:function(p){return p.expertWin}},
+  {id:"timed",icon:"clock",name:"Speedster",desc:"Win a Timed Rush game",test:function(p){return p.timedWin}},
+  {id:"duel",icon:"bot",name:"AI Slayer",desc:"Beat the AI in Duel",test:function(p){return p.duelWin}},
+  {id:"reverse",icon:"swap",name:"Mind Reader",desc:"Stump the AI in Reverse (7+ AI guesses)",test:function(p){return p.reverseWin}},
+  {id:"survival",icon:"shield",name:"Survivor",desc:"Clear 5 rounds in Survival",test:function(p){return (p.bestSurvival||0)>=5}},
+  {id:"vet",icon:"award",name:"Veteran",desc:"Play 25 games",test:function(p){return p.played>=25}}
+];
+var player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,bestSurvival:0,unlocked:{}};
+var settings={sound:true,vibrate:true,anim:true,confetti:true,coach:true};
+var campaign={unlocked:1,stars:{},level:null};
+var scores=[];
+var G={mode:"classic",diff:"easy",secret:0,triesLeft:10,triesTotal:10,guesses:[],input:"",over:false,low:1,high:50,timeLeft:60,timer:null,aiLow:1,aiHigh:50,aiGuesses:0,paused:false,daily:false,revPhase:"set",revSecret:0,revGuess:0,revCount:0,survRound:1,survLives:3,survScore:0,survActive:false};
+var audioCtx=null;
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
+function beep(f,d,type){if(!settings.sound)return;try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.12,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+(d||.12));o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+(d||.12));}catch(e){}}
+function buzz(p){if(settings.vibrate&&navigator.vibrate)navigator.vibrate(p);}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2300);}
+function comboMult(){ if(player.streak>=6) return 2; if(player.streak>=3) return 1.5; return 1; }
+function showScreen(name){
+  document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active")});
+  $("screen-"+name).classList.add("active");
+  document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-nav")===name)});
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(name==="stats")renderStats(); if(name==="levels")renderLevels(); if(name==="home")renderHome();
+}
+function xpNeeded(){return player.level*100;}
+function addXP(n){player.xp+=n;while(player.xp>=xpNeeded()){player.xp-=xpNeeded();player.level++;toast("Level Up! "+rankFor(player.level).name+" — Level "+player.level);beep(880,.15);setTimeout(function(){beep(1180,.2)},140);}updateHUD();}
+function updateHUD(){ $("coinVal").textContent=player.coins; $("streakVal").textContent=player.streak; var need=xpNeeded(); $("xpFill").style.width=Math.round(player.xp/need*100)+"%"; $("xpText").textContent=player.xp+"/"+need; $("rankBadge").textContent=rankFor(player.level).name.toUpperCase()+" • LVL "+player.level; updateComboBadge(); }
+function updateComboBadge(){ var m=comboMult(); var b=$("comboBadge"); if(m>1&&!G.over){ b.textContent="COMBO ×"+m+" — "+player.streak+" win streak bonus"; b.classList.add("show"); } else b.classList.remove("show"); }
+function renderHome(){ $("qsPlayed").textContent=player.played; $("qsWon").textContent=player.won; $("qsStreak").textContent=player.streak; $("qsBest").textContent=player.fastest?player.fastest:"—";
+  var done=Object.keys(campaign.stars).length; $("campText").textContent=done+" / 20 levels"; $("campFill").style.width=(done/20*100)+"%";
+  $("campSub").textContent=done>=20?"Campaign complete — replay levels for ★★★!":(done>=14?"World 3: Expert ranges up to 1–2000.":done>=7?"World 2 unlocked — ranges up to 1–400.":"Clear World 1 (levels 1–7) to unlock bigger ranges."); }
+function levelConfig(n){var max=[30,40,50,60,75,90,100,120,150,180,200,250,300,400,500,600,750,1000,1500,2000][n-1];var tries=max<=100?8:(max<=300?9:10);return {min:1,max:max,tries:tries};}
+function worldOf(n){ return n<=7?1:(n<=14?2:3); }
+function renderLevels(){
+  var worlds=[{n:1,label:"World 1 — Warm-Up • 1–100",from:1,to:7},{n:2,label:"World 2 — Hunter • 1–400",from:8,to:14},{n:3,label:"World 3 — Expert • 1–2000",from:15,to:20}];
+  var html="";
+  worlds.forEach(function(w){ html+='<div class="world-label">'+w.label+'</div><div class="level-grid">';
+    for(var i=w.from;i<=w.to;i++){ var locked=i>campaign.unlocked; var st=campaign.stars[i]||0; var stars=st?("★".repeat(st)+"☆".repeat(3-st)):(locked?"🔒 locked":"☆☆☆"); if(locked) stars="Locked"; else if(!st) stars="☆☆☆";
+      html+='<button class="level-cell '+(locked?"locked":"")+(campaign.stars[i]?" done":"")+(i===campaign.unlocked&&!campaign.stars[i]?" current":"")+'" data-level="'+i+'" '+(locked?"disabled":"")+'><span>'+i+'</span><small>'+(locked?"Locked":("★".repeat(st)+"☆".repeat(3-st)))+'</small><small>1–'+levelConfig(i).max+'</small></button>'; }
+    html+='</div>'; });
+  $("levelWrap").innerHTML=html; $("levelProgress").textContent=Math.min(20,campaign.unlocked)+" / 20 unlocked";
+  document.querySelectorAll(".level-cell").forEach(function(c){c.addEventListener("click",function(){startCampaign(parseInt(c.getAttribute("data-level"),10));});});
+}
+function renderStats(){ $("stScore").textContent=player.score; $("stCoins").textContent=player.coins; $("stWinRate").textContent=player.played?Math.round(player.won/player.played*100)+"%":"—"; $("stWinDetail").textContent=player.played?(player.won+" wins from "+player.played+" games"):"No games yet"; $("stBestStreak").textContent=player.bestStreak; $("stAvg").textContent=player.won?(player.totalWinGuesses/player.won).toFixed(1):"—"; $("stSurvival").textContent=player.bestSurvival||0;
+  var rk=rankFor(player.level), nx=nextRank(player.level); $("rankBig").textContent=rk.name+" — Level "+player.level;
+  $("rankNext").textContent=nx?("Next rank: "+nx.name+" at Level "+nx.min+". Keep winning to climb."):"Top rank reached — you're a Legend.";
+  var need=xpNeeded(); $("rankFill").style.width=Math.round(player.xp/need*100)+"%"; $("rankXpText").textContent=player.xp+" / "+need+" XP to Level "+(player.level+1);
+  if(!scores.length){$("leaderboard").innerHTML='<div class="lb-row"><span class="rank">–</span><span>No scores yet — win a game to appear here.</span></div>';}
+  else{var sorted=scores.slice().sort(function(a,b){return b.pts-a.pts}).slice(0,5); $("leaderboard").innerHTML=sorted.map(function(s,i){return '<div class="lb-row"><span class="rank">'+(i+1)+'</span><span>'+esc(s.mode)+' • '+esc(s.diff)+'</span><span style="color:var(--muted);font-size:12px">'+(+s.guesses||0)+' guesses</span><span class="pts">'+(+s.pts||0)+' pts</span></div>';}).join("");}
+  var uc=0; $("achGrid").innerHTML=ACHS.map(function(a){var un=!!player.unlocked[a.id];if(un)uc++;return '<div class="ach '+(un?"unlocked":"locked")+'"><div class="ai"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-'+a.icon+'"/></svg></div><h4>'+a.name+(un?" ✓":"")+'</h4><p>'+a.desc+'</p></div>';}).join(""); $("achCount").textContent=uc+" / "+ACHS.length;
+}
+function checkAch(){ACHS.forEach(function(a){if(!player.unlocked[a.id]&&a.test(player)){player.unlocked[a.id]=true;toast("Achievement: "+a.name);beep(990,.15);}});}
+function stopTimer(){if(G.timer){clearInterval(G.timer);G.timer=null;}}
+function startTimer(){stopTimer();if(G.mode!=="timed")return;G.timer=setInterval(function(){if(G.paused||G.over)return;G.timeLeft--;$("timerNum").textContent=G.timeLeft+"s";$("timerFill").style.width=Math.max(0,G.timeLeft/60*100)+"%";if(G.timeLeft<=10)beep(440,.06);if(G.timeLeft<=0){stopTimer();loseGame("Time's up!");}},1000);}
+function cfg(){
+  if(G.mode==="campaign"&&campaign.level){var c=levelConfig(campaign.level);return {min:c.min,max:c.max,tries:c.tries,label:"1 to "+c.max,base:80+campaign.level*25,coins:15+campaign.level*4,xp:15+campaign.level*3};}
+  if(G.daily){return {min:1,max:200,tries:7,label:"1 to 200",base:260,coins:80,xp:60};}
+  if(G.mode==="survival"){var r=G.survRound;var max=Math.min(1000,50+r*40);return {min:1,max:max,tries:r>=4?7:8,label:"1 to "+max,base:90+r*25,coins:18+r*4,xp:18+r*3};}
+  var d=DIFFS[G.diff];
+  if(G.mode==="zen")return {min:d.min,max:d.max,tries:999,label:d.label,base:Math.round(d.base*.6),coins:10,xp:15};
+  if(G.mode==="timed")return {min:d.min,max:d.max,tries:d.tries,label:d.label,base:d.base+60,coins:d.coins+20,xp:d.xp+15};
+  if(G.mode==="reverse")return {min:d.min,max:d.max,tries:999,label:d.label,base:d.base,coins:d.coins,xp:d.xp};
+  return d;
+}
+function optimalSteps(){var d=cfg();return Math.max(1,Math.ceil(Math.log2(Math.max(2,d.max-d.min+1))));}
+function coachSuggestion(){ return Math.floor((G.low+G.high)/2); }
+function updateCoach(){
+  var box=$("coachBox");
+  if(!settings.coach||G.over||G.mode==="reverse"||G.mode==="zen"){box.classList.remove("show");return;}
+  var s=coachSuggestion(); var left=G.high-G.low+1;
+  $("coachText").textContent="Best next guess is "+s+" — it splits the remaining "+left+" numbers in half. Optimal play solves this in ~"+optimalSteps()+" guesses.";
+  box.classList.add("show");
+}
+function newGame(){
+  var d=cfg(); stopTimer();
+  G.secret=Math.floor(Math.random()*(d.max-d.min+1))+d.min;
+  G.triesTotal=d.tries; G.triesLeft=d.tries; G.guesses=[]; G.input=""; G.over=false; G.paused=false; G.low=d.min; G.high=d.max; G.timeLeft=60; G.aiLow=d.min; G.aiHigh=d.max; G.aiGuesses=0;
+  G.revPhase="set"; G.revCount=0;
+  if(G.mode==="survival"&&!G.survActive){ G.survActive=true; G.survRound=1; G.survLives=3; G.survScore=0; d=cfg(); G.secret=Math.floor(Math.random()*(d.max-d.min+1))+d.min; G.triesTotal=d.tries; G.triesLeft=d.tries; G.low=d.min; G.high=d.max; }
+  if(G.mode!=="survival") G.survActive=false;
+  $("survivalBar").className="survival-bar"+(G.mode==="survival"?" show":"");
+  if(G.mode==="survival") updateSurvivalBar();
+  $("reverseControls").className="reverse-controls"; $("reverseHint").style.display="none";
+  $("powersRow").style.display=(G.mode==="reverse")?"none":"grid";
+  $("orbText").textContent="?"; $("orb").style.background=""; $("orb").className="orb"+(settings.anim?" pulse":"");
+  var titles={classic:"I'm thinking of a number…",timed:"I'm thinking of a number…",zen:"I'm thinking of a number…",duel:"Race the AI! Same secret number.",reverse:"Your turn — pick a secret number",survival:"Survival — Round "+G.survRound};
+  $("heroTitle").textContent=G.mode==="campaign"?("Level "+campaign.level+" — find the number!"):(titles[G.mode]||titles.classic);
+  $("heroSub").textContent=G.mode==="reverse"?"Type your secret below and lock it in. Then answer Higher / Lower honestly while the AI hunts.":G.mode==="survival"?("Clear the round to advance. You have "+G.survLives+" lives for the whole run."):G.mode==="zen"?"Unlimited tries — relax and practice.":(G.mode==="timed"?"60 seconds! Guess fast for bonus coins.":"Use hints & power-ups to find it fast.");
+  $("rangeLabel").textContent=d.label;
+  $("modeLabel").textContent=(MODES[G.mode]?MODES[G.mode].name:G.mode)+(G.mode==="campaign"?" "+campaign.level:"")+(G.mode==="survival"?" R"+G.survRound:"");
+  $("aiLabel").style.display=G.mode==="duel"?"inline-flex":"none"; $("aiLabel").innerHTML='<svg class="icn icn-sm" aria-hidden="true"><use href="#i-bot"/></svg> AI: thinking…';
+  $("aiLog").innerHTML=G.mode==="duel"?"The AI guesses right after you, every turn.":G.mode==="reverse"?"Pick a tricky number — edge numbers take the AI longer to find.":"";
+  $("timerBar").className="timerbar"+(G.mode==="timed"?" show":""); $("timerText").className="timer-text"+(G.mode==="timed"?" show":""); $("timerNum").textContent="60s"; $("timerFill").style.width="100%";
+  if(G.mode==="reverse"){ $("fbMain").textContent="Pick your secret number"; $("fbSub").textContent="Range "+d.label+". Lock it in — the AI will try to find it with binary search."; $("guessBtn").textContent="Lock Number →"; }
+  else { $("fbMain").textContent="Make your first guess"; $("fbSub").textContent="Range "+d.label+" • "+(d.tries>=999?"Unlimited tries":d.tries+" tries")+". Closer = hotter."; $("guessBtn").textContent="Guess →"; }
+  $("fbMain").className="fb-main";
+  $("meterFill").style.width="8%"; $("chips").innerHTML=""; $("historyEmpty").style.display="block"; $("historyEmpty").textContent=G.mode==="reverse"?"AI guesses will appear here.":"No guesses yet — ↑ too low / ↓ too high."; $("historyCount").textContent="0 guesses";
+  updateDisplay(); renderHearts(); updateRange(); updateCoach(); updateComboBadge(); startTimer();
+}
+function updateSurvivalBar(){ $("survRound").textContent="Round "+G.survRound; $("survLives").textContent="♥".repeat(G.survLives)+" Lives: "+G.survLives; $("survScore").textContent="Score "+G.survScore; }
+function renderHearts(){ if(G.mode==="reverse"){ $("heartsLabel").textContent="AI hunts you"; return; } if(G.triesTotal>=999){$("heartsLabel").textContent="∞ tries";return;} var s=""; for(var i=0;i<Math.min(G.triesTotal,10);i++) s+='<svg class="'+(i<G.triesLeft?"heart-on":"heart-off")+'" aria-hidden="true"><use href="#i-heart"/></svg>'; $("heartsLabel").innerHTML=s+(G.triesTotal>10?" ×"+G.triesLeft:""); }
+function updateRange(){var d=cfg();var total=Math.max(1,d.max-d.min);var left=((G.low-d.min)/total)*100;var w=Math.max(3,((G.high-G.low)/total)*100);$("rangeFill").style.left=left+"%";$("rangeFill").style.width=w+"%";$("lowNum").textContent=G.low;$("highNum").textContent=G.high;}
+function updateDisplay(){var has=G.input.length>0;$("displayValue").style.display=has?"block":"none";$("displayPh").style.display=has?"none":"block";$("displayValue").textContent=G.input;$("displayBox").classList.toggle("has",has);$("guessBtn").disabled=!has||G.over||(G.mode==="reverse"&&G.revPhase!=="set");}
+function setInput(v){G.input=v;updateDisplay();}
+function addKey(k){if(G.over||G.paused)return;var d=cfg();if(k==="clear"){setInput("");return;}if(k==="back"){setInput(G.input.slice(0,-1));return;}if(G.input.length>=String(d.max).length)return;if(G.input==="0")G.input="";setInput(G.input+k);beep(520,.05);}
+function proxOf(g){var d=cfg();var dist=Math.abs(g-G.secret);var range=d.max-d.min;return {dist:dist,pct:Math.max(.04,Math.min(1,1-dist/range))};}
+function tempText(dist,range){var r=dist/range;if(r<.03)return "Burning hot — almost there";if(r<.08)return "Very hot — super close";if(r<.16)return "Warm — getting closer";if(r<.32)return "Cool — still a way to go";return "Ice cold — far away";}
+function renderHistory(){$("historyEmpty").style.display="none";$("chips").innerHTML=G.guesses.map(function(g){var cls=g===G.secret?"correct":(g>G.secret?"high":"low");var a=g===G.secret?"✓":(g>G.secret?"↓ high":"↑ low");return '<span class="chip '+cls+'">'+g+' <small>'+a+'</small></span>';}).join("");$("historyCount").textContent=G.guesses.length+(G.guesses.length===1?" guess":" guesses");}
+function aiTurn(){if(G.mode!=="duel"||G.over)return;var guess=Math.floor((G.aiLow+G.aiHigh)/2);G.aiGuesses++;var res=guess===G.secret?"found it!":(guess<G.secret?"too low ↑":"too high ↓");if(guess<G.secret)G.aiLow=guess+1;if(guess>G.secret)G.aiHigh=guess-1;$("aiLabel").innerHTML='<svg class="icn icn-sm" aria-hidden="true"><use href="#i-bot"/></svg> AI guessed '+guess+" ("+G.aiGuesses+")";$("aiLog").innerHTML="AI's last guess: <b>"+guess+"</b> — "+res+"<br>AI range now "+G.aiLow+" – "+G.aiHigh+".";if(guess===G.secret){loseGame("The AI found it first!");}}
+/* Reverse mode */
+function reverseLock(){
+  var d=cfg(); var val=parseInt(G.input,10); if(isNaN(val))return;
+  if(val<d.min||val>d.max){$("fbMain").textContent="Out of range!";$("fbSub").textContent="Pick between "+d.min+" and "+d.max+".";beep(180,.15,"sawtooth");return;}
+  G.revSecret=val; G.revPhase="guess"; G.low=d.min; G.high=d.max; setInput("");
+  $("guessBtn").textContent="Guess →"; $("powersRow").style.display="none";
+  $("fbMain").textContent="Locked in! AI is hunting…"; $("fbSub").textContent="Answer Higher / Lower honestly. The longer you stump it, the more you score.";
+  reverseAiGuess();
+}
+function reverseAiGuess(){
+  if(G.low>G.high){ $("fbMain").textContent="That can't be right…"; $("fbSub").textContent="Your answers don't match any number in range — the hints contradicted each other. Round over."; loseReverse(true); return; }
+  G.revGuess=Math.floor((G.low+G.high)/2); G.revCount++;
+  $("orbText").textContent=G.revGuess;
+  $("fbMain").textContent="AI guesses: "+G.revGuess; $("fbMain").className="fb-main";
+  $("fbSub").textContent="AI attempt #"+G.revCount+" • Possible range "+G.low+" – "+G.high+". Is your number Higher or Lower?";
+  $("reverseControls").className="reverse-controls show"; $("reverseHint").style.display="block";
+  updateRange(); updateDisplay();
+  G.guesses.push(G.revGuess); $("historyEmpty").style.display="none";
+  $("chips").innerHTML=G.guesses.map(function(g,i){return '<span class="chip">AI #'+(i+1)+': '+g+'</span>';}).join("");
+  $("historyCount").textContent=G.revCount+" AI guesses";
+  beep(620,.08);
+}
+function reverseAnswer(dir){
+  if(G.over||G.revPhase!=="guess")return;
+  if(dir==="correct"){
+    if(G.revGuess!==G.revSecret){ toast("Not quite — be honest! That wasn't your number."); beep(200,.12,"sawtooth"); return; }
+    winReverse(); return;
+  }
+  if(dir==="higher"){
+    if(G.revSecret<G.revGuess){ toast("Careful — your number is actually lower. Answer honestly!"); }
+    G.low=G.revGuess+1;
+  } else {
+    if(G.revSecret>G.revGuess){ toast("Careful — your number is actually higher. Answer honestly!"); }
+    G.high=G.revGuess-1;
+  }
+  buzz(30); reverseAiGuess();
+}
+function winReverse(){
+  G.over=true; $("reverseControls").className="reverse-controls"; $("reverseHint").style.display="none";
+  var d=cfg(); var opt=optimalSteps(); var mult=comboMult();
+  var bonus=Math.max(0,G.revCount-opt)*18;
+  var pts=Math.round((d.base+bonus)*mult); var coins=Math.round((d.coins+Math.max(0,G.revCount-opt)*6)*mult); var xp=d.xp+(G.revCount>=7?15:0);
+  player.score+=pts; player.coins+=coins; player.played++; player.won++; player.streak++; player.bestStreak=Math.max(player.bestStreak,player.streak);
+  if(G.revCount>=7) player.reverseWin=true;
+  if(G.diff==="expert") player.expertWin=true;
+  scores.push({mode:"Reverse",diff:G.diff,guesses:G.revCount,pts:pts});
+  addXP(xp); checkAch(); updateHUD(); renderHome();
+  $("orbText").textContent=G.revSecret; $("orb").style.background="#16a34a"; $("orb").className="orb pop";
+  $("fbMain").textContent="AI found "+G.revSecret+" in "+G.revCount+" guesses"; $("fbMain").className="fb-main win";
+  $("resEmoji").innerHTML='<svg class="icn icn-xl" aria-hidden="true"><use href="#i-bot"/></svg>';
+  $("resTitle").textContent=G.revCount>=opt+3?"You stumped the AI!":G.revCount>=7?"Great defence!":"AI was quick this time";
+  $("resText").innerHTML="Your secret was <b>"+G.revSecret+"</b>. The AI needed <b>"+G.revCount+" guesses</b> (optimal is ~"+opt+").<br>Streak: "+player.streak+" • Level "+player.level;
+  $("resStars").textContent=G.revCount>=opt+2?"★★★":G.revCount>=opt?"★★☆":"★☆☆";
+  $("resEff").textContent="Defence rating: AI took "+G.revCount+" guesses vs optimal "+opt+" — "+(G.revCount>=opt+2?"excellent, you picked a tricky spot!":G.revCount>=opt?"solid defence.":"try an edge number next time.");
+  $("resPoints").textContent="+"+pts; $("resCoins").textContent="+"+coins; $("resXp").textContent="+"+xp;
+  $("resNextBtn").textContent="Play Reverse Again";
+  beep(660,.12); setTimeout(function(){beep(880,.14)},120); buzz([80,50,120]);
+  if(settings.confetti&&settings.anim)launchConfetti();
+  setTimeout(function(){$("resultOverlay").classList.add("show");},450);
+}
+function loseReverse(contradiction){
+  if(G.over)return; G.over=true; $("reverseControls").className="reverse-controls"; $("reverseHint").style.display="none";
+  player.played++; player.streak=0; checkAch(); renderHome(); updateHUD();
+  $("resEmoji").innerHTML='<svg class="icn icn-xl" aria-hidden="true"><use href="#i-flag"/></svg>';
+  $("resTitle").textContent="Contradiction detected"; $("resText").innerHTML="Your Higher/Lower answers ruled out every number — including your secret <b>"+G.revSecret+"</b>. Answer honestly and the AI's binary search always works.";
+  $("resStars").textContent="☆☆☆"; $("resEff").textContent="Tip: Higher means your secret is bigger than the AI's guess."; $("resPoints").textContent="+0"; $("resCoins").textContent="+0"; $("resXp").textContent="+5"; addXP(5);
+  $("resNextBtn").textContent="Try Again"; beep(200,.25,"sawtooth");
+  setTimeout(function(){$("resultOverlay").classList.add("show");},400);
+}
+function doGuess(){
+  if(G.mode==="reverse"&&G.revPhase==="set"){ reverseLock(); return; }
+  if(G.over||G.paused)return; var d=cfg(); var val=parseInt(G.input,10); if(isNaN(val))return;
+  if(val<d.min||val>d.max){$("fbMain").textContent="Out of range!";$("fbMain").className="fb-main warm";$("fbSub").textContent="Pick between "+d.min+" and "+d.max+".";shakeOrb();beep(180,.15,"sawtooth");buzz(80);return;}
+  if(G.guesses.indexOf(val)!==-1){$("fbMain").textContent="Already tried "+val;$("fbSub").textContent="Save your tries — pick a new number.";beep(220,.1);return;}
+  G.guesses.push(val); if(G.triesTotal<999)G.triesLeft--; var p=proxOf(val); $("meterFill").style.width=Math.round(p.pct*100)+"%";
+  if(val<G.secret)G.low=Math.max(G.low,val+1); if(val>G.secret)G.high=Math.min(G.high,val-1);
+  updateRange(); renderHearts(); renderHistory(); setInput(""); updateCoach();
+  if(val===G.secret){winGame();return;}
+  var high=val>G.secret; $("fbMain").textContent=high?"↓ Too high — try lower":"↑ Too low — try higher"; $("fbMain").className="fb-main "+(p.pct>.82?"hot":p.pct>.55?"warm":"cold");
+  $("fbSub").textContent=tempText(p.dist,d.max-d.min)+" • "+(G.triesTotal>=999?"∞ tries":G.triesLeft+" tries left")+" • Range now "+G.low+" – "+G.high+".";
+  shakeOrb(); beep(high?300:380,.12); buzz(40);
+  if(G.mode==="duel") aiTurn();
+  if(!G.over&&G.triesTotal<999&&G.triesLeft<=0){
+    if(G.mode==="survival"){ survivalLoseRound(); } else loseGame("Out of tries!");
+  }
+}
+function shakeOrb(){if(!settings.anim)return;$("orb").classList.remove("shake");void $("orb").offsetWidth;$("orb").classList.add("shake");}
+function starsFor(used,total){if(used<=Math.ceil(total*.4))return 3;if(used<=Math.ceil(total*.7))return 2;return 1;}
+function winGame(){
+  var d=cfg(); var used=G.guesses.length;
+  /* Survival: don't end the run, advance the round */
+  if(G.mode==="survival"){
+    var sPts=Math.max(20,d.base-(used-1)*10+G.triesLeft*4); G.survScore+=sPts;
+    player.score+=sPts; player.coins+=d.coins; addXP(d.xp);
+    if(G.survRound>(player.bestSurvival||0)){ player.bestSurvival=G.survRound; }
+    checkAch(); updateHUD(); renderHome();
+    $("fbMain").textContent="Round "+G.survRound+" cleared! It was "+G.secret; $("fbMain").className="fb-main win";
+    $("fbSub").textContent="+"+sPts+" pts • Run score: "+G.survScore+" • Next round is harder…";
+    beep(760,.12); setTimeout(function(){beep(1020,.16)},130); buzz([60,40,100]);
+    if(settings.confetti&&settings.anim)launchConfetti();
+    G.survRound++; updateSurvivalBar();
+    setTimeout(function(){ if(G.survActive){ var keepRound=G.survRound,keepLives=G.survLives,keepScore=G.survScore; newGameSurvivalRound(keepRound,keepLives,keepScore); } },1400);
+    return;
+  }
+  G.over=true; stopTimer(); var timeBonus=G.mode==="timed"?G.timeLeft:0; var mult=comboMult();
+  var pts=Math.round(Math.max(20,d.base-(used-1)*12+G.triesLeft*4+timeBonus)*mult); var coins=Math.round((d.coins+(G.mode==="timed"?Math.ceil(G.timeLeft/3):0))*mult); var xp=d.xp;
+  player.score+=pts; player.coins+=coins; player.played++; player.won++; player.streak++; player.bestStreak=Math.max(player.bestStreak,player.streak); player.totalWinGuesses+=used; if(!player.fastest||used<player.fastest)player.fastest=used;
+  if(used===1)player.perfectWin=true;
+  if(G.diff==="expert")player.expertWin=true; if(G.mode==="timed")player.timedWin=true; if(G.mode==="duel")player.duelWin=true;
+  if(G.daily){G.daily=false;}
+  var stars=starsFor(used,G.triesTotal>=999?10:G.triesTotal);
+  if(G.mode==="campaign"&&campaign.level){var lv=campaign.level;if(stars>(campaign.stars[lv]||0))campaign.stars[lv]=stars;if(lv===campaign.unlocked&&campaign.unlocked<20)campaign.unlocked++;}
+  scores.push({mode:MODES[G.mode].name,diff:G.mode==="campaign"?("Level "+campaign.level):G.diff,guesses:used,pts:pts});
+  addXP(xp); checkAch(); updateHUD(); renderHome();
+  var opt=optimalSteps(); var eff=Math.min(100,Math.round(opt/Math.max(1,used)*100));
+  $("orbText").textContent=G.secret; $("orb").style.background="#16a34a"; $("orb").className="orb"+(settings.anim?" pop":"");
+  $("fbMain").textContent="Correct! It was "+G.secret; $("fbMain").className="fb-main win"; $("fbSub").textContent="Solved in "+used+(used===1?" try":" tries")+" • +"+pts+" points";
+  $("meterFill").style.width="100%"; $("coachBox").classList.remove("show");
+  $("resEmoji").innerHTML='<svg class="icn icn-xl" aria-hidden="true"><use href="#i-trophy"/></svg>'; $("resTitle").textContent=G.mode==="duel"?"You beat the AI!":(used<=3?"Brilliant! Lightning fast!":"You got it!");
+  $("resText").innerHTML="The number was <b>"+G.secret+"</b>. You solved <b>"+MODES[G.mode].name+"</b> in <b>"+used+" tries</b>"+(mult>1?" with a ×"+mult+" combo bonus":"")+".<br>Streak: "+player.streak+" • "+rankFor(player.level).name+" • Level "+player.level;
+  $("resStars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
+  $("resEff").textContent="Efficiency "+eff+"% — optimal play needs ~"+opt+" guesses, you used "+used+". "+(eff>=85?"Pro-level binary search!":eff>=60?"Good — keep halving the range.":"Tip: always guess the middle.");
+  $("resPoints").textContent="+"+pts; $("resCoins").textContent="+"+coins; $("resXp").textContent="+"+xp;
+  $("resNextBtn").textContent=G.mode==="campaign"?"Next Level":"Play Again";
+  beep(660,.12); setTimeout(function(){beep(880,.14)},120); setTimeout(function(){beep(1100,.2)},260); buzz([80,50,120]);
+  if(settings.confetti&&settings.anim)launchConfetti();
+  setTimeout(function(){$("resultOverlay").classList.add("show");},450);
+}
+function newGameSurvivalRound(round,lives,score){
+  G.survRound=round; G.survLives=lives; G.survScore=score; G.survActive=true;
+  var d=cfg(); stopTimer();
+  G.secret=Math.floor(Math.random()*(d.max-d.min+1))+d.min; G.triesTotal=d.tries; G.triesLeft=d.tries; G.guesses=[]; G.input=""; G.over=false; G.low=d.min; G.high=d.max;
+  $("orbText").textContent="?"; $("orb").style.background=""; $("orb").className="orb"+(settings.anim?" pulse":"");
+  $("heroTitle").textContent="Survival — Round "+round; $("heroSub").textContent="Range grows every round. Lives left: "+lives+".";
+  $("rangeLabel").textContent=d.label; $("modeLabel").textContent="Survival R"+round;
+  $("fbMain").textContent="Round "+round+" — make your first guess"; $("fbMain").className="fb-main"; $("fbSub").textContent="Range "+d.label+" • "+d.tries+" tries.";
+  $("meterFill").style.width="8%"; $("chips").innerHTML=""; $("historyEmpty").style.display="block"; $("historyCount").textContent="0 guesses";
+  $("survivalBar").className="survival-bar show"; updateSurvivalBar();
+  updateDisplay(); renderHearts(); updateRange(); updateCoach();
+}
+function survivalLoseRound(){
+  G.survLives--; player.streak=0;
+  if(G.survLives>0){
+    toast("Round lost — "+G.survLives+" lives left. The number was "+G.secret);
+    beep(200,.2,"sawtooth"); buzz(120); updateHUD();
+    var r=G.survRound,l=G.survLives,s=G.survScore;
+    setTimeout(function(){ newGameSurvivalRound(r,l,s); },900);
+  } else {
+    G.survActive=false; G.over=true;
+    player.played++; if(G.survRound-1>(player.bestSurvival||0)) player.bestSurvival=G.survRound-1;
+    checkAch(); renderHome(); updateHUD();
+    $("orbText").textContent=G.secret; $("orb").style.background="#dc2626"; $("orb").className="orb";
+    $("resEmoji").innerHTML='<svg class="icn icn-xl" aria-hidden="true"><use href="#i-shield"/></svg>';
+    $("resTitle").textContent="Survival Over — "+(G.survRound-1)+" rounds cleared";
+    $("resText").innerHTML="Run score: <b>"+G.survScore+" pts</b>. The last number was <b>"+G.secret+"</b>.<br>Best run: "+(player.bestSurvival||0)+" rounds.";
+    $("resStars").textContent=(G.survRound-1)>=8?"★★★":(G.survRound-1)>=5?"★★☆":"★☆☆";
+    $("resEff").textContent="Survival rewards calm, optimal guesses — one wasted try can cost a life.";
+    $("resPoints").textContent="+"+G.survScore; $("resCoins").textContent="+0"; $("resXp").textContent="+10"; addXP(10);
+    $("resNextBtn").textContent="Run It Again"; beep(200,.25,"sawtooth"); buzz(150);
+    setTimeout(function(){$("resultOverlay").classList.add("show");},400);
+  }
+}
+function loseGame(reason){if(G.over)return;G.over=true;stopTimer();player.played++;player.streak=0;checkAch();renderHome();updateHUD();
+  $("orbText").textContent=G.secret;$("orb").style.background="#dc2626";$("orb").className="orb";
+  $("fbMain").textContent=reason;$("fbMain").className="fb-main hot";$("fbSub").textContent="The number was "+G.secret+".";$("coachBox").classList.remove("show");
+  $("resEmoji").innerHTML='<svg class="icn icn-xl" aria-hidden="true"><use href="#i-flag"/></svg>';$("resTitle").textContent=reason;$("resText").innerHTML="The secret number was <b>"+G.secret+"</b>.<br>Tip: always guess the middle of the remaining range.";
+  $("resStars").textContent="☆☆☆";$("resEff").textContent="Optimal play solves "+cfg().label+" in ~"+optimalSteps()+" guesses. Turn on Smart Coach to learn the pattern.";$("resPoints").textContent="+0";$("resCoins").textContent="+0";$("resXp").textContent="+5";addXP(5);
+  $("resNextBtn").textContent="Try Again";beep(200,.25,"sawtooth");buzz(150);
+  setTimeout(function(){$("resultOverlay").classList.add("show");},400);
+}
+function launchConfetti(){if(!settings.anim)return;var box=$("confetti");box.innerHTML="";var colors=["#0d9488","#f59e0b","#ef4444","#3b82f6","#22c55e"];for(var i=0;i<42;i++){var el=document.createElement("i");el.style.left=(Math.random()*100)+"%";el.style.background=colors[i%colors.length];el.style.animationDuration=(900+Math.random()*900)+"ms";el.style.animationDelay=(Math.random()*250)+"ms";box.appendChild(el);}setTimeout(function(){box.innerHTML=""},2400);}
+function spend(cost){if(player.coins<cost){toast("Not enough coins — win games to earn more!");beep(200,.12,"sawtooth");return false;}player.coins-=cost;updateHUD();return true;}
+function powerMsg(main,sub){$("fbMain").textContent=main;$("fbMain").className="fb-main warm";$("fbSub").textContent=sub;beep(740,.1);}
+$("powParity").addEventListener("click",function(){if(G.over||G.mode==="reverse")return;if(!spend(15))return;powerMsg("Parity Hint","The secret number is "+(G.secret%2===0?"EVEN":"ODD")+". Range: "+G.low+" – "+G.high+".");checkAch();});
+$("powNarrow").addEventListener("click",function(){if(G.over||G.mode==="reverse")return;if(!spend(30))return;var third=Math.max(1,Math.floor((cfg().max-cfg().min)/3));var s=G.secret,d=cfg();var zone=s<=d.min+third?"LOWER third":(s>d.max-third?"UPPER third":"MIDDLE third");powerMsg("Narrow Hint","The number is in the "+zone+" of "+d.min+"–"+d.max+".");});
+$("powTry").addEventListener("click",function(){if(G.over||G.mode==="reverse")return;if(G.triesTotal>=999){toast("Unlimited tries already");return;}if(!spend(40))return;G.triesLeft++;G.triesTotal++;renderHearts();powerMsg("Extra Try Added","You now have "+G.triesLeft+" tries left.");});
+$("powReveal").addEventListener("click",function(){if(G.over||G.mode==="reverse")return;if(!spend(60))return;var s=G.secret;var clues=[];if(s>=10)clues.push("it has "+String(s).length+" digits");var divs=[3,5,7].filter(function(n){return s%n===0});clues.push(divs.length?("divisible by "+divs.join(" & ")):"NOT divisible by 3, 5 or 7");powerMsg("Reveal Hint","Secret intel: "+clues.join(" • ")+".");});
+$("coachUseBtn").addEventListener("click",function(){ if(G.over)return; setInput(String(coachSuggestion())); beep(700,.07); toast("Coach pick filled in — hit Guess"); });
+$("rcHigher").addEventListener("click",function(){reverseAnswer("higher");});
+$("rcLower").addEventListener("click",function(){reverseAnswer("lower");});
+$("rcCorrect").addEventListener("click",function(){reverseAnswer("correct");});
+function setMode(m){G.mode=m;G.daily=false;campaign.level=null;G.survActive=false;document.querySelectorAll("#modeChips .chip-sel").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-mode")===m)});newGame();}
+function startCampaign(lv){campaign.level=lv;G.mode="campaign";G.daily=false;G.survActive=false;showScreen("game");newGame();toast("Level "+lv+" — World "+worldOf(lv)+" • 1 to "+levelConfig(lv).max);}
+document.querySelectorAll("#modeChips .chip-sel").forEach(function(b){b.addEventListener("click",function(){setMode(b.getAttribute("data-mode"));beep(600,.07);});});
+document.querySelectorAll("#diffChips .chip-sel").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll("#diffChips .chip-sel").forEach(function(x){x.classList.remove("active")});b.classList.add("active");G.diff=b.getAttribute("data-diff");if(G.mode==="campaign"){G.mode="classic";}if(G.mode==="survival"){G.survActive=false;}newGame();beep(600,.07);});});
+document.querySelectorAll("[data-goto]").forEach(function(el){el.addEventListener("click",function(){var target=el.getAttribute("data-goto");var m=el.getAttribute("data-mode");showScreen(target);if(target==="game"&&m){setMode(m);}});});
+document.querySelectorAll(".nav-btn").forEach(function(b){b.addEventListener("click",function(){var n=b.getAttribute("data-nav");showScreen(n);if(n==="game"&&G.over)newGame();beep(540,.05);});});
+$("dailyBtn").addEventListener("click",function(){G.mode="classic";G.daily=true;campaign.level=null;G.survActive=false;showScreen("game");newGame();$("modeLabel").textContent="Daily Challenge";toast("Daily Challenge — good luck!");});
+$("dailyText").textContent="Today ("+new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"})+"): Guess 1–200 in 7 tries. Reward: +80 coins.";
+$("padGrid").addEventListener("click",function(e){var b=e.target.closest("[data-key]");if(!b)return;addKey(b.getAttribute("data-key"));});
+$("clearBtn").addEventListener("click",function(){setInput("");});
+$("guessBtn").addEventListener("click",doGuess);
+$("restartBtn").addEventListener("click",function(){G.survActive=false;newGame();toast("New round started");});
+$("giveUpBtn").addEventListener("click",function(){if(G.over)return;if(G.mode==="reverse"){G.over=true;$("reverseControls").className="reverse-controls";toast("Round ended — your secret was "+G.revSecret||"");newGame();}else if(G.mode==="survival"){G.survLives=1;survivalLoseRound();}else loseGame("You gave up");});
+$("pauseBtn").addEventListener("click",function(){if(G.over)return;G.paused=true;$("pauseOverlay").classList.add("show");});
+$("resumeBtn").addEventListener("click",function(){G.paused=false;$("pauseOverlay").classList.remove("show");});
+$("pauseRestartBtn").addEventListener("click",function(){$("pauseOverlay").classList.remove("show");G.survActive=false;newGame();});
+$("pauseHomeBtn").addEventListener("click",function(){$("pauseOverlay").classList.remove("show");stopTimer();showScreen("home");});
+$("soundBtn2").addEventListener("click",function(){settings.sound=!settings.sound;syncSettingsUI();toast(settings.sound?"Sound ON":"Sound OFF");if(settings.sound)beep(700,.08);});
+$("resNextBtn").addEventListener("click",function(){$("resultOverlay").classList.remove("show");if(G.mode==="campaign"&&campaign.stars[campaign.level]){startCampaign(Math.min(20,campaign.level+1));}else{G.survActive=false;newGame();}window.scrollTo({top:0,behavior:"smooth"});});
+$("resHomeBtn").addEventListener("click",function(){$("resultOverlay").classList.remove("show");G.survActive=false;showScreen("home");});
+/* Settings */
+function bindSwitch(id,key,after){$(id).addEventListener("click",function(){settings[key]=!settings[key];syncSettingsUI();if(after)after();});}
+function syncSettingsUI(){
+  $("swSound").classList.toggle("on",settings.sound); $("swVibrate").classList.toggle("on",settings.vibrate);
+  $("swAnim").classList.toggle("on",settings.anim&&settings.confetti!==false); $("swCoach").classList.toggle("on",settings.coach);
+  $("soundBtn2").innerHTML=settings.sound?'<svg class="icn icn-sm" aria-hidden="true"><use href="#i-volume"/></svg> Sound':'<svg class="icn icn-sm" aria-hidden="true"><use href="#i-volume-x"/></svg> Muted';
+  document.body.classList.toggle("no-anim",!settings.anim); $("orb").classList.toggle("pulse",settings.anim&&!G.over); updateCoach();
+}
+bindSwitch("swSound","sound"); bindSwitch("swVibrate","vibrate",function(){if(settings.vibrate)buzz(60);});
+$("swAnim").addEventListener("click",function(){ var on=!(settings.anim&&settings.confetti); settings.anim=on; settings.confetti=on; syncSettingsUI(); });
+bindSwitch("swCoach","coach");
+function showInfo(title,html){$("infoTitle").textContent=title;$("infoBody").innerHTML=html;$("infoOverlay").classList.add("show");}
+$("infoCloseBtn").addEventListener("click",function(){$("infoOverlay").classList.remove("show");});
+$("howBtn").addEventListener("click",function(){showInfo("How to Play",'<div class="how-step"><div class="n">1</div><div><b>Classic / Timed / Zen / Duel</b><p>Guess the secret number. ↑ go higher, ↓ go lower. Timed gives you 60s, Duel races the AI, Zen is unlimited practice.</p></div></div><div class="how-step"><div class="n">2</div><div><b>Reverse — NEW</b><p>You pick a secret number, the AI hunts it. Answer Higher/Lower honestly. More AI guesses = more points for you.</p></div></div><div class="how-step"><div class="n">3</div><div><b>Survival — NEW</b><p>Clear rounds back-to-back with only 3 lives for the whole run. Ranges grow every round.</p></div></div><div class="how-step"><div class="n">4</div><div><b>Combos, Coach &amp; Power-ups</b><p>Win streaks build a ×1.5 / ×2 combo bonus. Smart Coach shows the optimal guess. Coins buy Parity, Narrow, +1 Try and Reveal hints.</p></div></div>');});
+$("strategyBtn").addEventListener("click",function(){showInfo("Pro Strategy Guide",'<p class="sub" style="text-align:left">• <b>Binary search:</b> Always guess the middle. 1–100 falls in at most 7 guesses, 1–1000 in 10.<br><br>• <b>Use the Coach:</b> It always shows the true midpoint — follow it until the pattern clicks, then play solo.<br><br>• <b>Reverse trick:</b> Edge numbers (like 1, 2, 49, 50) take binary search the longest. Centre numbers fall fastest.<br><br>• <b>Survival:</b> Never waste a guess — one sloppy round can cost a life. Use Narrow before Reveal (cheaper first).<br><br>• <b>Protect the streak:</b> At 3+ wins your combo pays ×1.5, at 6+ it pays ×2. Play Zen to warm up before risking it.</p>');});
+$("resetCampaignBtn").addEventListener("click",function(){campaign={unlocked:1,stars:{},level:null};renderLevels();renderHome();toast("Campaign reset — Level 1 unlocked");});
+$("resetAllBtn").addEventListener("click",function(){player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,bestSurvival:0,unlocked:{}};scores=[];campaign={unlocked:1,stars:{},level:null};G.survActive=false;updateHUD();renderHome();newGame();toast("All progress reset");showScreen("home");});
+document.addEventListener("keydown",function(e){if(!$("screen-game").classList.contains("active"))return;if(e.key>="0"&&e.key<="9")addKey(e.key);else if(e.key==="Backspace")addKey("back");else if(e.key==="Enter")doGuess();else if(e.key==="Escape")setInput("");});
+/* Install */
+var deferredPrompt=null;
+function isStandalone(){return (window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent);}
+function stepRow(n,t,b){return '<div class="how-step"><div class="n">'+n+'</div><div><b>'+t+'</b><p>'+b+'</p></div></div>';}
+function showInstallSteps(){var html="";if(isIOS()){html+=stepRow(1,'Tap Share','In Safari, tap the Share icon at the bottom.');html+=stepRow(2,'Add to Home Screen','Scroll and tap <b>Add to Home Screen</b>.');html+=stepRow(3,'Tap Add','Confirm "Number Quest" and tap <b>Add</b>.');}else{html+=stepRow(1,'Open the menu','In Chrome, tap the three dots at the top right.');html+=stepRow(2,'Tap Install app','Choose <b>Install app</b> / "Add to Home screen".');html+=stepRow(3,'Confirm','Tap <b>Install</b> — it opens full-screen like a real app.');}$("installSteps").innerHTML=html;$("installOverlay").classList.add("show");}
+function tryInstall(){if(isStandalone()){toast("Already installed — you're playing the app version");return;}if(deferredPrompt){var showInstall=deferredPrompt.prompt.bind(deferredPrompt);showInstall();deferredPrompt.userChoice.then(function(c){deferredPrompt=null;});}else{showInstallSteps();}}
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredPrompt=e;});
+window.addEventListener("appinstalled",function(){deferredPrompt=null;toast("Number Quest installed!");beep(880,.15);});
+$("installBtn2").addEventListener("click",tryInstall);
+$("installCloseBtn").addEventListener("click",function(){$("installOverlay").classList.remove("show");});
+/* Save file */
+function saveData(){return {app:"number-quest",version:2,savedAt:new Date().toISOString(),player:player,settings:settings,campaign:{unlocked:campaign.unlocked,stars:campaign.stars},scores:scores};}
+$("exportBtn").addEventListener("click",function(){var blob=new Blob([JSON.stringify(saveData(),null,2)],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");var d=new Date();var stamp=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");a.href=url;a.download="number-quest-save-"+stamp+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500);toast("Save file downloaded — keep it safe");beep(760,.1);});
+$("importBtn").addEventListener("click",function(){$("importFile").click();});
+$("importFile").addEventListener("change",function(){var f=this.files&&this.files[0];this.value="";if(!f)return;var reader=new FileReader();reader.onload=function(){try{var data=JSON.parse(reader.result);if(!data||data.app!=="number-quest"||!data.player)throw new Error("bad");var p=data.player;player={coins:+p.coins||0,xp:+p.xp||0,level:+p.level||1,score:+p.score||0,played:+p.played||0,won:+p.won||0,streak:+p.streak||0,bestStreak:+p.bestStreak||0,fastest:(p.fastest==null?null:+p.fastest),totalWinGuesses:+p.totalWinGuesses||0,expertWin:!!p.expertWin,timedWin:!!p.timedWin,duelWin:!!p.duelWin,reverseWin:!!p.reverseWin,perfectWin:!!p.perfectWin,bestSurvival:+p.bestSurvival||0,unlocked:(p.unlocked&&typeof p.unlocked==="object")?p.unlocked:{}};if(data.settings)settings={sound:data.settings.sound!==false,vibrate:data.settings.vibrate!==false,anim:data.settings.anim!==false,confetti:data.settings.confetti!==false,coach:data.settings.coach!==false};if(data.campaign)campaign={unlocked:Math.min(20,Math.max(1,+data.campaign.unlocked||1)),stars:(data.campaign.stars&&typeof data.campaign.stars==="object")?data.campaign.stars:{},level:null};var OKM=["Classic","Timed Rush","Zen Mode","AI Duel","Daily Challenge","Campaign","Reverse","Survival"];var OKD=["easy","medium","hard","expert"];scores=Array.isArray(data.scores)?data.scores.filter(function(s){return s&&typeof s.pts==="number"&&isFinite(s.pts)&&OKM.indexOf(s.mode)!==-1&&(OKD.indexOf(s.diff)!==-1||/^Level \d{1,2}$/.test(s.diff));}).map(function(s){return {mode:s.mode,diff:s.diff,guesses:Math.max(0,+s.guesses||0),pts:s.pts};}):[];G.mode="classic";G.daily=false;G.survActive=false;document.querySelectorAll("#modeChips .chip-sel").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-mode")==="classic")});updateHUD();renderHome();renderLevels();syncSettingsUI();newGame();toast("Save restored — welcome back, Level "+player.level+"!");beep(880,.15);showScreen("home");}catch(e){toast("That file isn't a Number Quest save — nothing changed");beep(200,.15,"sawtooth");}};reader.readAsText(f);});
+/* Init */
+updateHUD(); renderHome(); renderLevels(); syncSettingsUI(); newGame();
+</script>
+</body>
+</html>
