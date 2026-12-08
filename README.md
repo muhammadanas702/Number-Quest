@@ -30,7 +30,7 @@ python3 -m http.server 8000
 ```
 
 Progress can be backed up from inside the game with **Download Save File**
-and restored with **Restore Save File**. The game does not auto-save to a
+and restored with **Restore Save File**. The game auto-saves on the device, not to a
 server.
 
 > Note: `web/assets/` only contains `manifest.webmanifest` in this repo.

@@ -1,0 +1,31 @@
+# Changelog
+
+## Unreleased — Part 1: bug fixes and auto-save
+
+### Progress
+- Progress now saves automatically on the device (localStorage).
+- Restoring a damaged save file can no longer freeze or crash the game.
+
+### Fairness and rules
+- Daily Challenge, campaign levels 19–20 and Survival from round 4 now always give enough tries to win.
+- Daily Challenge is one attempt per day.
+- Restarting or quitting a round after guessing now ends the win streak.
+- Reverse: false answers are rejected, and ratings and the achievement are now reachable. Quick AI wins no longer build the streak.
+- Power-ups (except +1 Try) work once per round; Narrow now really narrows the range.
+
+### Bugs
+- Survival: no extra life lost or stray round during the pause between rounds.
+- Timed Rush: the clock stops when the game is not on screen.
+- "Quit to Home" no longer leaves the next game frozen.
+- Campaign: losing a replayed level no longer skips to the next one.
+- Daily Challenge: efficiency and scores use the 1–200 range; no false Expert achievement.
+- Mode chips show the real mode; difficulty chips hide where they do not apply.
+- Enter key no longer guesses behind a popup; toasts no longer cut each other short.
+- Survival end screen shows coins and XP earned, and the run is added to Top Scores.
+- Broken logo image replaced.
+
+### Android
+- Save file download no longer crashes below Android 10.
+- No blank screen when the system recreates the app.
+- Back button closes popups and returns to Home before exiting.
+- Removed unneeded file-URL access permissions.

@@ -21,6 +21,8 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.OutputStream;
 
 /**
@@ -57,8 +59,6 @@ public class MainActivity extends Activity {
         s.setDatabaseEnabled(true);
         s.setAllowFileAccess(true);
         s.setAllowContentAccess(true);
-        s.setAllowFileAccessFromFileURLs(true);
-        s.setAllowUniversalAccessFromFileURLs(true);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
         s.setMediaPlaybackRequiresUserGesture(false);
 
@@ -116,9 +116,8 @@ public class MainActivity extends Activity {
             }
         });
 
-        if (savedInstanceState == null) {
-            webView.loadUrl("file:///android_asset/index.html");
-        }
+        // Always load: progress is kept in localStorage by the game itself.
+        webView.loadUrl("file:///android_asset/index.html");
     }
 
     private static String parseFileName(String contentDisposition) {
@@ -147,11 +146,9 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-        } else {
-            super.onBackPressed();
-        }
+        webView.evaluateJavascript("window.nqBack ? window.nqBack() : false", handled -> {
+            if (!"true".equals(handled)) finish();
+        });
     }
 
     @Override
@@ -180,13 +177,21 @@ public class MainActivity extends Activity {
                 try {
                     int comma = dataUrl.indexOf(',');
                     byte[] bytes = Base64.decode(dataUrl.substring(comma + 1), Base64.DEFAULT);
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                        // MediaStore.Downloads does not exist before Android 10.
+                        File file = new File(getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), fileName);
+                        try (OutputStream out = new FileOutputStream(file)) {
+                            out.write(bytes);
+                        }
+                        Toast.makeText(MainActivity.this,
+                                "Saved to: " + file.getAbsolutePath(), Toast.LENGTH_LONG).show();
+                        return;
+                    }
                     ContentValues values = new ContentValues();
                     values.put(MediaStore.MediaColumns.DISPLAY_NAME, fileName);
                     values.put(MediaStore.MediaColumns.MIME_TYPE, "application/json");
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        values.put(MediaStore.MediaColumns.RELATIVE_PATH,
-                                Environment.DIRECTORY_DOWNLOADS);
-                    }
+                    values.put(MediaStore.MediaColumns.RELATIVE_PATH,
+                            Environment.DIRECTORY_DOWNLOADS);
                     ContentResolver resolver = getContentResolver();
                     Uri uri = resolver.insert(
                             MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
