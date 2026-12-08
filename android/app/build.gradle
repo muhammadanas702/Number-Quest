@@ -10,8 +10,13 @@ android {
         applicationId 'ai.muse.numberquest.twa'
         minSdk 24
         targetSdk 34
-        versionCode 3
-        versionName '2.0.0'
+        versionCode 4
+        versionName '2.1.0'
+    }
+
+    // The game in web/ is the only source; it is copied into the APK at build time.
+    sourceSets {
+        main.assets.srcDirs += layout.buildDirectory.dir('webAssets').get().asFile
     }
 
     signingConfigs {
@@ -38,6 +43,12 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 }
+
+tasks.register('copyWeb', Sync) {
+    from rootProject.file('../web')
+    into layout.buildDirectory.dir('webAssets')
+}
+preBuild.dependsOn 'copyWeb'
 
 dependencies {
     // No third-party dependencies: plain android.webkit.WebView only.

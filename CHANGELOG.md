@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.0 — Part 3: icons and Android build
+- New logo, web install icons and Android launcher icons.
+- The APK build copies `web/` automatically.
+- GitHub Actions builds the APK.
+- Version 2.1.0 (versionCode 4). Parts 1 and 2 below are included in it.
+
 ## Unreleased — Part 2: UI redesign
 - New dark arcade theme.
 - Play screen fits on one screen on phones (keypad and Guess always visible); two columns on desktop.

@@ -7,8 +7,7 @@ keystore-pass.txt
 
 # Android build outputs
 local.properties
-/build
-/app/build
+build/
 .gradle/
 *.iml
 
