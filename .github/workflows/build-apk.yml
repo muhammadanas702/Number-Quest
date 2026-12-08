@@ -36,8 +36,38 @@ jobs:
         run: |
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
           gradle assembleRelease -PstoreFile="$RUNNER_TEMP/release.keystore" -PstorePass="$KEYSTORE_PASSWORD" -PkeyAlias="$KEY_ALIAS" -PkeyPass="$KEY_PASSWORD"
+      - name: Keep the signed APK for the release job
+        if: env.KEYSTORE_BASE64 != ''
+        run: cp android/app/build/outputs/apk/release/app-release.apk number-quest.apk
+      - uses: actions/upload-artifact@v4
+        if: env.KEYSTORE_BASE64 != ''
+        with:
+          name: number-quest-release
+          path: number-quest.apk
       - uses: actions/upload-artifact@v4
         with:
           name: number-quest-apk
           path: android/app/build/outputs/apk/**/*.apk
           if-no-files-found: error
+
+  # Publishes the signed APK as a GitHub Release, which the app checks for updates.
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: number-quest-release
+          merge-multiple: true
+      - name: Publish release for a new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -f number-quest.apk ]; then echo "::warning::No signing secrets, so no release was published."; exit 0; fi
+          VERSION=$(grep -oP "versionName '\K[^']+" android/app/build.gradle)
+          if gh release view "v$VERSION" >/dev/null 2>&1; then echo "v$VERSION already released."; exit 0; fi
+          gh release create "v$VERSION" number-quest.apk --target "$GITHUB_SHA" --title "Number Quest $VERSION" --notes "See CHANGELOG.md"

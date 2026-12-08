@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.0 — Part 5: in-app update
+- The Android app checks GitHub Releases and shows an "Update available" popup; "Update now" downloads and installs it.
+- "Check for updates" button in Settings.
+- Signed builds on `main` are published as releases automatically.
+- The app now asks for internet and install-package permissions, used only for updates.
+
 ## 2.2.0 — Part 4: Candy Pop design
 - New bright theme across every screen.
 - Game dashboard: level badge, big Play button (continues the campaign), Daily Challenge and six mode tiles.

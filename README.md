@@ -3,7 +3,7 @@
 An advanced number-guessing game with 6 modes, a 20-level campaign across
 3 worlds, coins, XP, ranks, power-ups and achievements.
 
-**Version: 2.2.0**
+**Version: 2.3.0**
 
 ## Modes
 
@@ -35,9 +35,8 @@ server.
 
 ## Build the Android app
 
-`android/` is a standalone WebView wrapper — no remote URL is ever loaded,
-so the app works fully offline and never shows a browser address bar.
-It has **no INTERNET permission** in its manifest.
+`android/` is a standalone WebView wrapper. The game is bundled in the APK and
+runs offline; internet is used only to check for and download updates.
 
 The build copies `web/` into the APK by itself, so there is nothing to copy by hand.
 
@@ -56,7 +55,11 @@ cd android
 gradle assembleDebug
 ```
 
-Package ID: `ai.muse.numberquest.twa` — Version **2.2.0** (versionCode 5)
+**Releasing an update:** raise `versionCode` and `versionName` in
+`android/app/build.gradle` and merge to `main`. With the signing secrets set,
+the release is published and installed apps offer the update.
+
+Package ID: `ai.muse.numberquest.twa` — Version **2.3.0** (versionCode 6)
 
 ## Security — read this
 
