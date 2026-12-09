@@ -10,10 +10,8 @@ import android.provider.Settings;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 
-import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -26,10 +24,8 @@ import java.net.URL;
  */
 public class Updater {
     static final String ACTION_STATUS = "ai.muse.numberquest.UPDATE_STATUS";
-    private static final String LATEST =
-            "https://api.github.com/repos/muhammadanas702/Number-Quest/releases/latest";
-    private static final String TRUSTED =
-            "https://github.com/muhammadanas702/number-quest/releases/download/";
+    private static final String RELEASES =
+            "https://github.com/muhammadanas702/Number-Quest/releases/";
 
     private final Activity activity;
     private final WebView web;
@@ -41,40 +37,39 @@ public class Updater {
         this.web = web;
     }
 
-    /** manual = the player pressed "Check for updates", so always answer. */
+    /**
+     * manual = the player pressed "Check for updates", so always answer.
+     * Reads the redirect of github.com/.../releases/latest, which needs no API
+     * call (so no rate limit) and works wherever github.com itself works.
+     */
     @JavascriptInterface
     public void check(boolean manual) {
         new Thread(() -> {
             try {
-                HttpURLConnection c = open(LATEST);
-                if (c.getResponseCode() == 404) {
+                HttpURLConnection c = open(RELEASES + "latest");
+                c.setInstanceFollowRedirects(false);
+                int code = c.getResponseCode();
+                String loc = c.getHeaderField("Location");
+                if (code < 300 || code > 399 || loc == null) throw new IOException("HTTP " + code);
+                int at = loc.lastIndexOf("/tag/");
+                if (at < 0) {                       // no release published yet
                     if (manual) js("nqUpdateStatus", "You have the latest version");
                     return;
                 }
-                if (c.getResponseCode() != 200) throw new IOException("HTTP " + c.getResponseCode());
-                ByteArrayOutputStream body = new ByteArrayOutputStream();
-                try (InputStream in = c.getInputStream()) {
-                    byte[] buf = new byte[8192];
-                    for (int n; (n = in.read(buf)) > 0; ) body.write(buf, 0, n);
-                }
-                JSONObject release = new JSONObject(body.toString("UTF-8"));
-                String latest = release.getString("tag_name").replaceFirst("^v", "");
+                String tag = java.net.URLDecoder.decode(loc.substring(at + 5), "UTF-8");
+                if (!tag.matches("v?\\d+(\\.\\d+)*")) throw new IOException("Bad tag");
+                String latest = tag.replaceFirst("^v", "");
                 String current = activity.getPackageManager()
                         .getPackageInfo(activity.getPackageName(), 0).versionName;
-                String url = null;
-                JSONArray assets = release.getJSONArray("assets");
-                for (int i = 0; i < assets.length(); i++) {
-                    String u = assets.getJSONObject(i).getString("browser_download_url");
-                    if (u.endsWith(".apk") && u.toLowerCase(java.util.Locale.ROOT).startsWith(TRUSTED)) url = u;
-                }
-                if (url != null && newer(latest, current)) {
-                    apkUrl = url;
+                if (newer(latest, current)) {
+                    apkUrl = RELEASES + "download/" + tag + "/number-quest.apk";
                     js("nqUpdate", latest);
                 } else if (manual) {
                     js("nqUpdateStatus", "You have the latest version");
                 }
             } catch (Exception e) {
-                if (manual) js("nqUpdateStatus", "Could not check. Are you online?");
+                if (manual) js("nqUpdateStatus",
+                        "Could not check (" + e.getClass().getSimpleName() + ": " + e.getMessage() + ")");
             }
         }).start();
     }

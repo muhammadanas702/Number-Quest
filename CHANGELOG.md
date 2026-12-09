@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.1 — update check fix
+- The update check no longer uses the GitHub API (which can be rate-limited or blocked); it reads the public latest-release link instead.
+- If it still fails, the message now says why.
+
 ## 2.5.0 — Part 7: full screen, new logo, UI structure
 - No black strip at the top: the app draws into the notch area and keeps clear of it.
 - System bars stay hidden after dialogs; layout scales with screen height and ignores system font zoom.
