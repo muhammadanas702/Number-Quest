@@ -11,6 +11,8 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.View;
+import android.view.WindowManager;
+import android.view.DisplayCutout;
 import android.webkit.DownloadListener;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -35,6 +37,8 @@ public class MainActivity extends Activity {
 
     private WebView webView;
     private Updater updater;
+    private int topInset;
+    private int bottomInset;
     private ValueCallback<Uri[]> fileChooserCallback;
     private static final int FILE_CHOOSER_REQUEST = 1001;
 
@@ -42,20 +46,35 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Full-screen, immersive.
-        getWindow().getDecorView().setSystemUiVisibility(
-                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                        | View.SYSTEM_UI_FLAG_FULLSCREEN
-                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                        | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        // Draw into the notch / camera area instead of leaving a black strip.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(lp);
+        }
+        getWindow().getDecorView().setBackgroundColor(0xFF7FD8FF);
+        hideSystemBars();
 
         webView = new WebView(this);
         setContentView(webView);
+        webView.setBackgroundColor(0xFF7FD8FF);
+        webView.setOnApplyWindowInsetsListener((v, insets) -> {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                DisplayCutout cut = insets.getDisplayCutout();
+                float density = getResources().getDisplayMetrics().density;
+                topInset = cut == null ? 0 : Math.round(cut.getSafeInsetTop() / density);
+                bottomInset = cut == null ? 0 : Math.round(cut.getSafeInsetBottom() / density);
+                applyInsets();
+            }
+            return v.onApplyWindowInsets(insets);
+        });
 
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
+        s.setUseWideViewPort(true);
+        s.setLoadWithOverviewMode(true);
+        s.setTextZoom(100);                    // layout is sized by the page itself
         s.setDomStorageEnabled(true);          // localStorage / sessionStorage
         s.setDatabaseEnabled(true);
         s.setAllowFileAccess(true);
@@ -72,6 +91,7 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView view, String url) {
+                applyInsets();
                 updater.check(false);
             }
 
@@ -164,6 +184,30 @@ public class MainActivity extends Activity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         if (Updater.ACTION_STATUS.equals(intent.getAction())) updater.onStatus(intent);
+    }
+
+    @SuppressWarnings("deprecation")
+    private void hideSystemBars() {
+        getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                        | View.SYSTEM_UI_FLAG_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                        | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+    }
+
+    /** The system brings its bars back after dialogs and app switches; hide them again. */
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) hideSystemBars();
+    }
+
+    /** Tells the page how much room the notch needs. */
+    private void applyInsets() {
+        webView.evaluateJavascript("document.documentElement.style.setProperty('--sat','" + topInset
+                + "px');document.documentElement.style.setProperty('--sab','" + bottomInset + "px')", null);
     }
 
     @Override

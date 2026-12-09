@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.0 — Part 7: full screen, new logo, UI structure
+- No black strip at the top: the app draws into the notch area and keeps clear of it.
+- System bars stay hidden after dialogs; layout scales with screen height and ignores system font zoom.
+- New logo and adaptive launcher icon.
+- Awards screen split into Awards / Stats / Scores tabs.
+- Game picker with icons; coloured icon tiles in Settings.
+
 ## 2.4.0 — Part 6: rewards
 - Daily login reward with a 7-day cycle.
 - Reward chest for completing each campaign world, and star totals on the map.
