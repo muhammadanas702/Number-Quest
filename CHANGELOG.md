@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.3 — UI audit
+- Result popup: icons on points, coins and XP; star pop animation.
+- Strategy tips as cards; removed "NEW" tags from How to Play.
+- Reverse buttons larger; toasts no longer cover popups.
+
 ## 2.5.2 — less empty space at the top
 - The header sits closer to the top edge; only half of the notch height is reserved.
 
