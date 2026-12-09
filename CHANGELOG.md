@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.0 — Part 6: rewards
+- Daily login reward with a 7-day cycle.
+- Reward chest for completing each campaign world, and star totals on the map.
+- 16 achievements with coin prizes and progress bars.
+
 ## 2.3.0 — Part 5: in-app update
 - The Android app checks GitHub Releases and shows an "Update available" popup; "Update now" downloads and installs it.
 - "Check for updates" button in Settings.
