@@ -3,7 +3,7 @@
 An advanced number-guessing game with 6 modes, a 20-level campaign across
 3 worlds, coins, XP, ranks, power-ups and achievements.
 
-**Version: 2.3.0**
+**Version: 2.4.0**
 
 ## Modes
 
@@ -17,7 +17,7 @@ An advanced number-guessing game with 6 modes, a 20-level campaign across
 Plus: **Smart Coach** (shows the optimal midpoint guess and why),
 combo streaks (x1.5 at 3 wins, x2 at 6 wins), a **Novice-to-Legend**
 rank system, efficiency scoring vs optimal binary-search play,
-Daily Challenge, quests and 12 achievements.
+Daily Challenge, quests and 16 achievements.
 
 ## Play on the web
 
@@ -59,7 +59,7 @@ gradle assembleDebug
 `android/app/build.gradle` and merge to `main`. With the signing secrets set,
 the release is published and installed apps offer the update.
 
-Package ID: `ai.muse.numberquest.twa` — Version **2.3.0** (versionCode 6)
+Package ID: `ai.muse.numberquest.twa` — Version **2.4.0** (versionCode 7)
 
 ## Security — read this
 
