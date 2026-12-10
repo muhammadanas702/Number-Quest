@@ -1,11 +1,18 @@
 # Changelog
 
-## 2.6.0 — accounts and cloud progress
-- Optional account: register, sign in and "forgot password" (email link). Guests still play without any account.
-- Progress syncs to the account so every device shows the same game.
-- Guest progress on a device is merged into the account on sign in; nothing earned is lost.
-- Sign out keeps progress in the account; "Reset All Progress" also resets the cloud copy.
+## 2.6.1 — accounts: verification, usernames, safe sync
+- Optional account: register, sign in and "forgot password". Guests still play without any account.
+- Email must be verified (link sent on register) before the account can sign in or sync.
+- Unique username per player, shown in the header. Chosen once, checked for duplicates.
+- Signing in on a device loads the account's saved progress; the device's guest progress is not added on top.
+- A new account keeps the progress the device already has.
+- Safe parallel play: each sync is a read, merge and compare-and-set write that retries on conflict. Two devices earning coins at the same time both keep their changes.
+- "Reset All Progress", "Reset Campaign" and "Restore Save File" replace the cloud copy and other devices follow.
+- Sign out first syncs, then clears the device; progress stays in the account.
 - Tap the level badge in the header to open Settings.
+
+## 2.6.0 — accounts and cloud progress
+- First version of optional register / sign in / forgot password with cloud progress.
 
 ## 2.5.3 — UI audit
 - Result popup: icons on points, coins and XP; star pop animation.
