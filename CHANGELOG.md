@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.6.3 — restore opens where you saved
+- "Restore Save File" opens the file picker in the Downloads folder (where Save Files are written) and then remembers the last folder you picked from.
+
 ## 2.6.1 — accounts: verification, usernames, safe sync
 - Optional account: register, sign in and "forgot password". Guests still play without any account.
 - Email must be verified (link sent on register) before the account can sign in or sync.
