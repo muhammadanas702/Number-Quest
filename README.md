@@ -3,7 +3,7 @@
 An advanced number-guessing game with 6 modes, a 20-level campaign across
 3 worlds, coins, XP, ranks, power-ups and achievements.
 
-**Version: 2.6.1**
+**Version: 2.6.2**
 
 ## Modes
 
@@ -59,7 +59,7 @@ gradle assembleDebug
 `android/app/build.gradle` and merge to `main`. With the signing secrets set,
 the release is published and installed apps offer the update.
 
-Package ID: `ai.muse.numberquest.twa` — Version **2.6.1** (versionCode 13)
+Package ID: `ai.muse.numberquest.twa` — Version **2.6.2** (versionCode 14)
 
 ## Security — read this
 

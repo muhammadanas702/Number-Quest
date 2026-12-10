@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.6.2 — sign out when sync is blocked
+- If an account cannot sync (for example an unverified email), Sign out now offers "Sign out anyway" instead of getting stuck.
+
 ## 2.6.1 — accounts: verification, usernames, safe sync
 - Optional account: register, sign in and "forgot password". Guests still play without any account.
 - Email must be verified (link sent on register) before the account can sign in or sync.

@@ -1089,7 +1089,7 @@ document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click"
 /* ===== Account & cloud sync (Firebase REST, optional) ===== */
 var FB={key:"AIzaSyDQVs_yUR-ER2e3DEoBVkyJzeVUZTlYxd0",proj:"number-quest-f8615"};
 var DB="projects/"+FB.proj+"/databases/(default)/documents";
-var acct=null,syncing=false,again=false,syncTimer=null,lastSyncAt=0,acctStatus="",forceNext=false,rev=0,nameAsked=false,outArm=0;
+var acct=null,syncing=false,again=false,syncTimer=null,lastSyncAt=0,acctStatus="",forceNext=false,rev=0,nameAsked=false,outArm=0,forceOut=false;
 try{acct=JSON.parse(localStorage.getItem("nqAuth")||"null");}catch(e){acct=null;}
 if(!acct||!acct.uid||!acct.ref)acct=null;
 function storeAcct(){try{if(acct)localStorage.setItem("nqAuth",JSON.stringify(acct));else localStorage.removeItem("nqAuth");}catch(e){}}
@@ -1204,7 +1204,7 @@ document.addEventListener("visibilitychange",function(){if(!acct)return;if(docum
 setInterval(function(){if(acct&&!document.hidden)cloudSync();},45000);
 /* Account card in Settings */
 function renderAcct(){
-  var c=$("acctCard");if(!c)return;
+  var c=$("acctCard");if(!c)return;forceOut=false;
   if(!acct){c.innerHTML='<div class="acct-top"><span class="tile-ic" style="--t:#2a9df4"><svg class="icn" aria-hidden="true"><use href="#i-user"/></svg></span><div><b>Guest</b><small>Progress is saved on this device only</small></div></div><button class="btn btn-teal" id="acctOpen">Sign in or register</button><p class="acct-note">Sign in on any device to load your saved progress. A new account keeps what you have now.</p>';}
   else{c.innerHTML='<div class="acct-top"><span class="tile-ic" style="--t:#16a34a"><svg class="icn" aria-hidden="true"><use href="#i-cloud"/></svg></span><div><b>'+esc(acct.username||acct.email)+'</b><small>'+esc(acct.email)+'</small><small id="syncStat">'+esc(acctStatus||"Synced")+'</small></div></div>'+(acct.username?'':'<button class="btn btn-teal" id="acctName">Choose username</button>')+'<div class="acct-btns"><button class="btn btn-outline" id="acctSync"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> Sync now</button><button class="btn btn-outline" id="acctOut"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-logout"/></svg> Sign out</button></div>';}
 }
@@ -1218,10 +1218,11 @@ $("acctCard").addEventListener("click",function(e){
     outArm=0;b.disabled=true;
     clearTimeout(syncTimer);
     var wait=syncing?new Promise(function(r){var t=setInterval(function(){if(!syncing){clearInterval(t);r();}},100);}):Promise.resolve();
-    wait.then(cloudSync).then(function(){
-      if(acctStatus!=="Synced"){b.disabled=false;toast("Could not sync. Connect to the internet before signing out.");return;}
+    wait.then(function(){return forceOut?null:cloudSync();}).then(function(){
+      if(!forceOut&&acctStatus!=="Synced"){forceOut=true;outArm=Date.now();b.disabled=false;b.lastChild.textContent=" Sync failed. Tap to sign out anyway";toast("Could not sync. Download a Save File first to keep this device's progress.");return;}
+      var was=forceOut;forceOut=false;
       try{localStorage.removeItem(baseKey());}catch(e){}
-      acct=null;storeAcct();freshLocal();toast("Signed out. Your progress is safe in your account.");
+      acct=null;storeAcct();freshLocal();toast(was?"Signed out.":"Signed out. Your progress is safe in your account.");
     });
   }
 });
