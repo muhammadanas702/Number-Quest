@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.provider.DocumentsContract;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -112,11 +113,21 @@ public class MainActivity extends Activity {
                                              FileChooserParams params) {
                 if (fileChooserCallback != null) fileChooserCallback.onReceiveValue(null);
                 fileChooserCallback = filePathCallback;
-                Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                // Open the picker in the folder used last time (the Downloads folder the first time),
+                // which is where Save Files are written.
+                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
                 intent.setType("*/*");
-                startActivityForResult(Intent.createChooser(intent, "Choose save file"),
-                        FILE_CHOOSER_REQUEST);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    try {
+                        String last = getSharedPreferences("nq", MODE_PRIVATE).getString("pickDir", null);
+                        Uri start = last != null ? Uri.parse(last)
+                                : DocumentsContract.buildDocumentUri(
+                                        "com.android.externalstorage.documents", "primary:Download");
+                        intent.putExtra(DocumentsContract.EXTRA_INITIAL_URI, start);
+                    } catch (Exception ignored) { }
+                }
+                startActivityForResult(intent, FILE_CHOOSER_REQUEST);
                 return true;
             }
         });
@@ -167,6 +178,9 @@ public class MainActivity extends Activity {
             Uri[] uris = null;
             if (resultCode == RESULT_OK && data != null && data.getData() != null) {
                 uris = new Uri[]{data.getData()};
+                // Remember this location so the next restore opens in the same folder.
+                getSharedPreferences("nq", MODE_PRIVATE).edit()
+                        .putString("pickDir", data.getData().toString()).apply();
             }
             fileChooserCallback.onReceiveValue(uris);
             fileChooserCallback = null;

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.6.3 — restore opens where you saved
+- "Restore Save File" opens the file picker in the Downloads folder (where Save Files are written) and then remembers the last folder you picked from.
+
 ## 2.6.2 — sign out when sync is blocked
 - If an account cannot sync (for example an unverified email), Sign out now offers "Sign out anyway" instead of getting stuck.
 
