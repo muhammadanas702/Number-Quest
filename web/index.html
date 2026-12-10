@@ -338,6 +338,23 @@ body.playing .toast{top:calc(60px + var(--top))}
 .reverse-controls button{font-size:20px;box-shadow:0 6px 0 #0003;border:3px solid #fff}.reverse-controls button:active{transform:translateY(4px);box-shadow:none}
 body.playing .toast{top:calc(10px + var(--top));z-index:60}
 @media(max-width:380px){.app{padding:12px;padding-top:calc(12px + var(--top))}.hero h1{font-size:26px}.quick-stats{grid-template-columns:repeat(2,1fr)}}
+
+.acct{padding:16px;margin-top:2px}
+.acct-top{display:flex;align-items:center;gap:12px;min-width:0}.acct-top>div{min-width:0}
+.acct-top b{display:block;font-family:var(--font-display);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-top small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;margin-top:2px}
+.acct .btn{width:100%;margin-top:14px;min-height:48px}
+.acct-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acct-btns .btn{margin-top:14px;font-size:14px;padding:0 10px}
+.acct-note{margin:10px 2px 0;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.5;text-align:center}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:14px}
+.seg button{border:0;background:transparent;color:var(--muted);font-family:var(--font-display);font-weight:700;font-size:14px;min-height:42px;border-radius:11px}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.fld{width:100%;box-sizing:border-box;min-height:50px;border-radius:14px;border:1.5px solid var(--line2);background:var(--surface2);color:var(--ink);padding:0 14px;font:600 15px var(--font-body);margin-top:10px;outline:none}
+.fld:focus{border-color:var(--teal)}
+.pw{position:relative}.pw .fld{padding-right:50px}
+.pw-eye{position:absolute;right:4px;top:14px;width:44px;height:44px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center}
+.auth-err{min-height:20px;margin:8px 2px 0;color:#dc2626;font-size:13px;font-weight:700;text-align:center;line-height:1.4}.auth-err.ok{color:#16a34a}
+.link-btn{display:block;width:100%;border:0;background:transparent;color:var(--teal-d);font-weight:700;font-size:13.5px;min-height:40px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -382,6 +399,9 @@ body.playing .toast{top:calc(10px + var(--top));z-index:60}
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/><path d="M3.5 17.5v2A1.5 1.5 0 0 0 5 21h14a1.5 1.5 0 0 0 1.5-1.5v-2"/></symbol>
 <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 14V3"/><path d="m6.5 7.5 5.5-5.5 5.5 5.5"/><path d="M3.5 17.5v2A1.5 1.5 0 0 0 5 21h14a1.5 1.5 0 0 0 1.5-1.5v-2"/></symbol>
 <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5 4.25 4.25 0 0 1 17.5 18H7Z"/><path d="m9.5 13.5 2 2 3.5-3.5"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H5v16h4"/><path d="M16 8l4 4-4 4M20 12H9"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/></symbol>
 <symbol id="a-target" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#fff"/><circle cx="24" cy="24" r="14" fill="#ff4d6d"/><circle cx="24" cy="24" r="8" fill="#fff"/><circle cx="24" cy="24" r="3.5" fill="#ff4d6d"/><path d="M26 22 41 7" stroke="#2b2350" stroke-width="3.5" stroke-linecap="round"/><path d="M36 5l2 6 6 2-5 3-6-2-2-5z" fill="#ffd23f"/></symbol>
 <symbol id="a-clock" viewBox="0 0 48 48"><rect x="20" y="2" width="8" height="8" rx="2" fill="#fff"/><circle cx="24" cy="27" r="19" fill="#fff"/><path d="M24 27V13a14 14 0 0 1 14 14z" fill="#ffb703"/><path d="M24 27l-7 6" stroke="#2b2350" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="27" r="3.5" fill="#2b2350"/></symbol>
@@ -513,7 +533,8 @@ body.playing .toast{top:calc(10px + var(--top));z-index:60}
   <!-- SETTINGS — cleaned, essentials only -->
   <section class="screen" id="screen-settings">
     <div class="sec-head" style="margin-top:2px"><h2><svg class="art" width="28" height="28" aria-hidden="true"><use href="#a-gear"/></svg> Settings</h2></div>
-    <div class="set-card">
+    <div class="set-card acct" id="acctCard"></div>
+    <div class="set-card" style="margin-top:12px">
       <div class="set-row"><span class="tile-ic" style="--t:#2a9df4"><svg class="icn" aria-hidden="true"><use href="#i-volume"/></svg></span><div><b>Sound</b></div><button class="switch on" id="swSound" aria-label="Toggle sound"></button></div>
       <div class="set-row"><span class="tile-ic" style="--t:#7432d9"><svg class="icn" aria-hidden="true"><use href="#i-phone"/></svg></span><div><b>Vibration</b></div><button class="switch on" id="swVibrate" aria-label="Toggle vibration"></button></div>
       <div class="set-row"><span class="tile-ic" style="--t:#f59e0b"><svg class="icn" aria-hidden="true"><use href="#i-sparkle"/></svg></span><div><b>Animations &amp; Confetti</b></div><button class="switch on" id="swAnim" aria-label="Toggle animations"></button></div>
@@ -531,7 +552,7 @@ body.playing .toast{top:calc(10px + var(--top));z-index:60}
     <input type="file" id="importFile" accept="application/json,.json" style="display:none">
     <button class="list-btn" id="updateCheckBtn" style="display:none"><span class="lbl"><span class="tile-ic" style="--t:#ee3b5f"><svg class="icn" aria-hidden="true"><use href="#i-rotate"/></svg></span>Check for updates</span><span>›</span></button>
     <button class="list-btn" id="resetAllBtn" style="color:#dc2626"><span class="lbl"><span class="tile-ic" style="--t:#dc2626"><svg class="icn" aria-hidden="true"><use href="#i-trash"/></svg></span>Reset All Progress</span><span>›</span></button>
-    <p class="footer-note">Number Quest v2.5</p>
+    <p class="footer-note">Number Quest v2.6</p>
   </section>
 </div>
 
@@ -600,6 +621,18 @@ body.playing .toast{top:calc(10px + var(--top));z-index:60}
   <button class="btn btn-outline" id="updLaterBtn">Later</button>
 </div></div>
 
+<div class="overlay" id="authOverlay"><div class="sheet">
+  <div class="sheet-badge"><svg width="46" height="46" aria-hidden="true"><use href="#a-lock"/></svg></div>
+  <h2 id="authTitle">Welcome back</h2><p class="sub" id="authSub"></p>
+  <div class="seg" id="authSeg"><button data-m="login">Sign in</button><button data-m="register">Register</button></div>
+  <input class="fld" id="authEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="Email">
+  <div class="pw" id="authPassWrap"><input class="fld" id="authPass" type="password" autocomplete="current-password" placeholder="Password (min 6 characters)"><button class="pw-eye" id="authEye" type="button" aria-label="Show or hide password"><svg class="icn" aria-hidden="true"><use href="#i-eye"/></svg></button></div>
+  <p class="auth-err" id="authErr" role="alert"></p>
+  <button class="btn btn-teal" id="authGo">Sign in</button>
+  <button class="link-btn" id="authForgot">Forgot password?</button>
+  <button class="btn btn-outline" id="authClose">Cancel</button>
+</div></div>
+
 <div class="toast" id="toast"></div>
 <div class="confetti" id="confetti"></div>
 
@@ -644,7 +677,7 @@ var SAVE_KEY="numberQuestSave";
 function today(back){var d=new Date();d.setDate(d.getDate()-(back||0));return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 /* Worst-case guesses binary search needs for n numbers */
 function need(n){return Math.floor(Math.log2(Math.max(1,n)))+1;}
-function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(saveData()));}catch(e){}}
+function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(saveData()));}catch(e){}if(acct)schedSync();}
 function loadSaved(){try{var t=localStorage.getItem(SAVE_KEY);if(t)applySave(JSON.parse(t));}catch(e){}}
 function num(v,min){v=Math.floor(+v);return isFinite(v)&&v>min?v:min;}
 /* Validates a save object and applies it. Throws if it is not a Number Quest save. */
@@ -656,7 +689,7 @@ function applySave(data){
   var c=data.campaign; if(c){var stars={};for(var i=1;i<=20;i++){var v=c.stars&&Math.floor(+c.stars[i]);if(v>=1)stars[i]=Math.min(3,v);}campaign={unlocked:Math.min(20,num(c.unlocked,1)),stars:stars,level:null};}
   var OKM=["Classic","Timed Rush","Zen Mode","AI Duel","Daily Challenge","Campaign","Reverse","Survival"],OKD=["easy","medium","hard","expert","daily","run"];
   scores=Array.isArray(data.scores)?data.scores.filter(function(x){return x&&typeof x.pts==="number"&&isFinite(x.pts)&&OKM.indexOf(x.mode)!==-1&&(OKD.indexOf(x.diff)!==-1||/^Level \d{1,2}$/.test(x.diff));}).map(function(x){return {mode:x.mode,diff:x.diff,guesses:num(x.guesses,0),pts:x.pts};}):[];
-  var m=data.meta||{}; meta=newMeta(); if(typeof m.dailyDate==="string")meta.dailyDate=m.dailyDate; if(typeof m.rewardDate==="string")meta.rewardDate=m.rewardDate; meta.rewardDay=Math.min(7,num(m.rewardDay,0)); [1,2,3].forEach(function(w){if(m.chests&&m.chests[w])meta.chests[w]=true;});
+  var m=data.meta||{}; meta=newMeta(); if(typeof m.dailyDate==="string")meta.dailyDate=m.dailyDate; if(typeof m.rewardDate==="string")meta.rewardDate=m.rewardDate; meta.rewardDay=Math.min(7,num(m.rewardDay,0)); [1,2,3].forEach(function(w){if(m.chests&&m.chests[w])meta.chests[w]=true;}); if(typeof m.uid==="string")meta.uid=m.uid.slice(0,64); meta.synced=num(m.synced,0);
 }
 function addScore(e){scores.push(e);scores.sort(function(a,b){return b.pts-a.pts});scores.length=Math.min(scores.length,20);}
 function later(fn,ms){G.pending=setTimeout(fn,ms);}
@@ -997,7 +1030,7 @@ $("infoCloseBtn").addEventListener("click",function(){$("infoOverlay").classList
 $("howBtn").addEventListener("click",function(){showInfo("How to Play",'<div class="how-step"><div class="n">1</div><div><b>Classic / Timed / Zen / Duel</b><p>Guess the secret number. ↑ go higher, ↓ go lower. Timed gives you 60s, Duel races the AI, Zen is unlimited practice.</p></div></div><div class="how-step"><div class="n">2</div><div><b>Reverse</b><p>You pick a secret number, the AI hunts it. Answer Higher/Lower honestly. More AI guesses = more points for you.</p></div></div><div class="how-step"><div class="n">3</div><div><b>Survival</b><p>Clear rounds back-to-back with only 3 lives for the whole run. Ranges grow every round.</p></div></div><div class="how-step"><div class="n">4</div><div><b>Combos, Coach &amp; Power-ups</b><p>Win streaks build a ×1.5 / ×2 combo bonus. Smart Coach shows the optimal guess. Coins buy Parity, Narrow, +1 Try and Reveal hints.</p></div></div>');});
 $("strategyBtn").addEventListener("click",function(){showInfo("Pro Strategy Guide",'<div class="tip"><b>Binary search:</b> Always guess the middle. 1–100 falls in at most 7 guesses, 1–1000 in 10.</div><div class="tip"><b>Use the Coach:</b> It always shows the true midpoint — follow it until the pattern clicks, then play solo.</div><div class="tip"><b>Reverse trick:</b> The top number of the range takes this AI the longest. Centre numbers fall fastest.</div><div class="tip"><b>Survival:</b> Never waste a guess — one sloppy round can cost a life. Use Narrow before Reveal (cheaper first).</div><div class="tip"><b>Protect the streak:</b> At 3+ wins your combo pays ×1.5, at 6+ it pays ×2. Play Zen to warm up before risking it.</div>');});
 $("resetCampaignBtn").addEventListener("click",function(){campaign={unlocked:1,stars:{},level:null};renderLevels();renderHome();toast("Campaign reset — Level 1 unlocked");});
-$("resetAllBtn").addEventListener("click",function(){player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,bestSurvival:0,unlocked:{}};scores=[];campaign={unlocked:1,stars:{},level:null};meta=newMeta();G.survActive=false;G.over=true;updateHUD();renderHome();newGame();toast("All progress reset");showScreen("home");});
+$("resetAllBtn").addEventListener("click",function(){player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,bestSurvival:0,unlocked:{}};scores=[];campaign={unlocked:1,stars:{},level:null};var keep=acct&&meta.uid===acct.uid?acct.uid:null;meta=newMeta();if(keep)meta.uid=keep;G.survActive=false;G.over=true;updateHUD();renderHome();newGame();toast("All progress reset");showScreen("home");if(keep){clearTimeout(syncTimer);cloudPush();}});
 document.addEventListener("keydown",function(e){if(!$("screen-game").classList.contains("active")||document.querySelector(".overlay.show"))return;if(e.key==="Enter")e.preventDefault();if(e.key>="0"&&e.key<="9")addKey(e.key);else if(e.key==="Backspace")addKey("back");else if(e.key==="Enter")doGuess();else if(e.key==="Escape")setInput("");});
 /* Install */
 var deferredPrompt=null;
@@ -1052,7 +1085,143 @@ document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click"
   beep(560,.05);
 });});
 /* Init */
+/* ===== Account & cloud sync (Firebase REST, optional) ===== */
+var FB={key:"AIzaSyDQVs_yUR-ER2e3DEoBVkyJzeVUZTlYxd0",proj:"number-quest-f8615"};
+var acct=null,lastSent="",syncing=false,syncTimer=null,lastSyncAt=0,acctStatus="";
+try{acct=JSON.parse(localStorage.getItem("nqAuth")||"null");}catch(e){acct=null;}
+if(!acct||!acct.uid||!acct.ref)acct=null;
+function storeAcct(){try{if(acct)localStorage.setItem("nqAuth",JSON.stringify(acct));else localStorage.removeItem("nqAuth");}catch(e){}}
+function parseRes(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error((j.error&&(j.error.message||j.error))||("HTTP "+r.status));return j;});}
+function authCall(ep,body){return fetch("https://identitytoolkit.googleapis.com/v1/accounts:"+ep+"?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(parseRes);}
+function setAcct(j,email){acct={uid:j.localId,email:email,id:j.idToken,ref:j.refreshToken,exp:Date.now()+(+j.expiresIn||3600)*1000-60000};storeAcct();}
+function getToken(){
+  if(!acct)return Promise.reject(new Error("NO_ACCOUNT"));
+  if(Date.now()<acct.exp)return Promise.resolve(acct.id);
+  return fetch("https://securetoken.googleapis.com/v1/token?key="+FB.key,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(acct.ref)}).then(parseRes).then(function(j){acct.id=j.id_token;acct.ref=j.refresh_token||acct.ref;acct.exp=Date.now()+(+j.expires_in||3600)*1000-60000;storeAcct();return acct.id;});
+}
+function fsUrl(){return "https://firestore.googleapis.com/v1/projects/"+FB.proj+"/databases/(default)/documents/users/"+acct.uid;}
+function fsGet(){return getToken().then(function(t){return fetch(fsUrl(),{headers:{Authorization:"Bearer "+t}});}).then(function(r){if(r.status===404)return null;return parseRes(r).then(function(j){var f=j.fields||{};return {data:(f.data&&f.data.stringValue)||"",at:f.updatedAt?+f.updatedAt.integerValue:0};});});}
+function fsPut(str){var at=Date.now();return getToken().then(function(t){return fetch(fsUrl(),{method:"PATCH",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({fields:{data:{stringValue:str},updatedAt:{integerValue:String(at)}}})});}).then(parseRes).then(function(){return at;});}
+function friendly(e){
+  var m=String((e&&e.message)||e);
+  if(!navigator.onLine||/Failed to fetch|NetworkError|Load failed/i.test(m))return "No internet connection. Please try again.";
+  if(/EMAIL_EXISTS/.test(m))return "This email is already registered. Try signing in.";
+  if(/INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|EMAIL_NOT_FOUND/.test(m))return "Wrong email or password.";
+  if(/WEAK_PASSWORD/.test(m))return "Password must be at least 6 characters.";
+  if(/INVALID_EMAIL|MISSING_EMAIL/.test(m))return "Please enter a valid email address.";
+  if(/MISSING_PASSWORD/.test(m))return "Please enter your password.";
+  if(/TOO_MANY_ATTEMPTS/.test(m))return "Too many attempts. Wait a few minutes and try again.";
+  if(/USER_DISABLED/.test(m))return "This account has been disabled.";
+  if(/OPERATION_NOT_ALLOWED/.test(m))return "Email sign-in is not enabled yet.";
+  return "Something went wrong. Please try again.";
+}
+/* Validates any save object without touching the live game state */
+function norm(d){var sp=player,ss=settings,sc=campaign,sk=scores,sm=meta;try{applySave(d);return saveData();}finally{player=sp;settings=ss;campaign=sc;scores=sk;meta=sm;}}
+function pristine(d){return d.player.played===0&&d.player.level===1&&d.player.xp===0&&d.campaign.unlocked===1&&!d.scores.length&&d.player.coins<=250;}
+function snapshot(){var d=saveData();delete d.savedAt;d.meta=Object.assign({},d.meta);delete d.meta.uid;delete d.meta.synced;return JSON.stringify(d);}
+/* Merge two saves so nothing earned is ever lost. mode "adopt": local guest progress is added on top of the account. */
+function mergeSaves(l,c,mode){
+  var lp=l.player,cp=c.player,p={},k;
+  for(k in cp)p[k]=cp[k];
+  if(mode==="adopt"){["score","played","won","revWins","totalWinGuesses"].forEach(function(f){p[f]=lp[f]+cp[f];});p.coins=cp.coins+Math.max(0,lp.coins-250);}
+  if(lp.level>cp.level||(lp.level===cp.level&&lp.xp>cp.xp)){p.level=lp.level;p.xp=lp.xp;}
+  ["streak","bestStreak","bestSurvival"].forEach(function(f){p[f]=Math.max(lp[f],cp[f]);});
+  ["expertWin","timedWin","duelWin","reverseWin","perfectWin"].forEach(function(f){p[f]=!!(lp[f]||cp[f]);});
+  p.fastest=lp.fastest==null?cp.fastest:(cp.fastest==null?lp.fastest:Math.min(lp.fastest,cp.fastest));
+  p.unlocked=Object.assign({},cp.unlocked,lp.unlocked);
+  var stars={},i;for(i=1;i<=20;i++){var s=Math.max(l.campaign.stars[i]||0,c.campaign.stars[i]||0);if(s)stars[i]=s;}
+  var seen={},sc=l.scores.concat(c.scores).filter(function(x){var key=x.mode+"|"+x.diff+"|"+x.guesses+"|"+x.pts;if(seen[key])return false;seen[key]=1;return true;}).sort(function(a,b){return b.pts-a.pts;}).slice(0,20);
+  var lm=l.meta,cm=c.meta,t=today(),m=newMeta();
+  m.dailyDate=(lm.dailyDate===t||cm.dailyDate===t)?t:(cm.dailyDate||lm.dailyDate);
+  m.rewardDate=lm.rewardDate===cm.rewardDate?lm.rewardDate:((lm.rewardDate===t||cm.rewardDate===t)?t:(cm.rewardDate||lm.rewardDate));
+  m.rewardDay=lm.rewardDate===cm.rewardDate?Math.max(lm.rewardDay,cm.rewardDay):(m.rewardDate===lm.rewardDate?lm.rewardDay:cm.rewardDay);
+  [1,2,3].forEach(function(w){if(lm.chests[w]||cm.chests[w])m.chests[w]=true;});
+  return {app:"number-quest",version:2,player:p,settings:l.settings,campaign:{unlocked:Math.max(l.campaign.unlocked,c.campaign.unlocked),stars:stars},scores:sc,meta:m};
+}
+function refreshAll(){updateHUD();renderHome();renderLevels();renderAcct();}
+function setStatus(s){acctStatus=s;var e=$("syncStat");if(e)e.textContent=s;}
+function sessionLost(e){if(/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|CREDENTIAL_TOO_OLD/.test(String(e&&e.message))){acct=null;storeAcct();renderAcct();toast("Session expired. Please sign in again.");return true;}return false;}
+function cloudSync(){
+  if(!acct||syncing)return Promise.resolve();
+  syncing=true;setStatus("Syncing…");
+  return fsGet().then(function(cl){
+    var l=norm(saveData()),merged=null,c=null;
+    if(cl&&cl.data){try{c=norm(JSON.parse(cl.data));}catch(e){c=null;}}
+    if(c){
+      if(meta.uid!==acct.uid)merged=pristine(l)?c:mergeSaves(l,c,"adopt");
+      else if(cl.at>(meta.synced||0))merged=mergeSaves(l,c,"sync");
+    }
+    if(merged){var sy=meta.synced;applySave(merged);meta.synced=sy;}
+    meta.uid=acct.uid;
+    var snap=snapshot();
+    if(cl&&!merged&&snap===cl.data){lastSent=snap;meta.synced=cl.at;return;}
+    return fsPut(snap).then(function(at){lastSent=snap;meta.synced=at;});
+  }).then(function(){lastSyncAt=Date.now();setStatus("Synced");persist();refreshAll();}).catch(function(e){if(!sessionLost(e))setStatus("Offline. Will retry.");}).then(function(){syncing=false;});
+}
+function cloudPush(){
+  if(!acct||syncing||meta.uid!==acct.uid)return Promise.resolve();
+  var snap=snapshot();if(snap===lastSent)return Promise.resolve();
+  syncing=true;
+  return fsPut(snap).then(function(at){lastSent=snap;meta.synced=at;lastSyncAt=Date.now();setStatus("Synced");try{localStorage.setItem(SAVE_KEY,JSON.stringify(saveData()));}catch(e){}}).catch(function(e){if(!sessionLost(e))setStatus("Offline. Will retry.");}).then(function(){syncing=false;});
+}
+function schedSync(){clearTimeout(syncTimer);syncTimer=setTimeout(cloudPush,6000);}
+document.addEventListener("visibilitychange",function(){if(!acct)return;if(document.hidden){clearTimeout(syncTimer);cloudPush();}else if(Date.now()-lastSyncAt>30000)cloudSync();});
+/* Account card in Settings */
+var outArm=0;
+function renderAcct(){
+  var c=$("acctCard");if(!c)return;
+  if(!acct){c.innerHTML='<div class="acct-top"><span class="tile-ic" style="--t:#2a9df4"><svg class="icn" aria-hidden="true"><use href="#i-user"/></svg></span><div><b>Guest</b><small>Progress is saved on this device only</small></div></div><button class="btn btn-teal" id="acctOpen">Sign in or register</button><p class="acct-note">Sign in to keep your progress on every device. What you have now will be added to your account.</p>';}
+  else{c.innerHTML='<div class="acct-top"><span class="tile-ic" style="--t:#16a34a"><svg class="icn" aria-hidden="true"><use href="#i-cloud"/></svg></span><div><b>'+esc(acct.email)+'</b><small id="syncStat">'+esc(acctStatus||"Synced")+'</small></div></div><div class="acct-btns"><button class="btn btn-outline" id="acctSync"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> Sync now</button><button class="btn btn-outline" id="acctOut"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-logout"/></svg> Sign out</button></div>';}
+}
+$("acctCard").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.id==="acctOpen")openAuth("login");
+  else if(b.id==="acctSync")cloudSync().then(function(){if(acctStatus==="Synced")toast("Progress synced");});
+  else if(b.id==="acctOut"){
+    if(Date.now()-outArm>4000){outArm=Date.now();b.lastChild.textContent=" Tap again to confirm";return;}
+    outArm=0;b.disabled=true;
+    var snap=snapshot(),go=(meta.uid===acct.uid&&snap!==lastSent)?fsPut(snap):Promise.resolve();
+    go.then(function(){acct=null;storeAcct();freshLocal();toast("Signed out. Your progress is safe in your account.");}).catch(function(){b.disabled=false;toast("Could not sync. Connect to the internet before signing out.");});
+  }
+});
+function freshLocal(){player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,bestSurvival:0,unlocked:{}};scores=[];campaign={unlocked:1,stars:{},level:null};meta=newMeta();lastSent="";G.survActive=false;G.over=true;updateHUD();renderHome();renderLevels();renderAcct();newGame();}
+/* Sign in / register / forgot sheet */
+var authMode="login",authBusy=false;
+function openAuth(m){authMode=m;$("authErr").textContent="";$("authPass").value="";$("authPass").type="password";$("authOverlay").classList.add("show");drawAuth();}
+function drawAuth(){
+  var f=authMode==="forgot",r=authMode==="register";
+  $("authTitle").textContent=f?"Reset password":(r?"Create account":"Welcome back");
+  $("authSub").textContent=f?"We will email you a link to choose a new password.":"Your progress on this device is added to your account automatically.";
+  $("authSeg").style.display=f?"none":"grid";
+  document.querySelectorAll("#authSeg button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-m")===authMode);});
+  $("authPassWrap").style.display=f?"none":"block";
+  $("authPass").setAttribute("autocomplete",r?"new-password":"current-password");
+  $("authGo").textContent=f?"Send reset link":(r?"Create account":"Sign in");
+  $("authForgot").textContent=f?"Back to sign in":"Forgot password?";
+  $("authForgot").style.display=r?"none":"block";
+  $("authErr").textContent="";
+}
+function authSubmit(){
+  if(authBusy)return;
+  var email=$("authEmail").value.trim(),pw=$("authPass").value,err=$("authErr");err.classList.remove("ok");
+  if(!email){err.textContent="Please enter your email.";return;}
+  if(authMode!=="forgot"&&!pw){err.textContent="Please enter your password.";return;}
+  authBusy=true;$("authGo").disabled=true;err.textContent="";
+  var p;
+  if(authMode==="forgot")p=authCall("sendOobCode",{requestType:"PASSWORD_RESET",email:email}).then(function(){err.classList.add("ok");err.textContent="Link sent. Check your inbox and spam folder.";});
+  else p=authCall(authMode==="register"?"signUp":"signInWithPassword",{email:email,password:pw,returnSecureToken:true}).then(function(j){setAcct(j,email);acctStatus="Syncing…";$("authOverlay").classList.remove("show");renderAcct();toast(authMode==="register"?"Account created":"Signed in");return cloudSync().then(function(){if(acctStatus==="Synced")toast("Progress synced");});});
+  p.catch(function(e){err.textContent=friendly(e);}).then(function(){authBusy=false;$("authGo").disabled=false;});
+}
+document.querySelectorAll("#authSeg button").forEach(function(b){b.addEventListener("click",function(){authMode=b.getAttribute("data-m");drawAuth();});});
+$("authForgot").addEventListener("click",function(){authMode=authMode==="forgot"?"login":"forgot";drawAuth();});
+$("authGo").addEventListener("click",authSubmit);
+$("authClose").addEventListener("click",function(){$("authOverlay").classList.remove("show");});
+$("authEye").addEventListener("click",function(){var p=$("authPass");p.type=p.type==="password"?"text":"password";});
+["authEmail","authPass"].forEach(function(id){$(id).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();authSubmit();}});});
+$("avaLvl").addEventListener("click",function(){showScreen("settings");});
+renderAcct();
 loadSaved(); updateHUD(); renderHome(); renderLevels(); syncSettingsUI(); newGame(); offerReward();
+if(acct)cloudSync();
 </script>
 </body>
 </html>
