@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.7.0 — Play Online (Part 10)
+- New "Play Online" on the home screen: create a room, share the 5-letter code, a friend joins.
+- Race duel: both players guess the same secret number, turn by turn. Each player sees only their own range and guess history.
+- Fair ending: if the first player finds it, the other still gets the equal last turn (same round = draw).
+- Host picks the range; rematch alternates who starts; leaving a match counts as a forfeit.
+- Needs a signed-in, verified account with a username. Winners earn coins and XP.
+
 ## 2.6.3 — restore opens where you saved
 - "Restore Save File" opens the file picker in the Downloads folder (where Save Files are written) and then remembers the last folder you picked from.
 

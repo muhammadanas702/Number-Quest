@@ -10,8 +10,8 @@ android {
         applicationId 'ai.muse.numberquest.twa'
         minSdk 24
         targetSdk 34
-        versionCode 15
-        versionName '2.6.3'
+        versionCode 16
+        versionName '2.7.0'
     }
 
     // The game in web/ is the only source; it is copied into the APK at build time.
