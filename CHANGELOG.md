@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.9.0 — AI Coach (Part 12)
+- "Ask AI Coach" on the result screen of solo games and online matches. Gemini reviews your guesses and gives 3 short tips.
+- Uses your own free Gemini key, entered in Settings > AI Coach and stored only on the device (never in the repo or the cloud).
+- Friendly messages for a rejected key, the free limit, or no internet.
+
 ## 2.8.0 — Think & Guess online mode (Part 11)
 - The host can pick a mode in the room lobby: Race, or Think & Guess.
 - Think & Guess: one player secretly picks a number, the other guesses; then roles swap. Fewer guesses wins, same count is a draw.
