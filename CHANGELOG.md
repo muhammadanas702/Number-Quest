@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.0 — Think & Guess online mode (Part 11)
+- The host can pick a mode in the room lobby: Race, or Think & Guess.
+- Think & Guess: one player secretly picks a number, the other guesses; then roles swap. Fewer guesses wins, same count is a draw.
+- The setter watches the guesser's tries live. The secret is hidden while typing.
+- Rematch alternates who sets first.
+
 ## 2.7.0 — Play Online (Part 10)
 - New "Play Online" on the home screen: create a room, share the 5-letter code, a friend joins.
 - Race duel: both players guess the same secret number, turn by turn. Each player sees only their own range and guess history.
