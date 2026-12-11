@@ -377,6 +377,14 @@ body.playing .toast{top:calc(10px + var(--top));z-index:60}
 .on-hist{margin-top:12px;display:grid;gap:8px}.on-empty{text-align:center;color:var(--muted);font-weight:600;font-size:13px;margin:6px 0}
 .on-h{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.on-h span{color:var(--muted);font-weight:700;font-size:12px}.on-h b{font-family:var(--font-num);font-size:18px}.on-h em{font-style:normal;font-weight:800;font-size:13px}
 .on-h.up em{color:#d97706}.on-h.dn em{color:#2f57e0}.on-h.hit em{color:#1f8a10}
+
+.aic{margin-top:12px}.aic .btn{width:100%;min-height:46px}
+.aic-out{display:none;margin-top:10px;text-align:left;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.aic-out.show{display:block}
+.aic-out p{margin:0 0 7px;font-weight:600;font-size:13.5px;line-height:1.5;padding-left:16px;position:relative}.aic-out p:last-child{margin-bottom:0}
+.aic-out p:before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:#8b5cf6}
+.aic-out .aic-load,.aic-out .aic-err{padding-left:0}.aic-out .aic-load:before,.aic-out .aic-err:before{display:none}.aic-err{color:#dc2626}
+.ai-steps{margin:10px 0 0;padding-left:20px;color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.7}.ai-steps b{color:var(--ink)}
+.list-btn small{color:var(--muted);font-weight:700;font-size:12.5px;margin-right:4px}
 </style>
 </head>
 <body>
@@ -596,6 +604,7 @@ body.playing .toast{top:calc(10px + var(--top));z-index:60}
     <div class="sec-head"><h2>App &amp; Data</h2></div>
     <button class="list-btn" id="installBtn2"><span class="lbl"><span class="tile-ic" style="--t:#16a34a"><svg class="icn" aria-hidden="true"><use href="#i-download"/></svg></span>Install to Home Screen</span><span>›</span></button>
     <button class="list-btn" id="exportBtn"><span class="lbl"><span class="tile-ic" style="--t:#f59e0b"><svg class="icn" aria-hidden="true"><use href="#i-download"/></svg></span>Download Save File</span><span>›</span></button>
+    <button class="list-btn" id="aiKeyBtn"><span class="lbl"><span class="tile-ic" style="--t:#8b5cf6"><svg class="icn" aria-hidden="true"><use href="#i-bot"/></svg></span>AI Coach</span><span><small id="aiKeyState">Not set</small> ›</span></button>
     <button class="list-btn" id="importBtn"><span class="lbl"><span class="tile-ic" style="--t:#0ea5a0"><svg class="icn" aria-hidden="true"><use href="#i-upload"/></svg></span>Restore Save File</span><span>›</span></button>
     <input type="file" id="importFile" accept="application/json,.json" style="display:none">
     <button class="list-btn" id="updateCheckBtn" style="display:none"><span class="lbl"><span class="tile-ic" style="--t:#ee3b5f"><svg class="icn" aria-hidden="true"><use href="#i-rotate"/></svg></span>Check for updates</span><span>›</span></button>
@@ -614,6 +623,7 @@ body.playing .toast{top:calc(10px + var(--top));z-index:60}
   <div class="stars" id="resStars">★★★</div>
   <div class="eff-box" id="resEff">Efficiency: —</div>
   <div class="reward-row"><div class="reward"><svg class="art" width="26" height="26" aria-hidden="true"><use href="#a-trophy"/></svg><strong id="resPoints">+0</strong><span>Points</span></div><div class="reward"><svg class="art" width="26" height="26" aria-hidden="true"><use href="#a-coin"/></svg><strong id="resCoins">+0</strong><span>Coins</span></div><div class="reward"><svg class="art" width="26" height="26" aria-hidden="true"><use href="#a-zap"/></svg><strong id="resXp">+0</strong><span>XP</span></div></div>
+  <div class="aic"><button class="btn btn-outline" id="coachBtn"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-bot"/></svg> Ask AI Coach</button><div class="aic-out" id="coachOut"></div></div>
   <button class="btn btn-amber" id="resNextBtn">Next Game</button>
   <button class="btn btn-outline" id="resHomeBtn"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-home"/></svg> Back to Home</button>
 </div></div>
@@ -673,8 +683,20 @@ body.playing .toast{top:calc(10px + var(--top));z-index:60}
   <div class="sheet-badge"><svg class="icn icn-xl" aria-hidden="true"><use href="#i-trophy"/></svg></div>
   <h2 id="onResTitle">You win!</h2><p class="sub" id="onResText"></p>
   <div class="reward-row" style="grid-template-columns:1fr 1fr"><div class="reward"><svg class="art" width="26" height="26" aria-hidden="true"><use href="#a-coin"/></svg><strong id="onResCoins">+0</strong><span>Coins</span></div><div class="reward"><svg class="art" width="26" height="26" aria-hidden="true"><use href="#a-zap"/></svg><strong id="onResXp">+0</strong><span>XP</span></div></div>
+  <div class="aic"><button class="btn btn-outline" id="onCoachBtn"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-bot"/></svg> Ask AI Coach</button><div class="aic-out" id="onCoachOut"></div></div>
   <button class="btn btn-amber" id="onAgainBtn">Play again</button>
   <button class="btn btn-outline" id="onResLeave">Leave room</button>
+</div></div>
+
+<div class="overlay" id="aiKeyOverlay"><div class="sheet">
+  <div class="sheet-badge"><svg class="art" width="46" height="46" aria-hidden="true"><use href="#a-bot"/></svg></div>
+  <h2>AI Coach</h2><p class="sub">After a game, the coach reviews your guesses and gives 3 tips. It uses your own free Gemini key, stored only on this phone.</p>
+  <ol class="ai-steps"><li>Open <b>aistudio.google.com/apikey</b> in your browser</li><li>Sign in and tap <b>Create API key</b></li><li>Copy the key and paste it below</li></ol>
+  <input class="fld" id="aiKeyInput" type="password" autocomplete="off" autocapitalize="off" placeholder="Paste your key (AIza...)">
+  <p class="auth-err" id="aiKeyErr" role="alert"></p>
+  <button class="btn btn-teal" id="aiKeySave">Save key</button>
+  <button class="link-btn" id="aiKeyRemove">Remove key</button>
+  <button class="btn btn-outline" id="aiKeyClose">Close</button>
 </div></div>
 
 <div class="overlay" id="authOverlay"><div class="sheet">
@@ -750,7 +772,7 @@ function applySave(data){
 }
 function addScore(e){scores.push(e);scores.sort(function(a,b){return b.pts-a.pts});scores.length=Math.min(scores.length,20);}
 function later(fn,ms){G.pending=setTimeout(fn,ms);}
-function showResult(ms){later(function(){$("resultOverlay").classList.add("show");},ms);}
+function showResult(ms){coachReset();later(function(){$("resultOverlay").classList.add("show");},ms);}
 function renderDaily(){var done=meta.dailyDate===today();$("dailyBtn").textContent=done?"DONE":"GO";$("dailyBtn").classList.toggle("done",done);$("dailyText").textContent=done?"Come back tomorrow":"Win +80 coins";}
 function $(id){return document.getElementById(id)}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
@@ -1526,6 +1548,7 @@ function onFinish(s,me){
   $("onResText").textContent=s.left>=0?(s.left===me?"You left the match.":s.names[s.left]+" left the match."):(s.mode==="set"?(function(){function f(i){var v=s.res[i];return s.names[i]+": "+(v>s.tries?"not found":v+(v===1?" guess":" guesses"));}return f(0)+" · "+f(1);})():(draw?"Both of you found the number in the same round.":"The secret number was "+s.secret+"."));
   $("onResCoins").textContent="+"+coins;$("onResXp").textContent="+"+xp;
   $("onAgainBtn").style.display=s.left>=0?"none":"flex";
+  onCoachReset(s,me,key);
   $("onlineResult").classList.add("show");
 }
 (function(){
@@ -1546,6 +1569,65 @@ $("onModes").addEventListener("click",function(e){var b=e.target.closest("button
 $("onAgainBtn").addEventListener("click",onAgain);
 ["onLeave1","onLeave2","onResLeave"].forEach(function(id){$(id).addEventListener("click",function(){leaveRoom();});});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&room)onPoll();});
+/* ===== AI Coach (Gemini, key stays on this device) ===== */
+var AIK="nqAiKey",coachBusy=false,onCoachFor="";
+function aiKey(){try{return localStorage.getItem(AIK)||"";}catch(e){return "";}}
+function aiSetKey(k){try{if(k)localStorage.setItem(AIK,k);else localStorage.removeItem(AIK);}catch(e){}renderAiRow();}
+function renderAiRow(){var e=$("aiKeyState");if(e)e.textContent=aiKey()?"Ready":"Not set";}
+function gemini(prompt){
+  var key=aiKey();if(!key)return Promise.reject(new Error("NO_KEY"));
+  var models=["gemini-flash-latest","gemini-2.5-flash","gemini-2.0-flash"],i=0,ctl=("AbortController" in window)?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort();},25000);
+  function go(){
+    return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+models[i]+":generateContent",{method:"POST",signal:ctl?ctl.signal:undefined,headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.7,maxOutputTokens:800}})}).then(function(r){
+      return r.json().catch(function(){return {};}).then(function(j){
+        if(r.ok){var t=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(function(p){return p.text||"";}).join("").trim();if(!t)throw new Error("EMPTY");return t;}
+        if(r.status===404&&++i<models.length)return go();
+        var er=new Error((j.error&&j.error.message)||("HTTP "+r.status));er.code=r.status;throw er;});
+    });
+  }
+  return go().then(function(t){clearTimeout(to);return t;},function(e){clearTimeout(to);throw e;});
+}
+function coachErr(e){
+  var m=String(e&&e.message);
+  if(!navigator.onLine||/Failed to fetch|NetworkError|Load failed|abort/i.test(m))return "Could not reach the AI. Check your internet and try again.";
+  if(e&&(e.code===400||e.code===403)||/API key/i.test(m))return "Your AI key was rejected. Check it in Settings > AI Coach.";
+  if(e&&e.code===429)return "The free AI limit is used up for now. Try again in a minute.";
+  return "The AI could not answer right now. Try again.";
+}
+function coachPrompt(info){
+  var lo=info.min,hi=info.max,lines=[],best=Math.ceil(Math.log(info.max-info.min+1)/Math.log(2));
+  info.guesses.forEach(function(g,i){
+    var mid=Math.floor((lo+hi)/2),res=g===info.secret?"correct":(g>info.secret?"too high":"too low");
+    lines.push((i+1)+". guessed "+g+" (possible range was "+lo+"-"+hi+", best guess "+mid+") -> "+res);
+    if(g<info.secret)lo=Math.max(lo,g+1);if(g>info.secret)hi=Math.min(hi,g-1);
+  });
+  return "You are a friendly coach for a number guessing game. The secret number was "+info.secret+" in the range "+info.min+" to "+info.max+". The player "+(info.won?"found it":"did not find it")+" in "+info.guesses.length+" guesses; binary search needs at most "+best+".\nTheir guesses:\n"+lines.join("\n")+"\nGive feedback in exactly 3 short bullet points starting with '- ': what they did well, their biggest mistake with the concrete better guess, and one tip for next time. Plain simple English, under 70 words total, no headings, no emojis.";
+}
+function coachHtml(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split(/\n+/).filter(function(x){return x.trim();}).map(function(x){return "<p>"+x.replace(/^[-*•]\s*/,"")+"</p>";}).join("");}
+function coachRun(info,btn,out){
+  if(!aiKey()){openAiKey();return;}
+  if(coachBusy)return;coachBusy=true;btn.disabled=true;out.className="aic-out show";out.innerHTML='<p class="aic-load">Coach is thinking…</p>';
+  gemini(coachPrompt(info)).then(function(t){out.innerHTML=coachHtml(t);btn.style.display="none";},function(e){out.innerHTML='<p class="aic-err">'+esc(coachErr(e))+'</p>';btn.disabled=false;}).then(function(){coachBusy=false;});
+}
+function coachInfoSingle(){var d=cfg();return {min:d.min,max:d.max,secret:G.secret,guesses:G.guesses.slice(),won:G.guesses[G.guesses.length-1]===G.secret};}
+function coachReset(){var b=$("coachBtn"),o=$("coachOut");if(!b)return;o.className="aic-out";o.innerHTML="";b.disabled=false;b.style.display=(G.mode==="reverse"||!G.guesses.length)?"none":"flex";}
+$("coachBtn").addEventListener("click",function(){coachRun(coachInfoSingle(),$("coachBtn"),$("coachOut"));});
+$("onCoachBtn").addEventListener("click",function(){
+  if(!room)return;var s=room.r.s,me=myIdx(room.r),g=s.g[me].map(function(x){return x[0];});
+  coachRun({min:1,max:s.max,secret:s.secret,guesses:g,won:g[g.length-1]===s.secret},$("onCoachBtn"),$("onCoachOut"));
+});
+function onCoachReset(s,me,key){if(onCoachFor===key)return;onCoachFor=key;var b=$("onCoachBtn"),o=$("onCoachOut");o.className="aic-out";o.innerHTML="";b.disabled=false;b.style.display=(s.secret>0&&s.g[me].length)?"flex":"none";}
+/* key sheet */
+function openAiKey(){$("aiKeyInput").value="";$("aiKeyErr").textContent="";$("aiKeyOverlay").classList.add("show");}
+$("aiKeyBtn").addEventListener("click",openAiKey);
+$("aiKeyClose").addEventListener("click",function(){$("aiKeyOverlay").classList.remove("show");});
+$("aiKeySave").addEventListener("click",function(){
+  var k=$("aiKeyInput").value.trim();
+  if(!/^AIza[0-9A-Za-z_\-]{30,}$/.test(k)){$("aiKeyErr").textContent="That does not look like a Gemini key. It starts with AIza.";return;}
+  aiSetKey(k);$("aiKeyOverlay").classList.remove("show");toast("AI Coach is ready");
+});
+$("aiKeyRemove").addEventListener("click",function(){aiSetKey("");$("aiKeyOverlay").classList.remove("show");toast("AI key removed");});
+renderAiRow();
 loadSaved(); updateHUD(); renderHome(); renderLevels(); syncSettingsUI(); newGame(); offerReward();
 if(acct)cloudSync();
 </script>
