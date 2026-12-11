@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.10.0 — AI Coach for every player
+- Signed-in players can use the AI Coach without their own key. A small free server holds the Gemini key (see `server/`).
+- Each player gets a daily limit of tips. Players can still add their own key in Settings > AI Coach for unlimited use.
+
 ## 2.9.0 — AI Coach (Part 12)
 - "Ask AI Coach" on the result screen of solo games and online matches. Gemini reviews your guesses and gives 3 short tips.
 - Uses your own free Gemini key, entered in Settings > AI Coach and stored only on the device (never in the repo or the cloud).

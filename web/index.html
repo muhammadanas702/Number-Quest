@@ -1571,7 +1571,7 @@ $("onAgainBtn").addEventListener("click",onAgain);
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&room)onPoll();});
 /* ===== AI Coach (Gemini, key stays on this device) ===== */
 var AIK="nqAiKey",coachBusy=false,onCoachFor="";
-var AI_URL=""; /* shared AI Coach server (Cloudflare Worker, see server/). Empty = players use their own key. */
+var AI_URL="https://number-quest-ai.anasali2988.workers.dev/"; /* shared AI Coach server (Cloudflare Worker, see server/). Empty = players use their own key. */
 function aiKey(){try{return localStorage.getItem(AIK)||"";}catch(e){return "";}}
 function aiSetKey(k){try{if(k)localStorage.setItem(AIK,k);else localStorage.removeItem(AIK);}catch(e){}renderAiRow();}
 function renderAiRow(){var e=$("aiKeyState");if(e)e.textContent=aiKey()?"Own key":(AI_URL?(acct?"Ready":"Sign in"):"Not set");}
