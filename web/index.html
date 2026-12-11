@@ -1571,9 +1571,10 @@ $("onAgainBtn").addEventListener("click",onAgain);
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&room)onPoll();});
 /* ===== AI Coach (Gemini, key stays on this device) ===== */
 var AIK="nqAiKey",coachBusy=false,onCoachFor="";
+var AI_URL="https://number-quest-ai.anasali2988.workers.dev/"; /* shared AI Coach server (Cloudflare Worker, see server/). Empty = players use their own key. */
 function aiKey(){try{return localStorage.getItem(AIK)||"";}catch(e){return "";}}
 function aiSetKey(k){try{if(k)localStorage.setItem(AIK,k);else localStorage.removeItem(AIK);}catch(e){}renderAiRow();}
-function renderAiRow(){var e=$("aiKeyState");if(e)e.textContent=aiKey()?"Ready":"Not set";}
+function renderAiRow(){var e=$("aiKeyState");if(e)e.textContent=aiKey()?"Own key":(AI_URL?(acct?"Ready":"Sign in"):"Not set");}
 function gemini(prompt){
   var key=aiKey();if(!key)return Promise.reject(new Error("NO_KEY"));
   var models=["gemini-flash-latest","gemini-2.5-flash","gemini-2.0-flash"],i=0,ctl=("AbortController" in window)?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort();},25000);
@@ -1590,6 +1591,7 @@ function gemini(prompt){
 function coachErr(e){
   var m=String(e&&e.message);
   if(!navigator.onLine||/Failed to fetch|NetworkError|Load failed|abort/i.test(m))return "Could not reach the AI. Check your internet and try again.";
+  if(e&&e.remote){if(e.code===401)return "Please sign in again to use the AI Coach.";if(e.code===429)return "You used today's free coach tips. Come back tomorrow.";return "The AI could not answer right now. Try again.";}
   if(e&&(e.code===400||e.code===403)||/API key/i.test(m))return "Your AI key was rejected. Check it in Settings > AI Coach.";
   if(e&&e.code===429)return "The free AI limit is used up for now. Try again in a minute.";
   return "The AI could not answer right now. Try again.";
@@ -1604,10 +1606,14 @@ function coachPrompt(info){
   return "You are a friendly coach for a number guessing game. The secret number was "+info.secret+" in the range "+info.min+" to "+info.max+". The player "+(info.won?"found it":"did not find it")+" in "+info.guesses.length+" guesses; binary search needs at most "+best+".\nTheir guesses:\n"+lines.join("\n")+"\nGive feedback in exactly 3 short bullet points starting with '- ': what they did well, their biggest mistake with the concrete better guess, and one tip for next time. Plain simple English, under 70 words total, no headings, no emojis.";
 }
 function coachHtml(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split(/\n+/).filter(function(x){return x.trim();}).map(function(x){return "<p>"+x.replace(/^[-*•]\s*/,"")+"</p>";}).join("");}
+function coachRemote(info){
+  return getToken().then(function(t){return fetch(AI_URL,{method:"POST",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({min:info.min,max:info.max,secret:info.secret,guesses:info.guesses})});}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var er=new Error(j.error||("HTTP "+r.status));er.code=r.status;er.remote=true;throw er;}return j.text;});});
+}
 function coachRun(info,btn,out){
-  if(!aiKey()){openAiKey();return;}
+  var own=!!aiKey(),shared=!own&&!!AI_URL&&!!acct;
+  if(!own&&!shared){if(AI_URL){openAuth("login");toast("Sign in to use the AI Coach");}else openAiKey();return;}
   if(coachBusy)return;coachBusy=true;btn.disabled=true;out.className="aic-out show";out.innerHTML='<p class="aic-load">Coach is thinking…</p>';
-  gemini(coachPrompt(info)).then(function(t){out.innerHTML=coachHtml(t);btn.style.display="none";},function(e){out.innerHTML='<p class="aic-err">'+esc(coachErr(e))+'</p>';btn.disabled=false;}).then(function(){coachBusy=false;});
+  (own?gemini(coachPrompt(info)):coachRemote(info)).then(function(t){out.innerHTML=coachHtml(t);btn.style.display="none";},function(e){out.innerHTML='<p class="aic-err">'+esc(coachErr(e))+'</p>';btn.disabled=false;}).then(function(){coachBusy=false;});
 }
 function coachInfoSingle(){var d=cfg();return {min:d.min,max:d.max,secret:G.secret,guesses:G.guesses.slice(),won:G.guesses[G.guesses.length-1]===G.secret};}
 function coachReset(){var b=$("coachBtn"),o=$("coachOut");if(!b)return;o.className="aic-out";o.innerHTML="";b.disabled=false;b.style.display=(G.mode==="reverse"||!G.guesses.length)?"none":"flex";}
