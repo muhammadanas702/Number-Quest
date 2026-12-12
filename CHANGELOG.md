@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.11.1 — logic fixes
+- Fixed: a background cloud sync in the middle of a game wiped the current Campaign level. That made valid guesses show "Out of range! Pick between 1 and 50", the screen say "Campaign null", the result screen show a wrong range, and the AI Coach fail.
+- Campaign levels, sign out and reset can no longer leave the game in a level-less Campaign mode (it falls back to Classic).
+- The AI Coach now uses the exact range the game was played in.
+
 ## 2.10.0 — AI Coach for every player
 - Signed-in players can use the AI Coach without their own key. A small free server holds the Gemini key (see `server/`).
 - Each player gets a daily limit of tips. Players can still add their own key in Settings > AI Coach for unlimited use.
