@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.0 — Rival Bot and Ask the Guide (Part 14)
+- Result screen now has a Rival Bot line that reacts to your game. Everyone gets instant local lines; signed-in players (or players with their own key) get a fresh AI line.
+- New Settings > Ask the Guide: a small chat that answers only about Number Quest (modes, power-ups, ranks, online play, strategy). Off-topic questions get a polite refusal.
+- The server only receives numbers for Rival Bot, and a strict game-only rule for the Guide. Daily limits: 15 coach tips, 25 Guide questions, 60 Rival Bot lines.
+- Re-paste `server/ai-worker.js` into your Cloudflare Worker to turn the new features on for everyone.
+
 ## 2.11.2 — faster, more accurate AI Coach
 - The AI Coach now answers much faster: "thinking" is switched off and the fastest models are tried first, with a short time limit per model.
 - The game works out the numbers (biggest mistake, ideal guess) itself, so the AI only words them and cannot get the maths wrong.
