@@ -6,7 +6,8 @@
 // Optional: KV namespace binding named RATE (per-player daily limit). Without it a lighter in-memory limit is used.
 
 const DAILY_LIMIT = 15;
-const MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"];
+// Order = fastest first. "Thinking" is switched off (it made answers slow and cut them short).
+const MODELS = ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash"];
 const JWKS_URL = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -78,33 +79,50 @@ function cleanInfo(x) {
 }
 
 // The prompt is built here, so players cannot send their own prompts through your key.
+// All numbers are worked out in code so the AI only has to word them nicely (it is not trusted with maths).
 function buildPrompt(info) {
-  let lo = info.min, hi = info.max;
+  let lo = info.min, hi = info.max, worst = null;
   const best = Math.ceil(Math.log(info.max - info.min + 1) / Math.log(2)), lines = [];
   info.guesses.forEach((g, i) => {
-    const mid = Math.floor((lo + hi) / 2), res = g === info.secret ? "correct" : g > info.secret ? "too high" : "too low";
-    lines.push(`${i + 1}. guessed ${g} (possible range was ${lo}-${hi}, best guess ${mid}) -> ${res}`);
+    const mid = Math.floor((lo + hi) / 2), size = hi - lo + 1;
+    const res = g === info.secret ? "correct" : g > info.secret ? "too high" : "too low";
+    lines.push(`${i + 1}. guessed ${g} (range ${lo}-${hi}, ideal ${mid}) -> ${res}`);
+    if (g !== info.secret) {
+      const off = size > 2 ? Math.abs(g - mid) / size : 0;
+      if (!worst || off > worst.off) worst = { i: i + 1, g, mid, lo, hi, off };
+    }
     if (g < info.secret) lo = Math.max(lo, g + 1);
     if (g > info.secret) hi = Math.min(hi, g - 1);
   });
-  return `You are a friendly coach for a number guessing game. The secret number was ${info.secret} in the range ${info.min} to ${info.max}. The player ${info.won ? "found it" : "did not find it"} in ${info.guesses.length} guesses; binary search needs at most ${best}.\nTheir guesses:\n${lines.join("\n")}\nGive feedback in exactly 3 short bullet points starting with '- ': what they did well, their biggest mistake with the concrete better guess, and one tip for next time. Plain simple English, under 70 words total, no headings, no emojis.`;
+  const n = info.guesses.length;
+  const mistake = worst && worst.off > 0.15
+    ? `Biggest mistake: guess #${worst.i} (${worst.g}) when the range was ${worst.lo}-${worst.hi}; the ideal guess was ${worst.mid}.`
+    : "No big mistakes: every guess was close to the middle of the range.";
+  return `You coach a number guessing game (guess the secret, get "too high" or "too low"). Facts, all correct, do not recalculate or change them:\n- Range ${info.min}-${info.max}, secret ${info.secret}.\n- Player ${info.won ? "found it" : "did not find it"} in ${n} guesses; the best possible worst case is ${best}.\n- ${mistake}\nGuesses:\n${lines.join("\n")}\nWrite exactly 3 short bullets starting with "- ": (1) one thing they did well, (2) the biggest mistake using the fact above, (3) one tip for next time (split the remaining range in half). Under 60 words, simple English, no headings, no emojis. Talk only about this game.`;
 }
 
 async function askGemini(env, prompt) {
+  let lastErr = "no model";
   for (const m of MODELS) {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.7, maxOutputTokens: 800 } }),
-    });
-    if (r.status === 404) continue;
+    const gc = { temperature: 0.4, maxOutputTokens: 260 };
+    if (m.startsWith("gemini-2.5")) gc.thinkingConfig = { thinkingBudget: 0 };
+    let r;
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+        method: "POST",
+        signal: AbortSignal.timeout(9000),
+        headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_KEY },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: gc }),
+      });
+    } catch (e) { lastErr = "timeout"; continue; }
+    if (r.status === 404 || r.status === 429 || r.status >= 500) { lastErr = "gemini " + r.status; continue; }
     if (!r.ok) throw new Error("gemini " + r.status);
     const j = await r.json();
     const t = ((((j.candidates || [])[0] || {}).content || {}).parts || []).map((p) => p.text || "").join("").trim();
-    if (!t) throw new Error("empty");
+    if (!t) { lastErr = "empty"; continue; }
     return t;
   }
-  throw new Error("no model");
+  throw new Error(lastErr);
 }
 
 export default {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.11.2 — faster, more accurate AI Coach
+- The AI Coach now answers much faster: "thinking" is switched off and the fastest models are tried first, with a short time limit per model.
+- The game works out the numbers (biggest mistake, ideal guess) itself, so the AI only words them and cannot get the maths wrong.
+- Re-paste `server/ai-worker.js` into your Cloudflare Worker to get this on the shared server.
+
 ## 2.11.1 — logic fixes
 - Fixed: a background cloud sync in the middle of a game wiped the current Campaign level. That made valid guesses show "Out of range! Pick between 1 and 50", the screen say "Campaign null", the result screen show a wrong range, and the AI Coach fail.
 - Campaign levels, sign out and reset can no longer leave the game in a level-less Campaign mode (it falls back to Classic).
