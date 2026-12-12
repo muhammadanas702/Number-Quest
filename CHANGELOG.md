@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.11.0 — up to 6 players online (Part 13)
+- Online rooms now take 2 to 6 players. Host starts when at least 2 have joined.
+- Race: everyone guesses the same number in fair rotating turns; the round finishes for all, so ties share the win.
+- Think & Guess: every player sets a number once while the others guess; fewest total guesses wins.
+- If a player leaves mid-match, the game goes on without them; the last player standing wins. Rematch keeps whoever stayed.
+- New Firestore rules for rooms (players list) must be published.
+
 ## 2.10.0 — AI Coach for every player
 - Signed-in players can use the AI Coach without their own key. A small free server holds the Gemini key (see `server/`).
 - Each player gets a daily limit of tips. Players can still add their own key in Settings > AI Coach for unlimited use.
