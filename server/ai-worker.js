@@ -187,6 +187,6 @@ export default {
       if (!info) return json({ error: "Bad request" }, 400);
       if (!(await underLimit(env, claims.sub))) return json({ error: "Daily limit reached" }, 429);
       return json({ text: await askGemini(env, buildPrompt(info)) });
-    } catch (e) { return json({ error: "AI unavailable" }, 502); }
+    } catch (e) { return json({ error: "AI unavailable", detail: String((e && e.message) || e).slice(0, 60) }, 502); }
   },
 };

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.1 — faster online rooms
+- Guess no longer needs repeated presses: a background refresh could silently swallow the tap. Taps are now always accepted.
+- Your guess shows up instantly and is saved in the background (one server call instead of two). If someone wrote at the same moment, it retries by itself.
+- Rooms refresh every second instead of 1.5 seconds, and an old refresh can no longer overwrite your newest move.
+- AI errors now show a short reason in brackets so problems are easy to find.
+
 ## 2.12.0 — Rival Bot and Ask the Guide (Part 14)
 - Result screen now has a Rival Bot line that reacts to your game. Everyone gets instant local lines; signed-in players (or players with their own key) get a fresh AI line.
 - New Settings > Ask the Guide: a small chat that answers only about Number Quest (modes, power-ups, ranks, online play, strategy). Off-topic questions get a polite refusal.

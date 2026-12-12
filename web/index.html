@@ -1372,7 +1372,7 @@ $("authEye").addEventListener("click",function(){var p=$("authPass");p.type=p.ty
 $("avaLvl").addEventListener("click",function(){showScreen("settings");});
 renderAcct();
 /* ===== Online rooms: 2 to 6 players, Race or Think & Guess, turn by turn ===== */
-var room=null,onTimer=null,onBusy=false,onRewarded="",leaveArm=0,MAXP=6;
+var room=null,onTimer=null,onBusy=false,pollBusy=false,actSeq=0,onRewarded="",leaveArm=0,MAXP=6;
 var RANGES=[{max:50,t:"Easy",s:"1 to 50"},{max:100,t:"Medium",s:"1 to 100"},{max:500,t:"Hard",s:"1 to 500"},{max:1000,t:"Expert",s:"1 to 1000"}];
 function rcode(){var a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",c="",i;for(i=0;i<5;i++)c+=a[Math.floor(Math.random()*a.length)];return c;}
 function arr(a){return {arrayValue:{values:a.map(sv)}};}
@@ -1384,14 +1384,30 @@ function roomPut(code,doc,s,players){
   return fsCommit([{update:{name:name,fields:f},updateMask:{fieldPaths:["players","s","updatedAt"]},currentDocument:{updateTime:doc.ut}}]);
 }
 /* Read, change, write only if nobody wrote in between; otherwise start again (safe with many players at once). */
-function roomTx(code,fn,tries){
+function roomTx(code,fn,tries,base,opt){
   tries=tries||0;
+  /* Fast path: use the state we already hold (one round trip). If somebody wrote first, the precondition fails and we re-read. */
+  if(tries===0&&base&&base.ut){
+    var b=null;try{b=JSON.parse(JSON.stringify({s:base.s,players:base.players}));}catch(e){}
+    var res0=null;
+    if(b){try{res0=fn({ut:base.ut,host:base.host,players:b.players,s:b.s});}catch(e){res0=undefined;}}
+    if(res0){
+      var pl0=res0.players||base.players;
+      if(opt)try{opt({ut:base.ut,host:base.host,players:pl0,s:res0.s});}catch(e){}
+      return roomPut(code,{ut:base.ut},res0.s,pl0).then(function(w){
+        var ut=(w&&w.writeResults&&w.writeResults[0]&&w.writeResults[0].updateTime)||"";
+        return {ut:ut,host:base.host,players:pl0,s:res0.s};
+      },function(e){
+        if(/FAILED_PRECONDITION|ABORTED/.test(e.status||"")||/FAILED_PRECONDITION|ABORTED/.test(String(e&&e.message)))return roomTx(code,fn,1);
+        throw e;});
+    }
+  }
   return fsDoc("rooms/"+code).then(function(d){
     if(!d)throw new Error("ROOM_NOT_FOUND");
     var r=parseRoom(d),res=fn(r);
     if(!res)return r;
     var pl=res.players||r.players;
-    return roomPut(code,{ut:r.ut},res.s,pl).then(function(){r.s=res.s;r.players=pl;return r;},function(e){
+    return roomPut(code,{ut:r.ut},res.s,pl).then(function(w){r.ut=(w&&w.writeResults&&w.writeResults[0]&&w.writeResults[0].updateTime)||r.ut;r.s=res.s;r.players=pl;return r;},function(e){
       if(/FAILED_PRECONDITION|ABORTED/.test(e.status||"")&&tries<8)return roomTx(code,fn,tries+1);throw e;});
   });
 }
@@ -1452,15 +1468,16 @@ function advance(s,m){
 }
 function rangeOf(s,i){var lo=1,hi=s.max;((s.g||[])[i]||[]).forEach(function(x){if(x[1]===1)lo=Math.max(lo,x[0]+1);else if(x[1]===-1)hi=Math.min(hi,x[0]-1);});return [lo,hi];}
 /* ---- actions ---- */
-function setRoom(code,r){var changed=!room||room.code!==code||!room.r||room.r.s.n!==r.s.n||room.r.players.length!==r.players.length;room={code:code,r:r};if(changed)onRender();if(!onTimer)onTimer=setInterval(onPoll,1500);}
+function setRoom(code,r){var changed=!room||room.code!==code||!room.r||room.r.s.n!==r.s.n||room.r.players.length!==r.players.length;room={code:code,r:r};if(changed)onRender();if(!onTimer)onTimer=setInterval(onPoll,1000);}
 function onPoll(){
-  if(!room||onBusy||document.hidden||!$("screen-online").classList.contains("active"))return;
-  onBusy=true;var code=room.code;
+  if(!room||pollBusy||onBusy||document.hidden||!$("screen-online").classList.contains("active"))return;
+  pollBusy=true;var code=room.code,seq=actSeq;
   fsDoc("rooms/"+code).then(function(d){
-    if(!room||room.code!==code)return;
+    if(!room||room.code!==code||seq!==actSeq||onBusy)return;
     if(!d){toast("Room was closed");dropRoom();return;}
-    var r=parseRoom(d);if(r.s.n!==room.r.s.n||r.players.length!==room.r.players.length)setRoom(code,r);
-  }).catch(function(){}).then(function(){onBusy=false;});
+    var r=parseRoom(d);if(r.ut===room.r.ut)return;
+    if(r.s.n!==room.r.s.n||r.players.length!==room.r.players.length)setRoom(code,r);else room.r=r;
+  }).catch(function(){}).then(function(){pollBusy=false;});
 }
 function dropRoom(){clearInterval(onTimer);onTimer=null;room=null;$("onlineResult").classList.remove("show");onRender();}
 function leaveRoom(){
@@ -1523,8 +1540,8 @@ function onPick(){
   var s0=room.r.s,me=myIdx(room.r),n=parseInt($("onInput").value,10);
   if(s0.status!=="pick"||s0.setter!==me)return;
   if(isNaN(n)||n<1||n>s0.max){toast("Pick a number from 1 to "+s0.max);return;}
-  onBusy=true;$("onGuess").disabled=true;
-  roomTx(room.code,function(r){var s=r.s,m=myIdx(r);if(s.status!=="pick"||s.setter!==m)return null;s.secret=n;s.status="play";s.turn=nextSeat(s,m,function(i){return i!==m;});s.n++;return {s:s};}).then(function(r){onBusy=false;$("onInput").value="";setRoom(room.code,r);},function(e){onBusy=false;$("onGuess").disabled=false;toast(onErr(e));});
+  onBusy=true;actSeq++;$("onGuess").disabled=true;
+  roomTx(room.code,function(r){var s=r.s,m=myIdx(r);if(s.status!=="pick"||s.setter!==m)return null;s.secret=n;s.status="play";s.turn=nextSeat(s,m,function(i){return i!==m;});s.n++;return {s:s};},0,room.r).then(function(r){onBusy=false;actSeq++;$("onInput").value="";setRoom(room.code,r);room.r=r;},function(e){onBusy=false;actSeq++;$("onGuess").disabled=false;toast(onErr(e));});
 }
 function onGuess(){
   if(!room||onBusy)return;
@@ -1532,7 +1549,7 @@ function onGuess(){
   if(s0.status!=="play"||s0.turn!==me)return;
   var rg=rangeOf(s0,me);
   if(isNaN(n)||n<rg[0]||n>rg[1]){toast("Pick a number from "+rg[0]+" to "+rg[1]);return;}
-  onBusy=true;$("onGuess").disabled=true;
+  onBusy=true;actSeq++;$("onGuess").disabled=true;var code0=room.code;
   roomTx(room.code,function(r){
     var s=r.s,m=myIdx(r);
     if(m<0||s.status!=="play"||s.turn!==m)throw new Error("NOT_YOUR_TURN");
@@ -1542,7 +1559,7 @@ function onGuess(){
     if(s.mode==="set"){if(hit||s.g[m].length>=s.tries)s.res[m]=hit?s.g[m].length:s.tries+1;s.turn=-1;}
     else s.rm[m]=true;
     advance(s,m);s.n++;return {s:s};
-  }).then(function(r){onBusy=false;$("onInput").value="";setRoom(room.code,r);},function(e){onBusy=false;$("onGuess").disabled=false;toast(onErr(e));});
+  },0,room.r,function(o){if(room&&room.code===code0){$("onInput").value="";setRoom(code0,o);}}).then(function(r){onBusy=false;actSeq++;if(room&&room.code===code0){setRoom(code0,r);room.r=r;}},function(e){onBusy=false;actSeq++;$("onGuess").disabled=false;toast(onErr(e));if(room&&room.code===code0)fsDoc("rooms/"+code0).then(function(d){if(d&&room&&room.code===code0){var r=parseRoom(d);room.r=r;onRender();}}).catch(function(){});});
 }
 function onCopy(){var c=room&&room.code;if(!c)return;try{navigator.clipboard.writeText(c).then(function(){toast("Code copied");},function(){toast("Code: "+c);});}catch(e){toast("Code: "+c);}}
 /* ---- screens ---- */
@@ -1657,7 +1674,7 @@ function gemini(prompt,sys,maxTok){
 function coachErr(e){
   var m=String(e&&e.message);
   if(!navigator.onLine||/Failed to fetch|NetworkError|Load failed|abort/i.test(m))return "Could not reach the AI. Check your internet and try again.";
-  if(e&&e.remote){if(e.code===401)return "Please sign in again to use the AI Coach.";if(e.code===429)return "You used today's free coach tips. Come back tomorrow.";return "The AI could not answer right now. Try again.";}
+  if(e&&e.remote){if(e.code===401)return "Please sign in again to use the AI Coach.";if(e.code===429)return "You used today's free coach tips. Come back tomorrow.";return "The AI could not answer right now. Try again."+(e.detail?" ("+e.detail+")":"");}
   if(e&&(e.code===400||e.code===403)||/API key/i.test(m))return "Your AI key was rejected. Check it in Settings > AI Coach.";
   if(e&&e.code===429)return "The free AI limit is used up for now. Try again in a minute.";
   return "The AI could not answer right now. Try again.";
@@ -1675,7 +1692,7 @@ function coachPrompt(info){
 }
 function coachHtml(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split(/\n+/).filter(function(x){return x.trim();}).map(function(x){return "<p>"+x.replace(/^[-*•]\s*/,"")+"</p>";}).join("");}
 function aiPost(body){
-  return getToken().then(function(t){return fetch(AI_URL,{method:"POST",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify(body)});}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var er=new Error(j.error||("HTTP "+r.status));er.code=r.status;er.remote=true;throw er;}return j.text;});});
+  return getToken().then(function(t){return fetch(AI_URL,{method:"POST",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify(body)});}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok){var er=new Error(j.error||("HTTP "+r.status));er.code=r.status;er.remote=true;er.detail=j.detail||"";throw er;}return j.text;});});
 }
 function coachRemote(info){return aiPost({min:info.min,max:info.max,secret:info.secret,guesses:info.guesses});}
 function coachRun(info,btn,out){
@@ -1721,7 +1738,7 @@ function guideAsk(q){
   if(!own&&!shared){if(AI_URL){$("guideOverlay").classList.remove("show");openAuth("login");toast("Sign in to ask the Guide");}else{$("guideOverlay").classList.remove("show");openAiKey();}return;}
   guideBusy=true;$("guideSend").disabled=true;$("guideIn").value="";$("guideChips").style.display="none";
   guideAdd(q,"me");var wait=guideAdd("Thinking…","bot wait");
-  (own?gemini("Player question: "+q,GUIDE_SYS,200):aiPost({type:"ask",q:q})).then(function(t){wait.className="gd-msg bot";wait.textContent=t;},function(e){wait.className="gd-msg bot err";var m=coachErr(e);if(e&&e.remote&&e.code===429)m="You used today's free Guide questions. Come back tomorrow.";else if(e&&e.remote&&e.code!==401)m="The Guide could not answer right now. Try again.";wait.textContent=m;}).then(function(){guideBusy=false;$("guideSend").disabled=false;$("guideLog").scrollTop=$("guideLog").scrollHeight;});
+  (own?gemini("Player question: "+q,GUIDE_SYS,200):aiPost({type:"ask",q:q})).then(function(t){wait.className="gd-msg bot";wait.textContent=t;},function(e){wait.className="gd-msg bot err";var m=coachErr(e);if(e&&e.remote&&e.code===429)m="You used today's free Guide questions. Come back tomorrow.";else if(e&&e.remote&&e.code!==401)m="The Guide could not answer right now. Try again."+(e.detail?" ("+e.detail+")":"");wait.textContent=m;}).then(function(){guideBusy=false;$("guideSend").disabled=false;$("guideLog").scrollTop=$("guideLog").scrollHeight;});
 }
 $("guideBtn").addEventListener("click",function(){$("guideOverlay").classList.add("show");if(!$("guideLog").children.length)guideAdd("Hi! Ask me anything about Number Quest: modes, power-ups, ranks, online rooms or strategy.","bot");});
 $("guideClose").addEventListener("click",function(){$("guideOverlay").classList.remove("show");});
