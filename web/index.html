@@ -1629,12 +1629,12 @@ function aiSetKey(k){try{if(k)localStorage.setItem(AIK,k);else localStorage.remo
 function renderAiRow(){var e=$("aiKeyState");if(e)e.textContent=aiKey()?"Own key":(AI_URL?(acct?"Ready":"Sign in"):"Not set");}
 function gemini(prompt){
   var key=aiKey();if(!key)return Promise.reject(new Error("NO_KEY"));
-  var models=["gemini-flash-latest","gemini-2.5-flash","gemini-2.0-flash"],i=0,ctl=("AbortController" in window)?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort();},25000);
+  var models=["gemini-2.5-flash-lite","gemini-2.5-flash","gemini-2.0-flash"],i=0,ctl=("AbortController" in window)?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort();},25000);
   function go(){
-    return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+models[i]+":generateContent",{method:"POST",signal:ctl?ctl.signal:undefined,headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:.7,maxOutputTokens:800}})}).then(function(r){
+    return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+models[i]+":generateContent",{method:"POST",signal:ctl?ctl.signal:undefined,headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}],generationConfig:(function(){var g={temperature:.4,maxOutputTokens:260};if(/2\.5/.test(models[i]))g.thinkingConfig={thinkingBudget:0};return g;})()})}).then(function(r){
       return r.json().catch(function(){return {};}).then(function(j){
         if(r.ok){var t=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(function(p){return p.text||"";}).join("").trim();if(!t)throw new Error("EMPTY");return t;}
-        if(r.status===404&&++i<models.length)return go();
+        if((r.status===404||r.status===429||r.status>=500)&&++i<models.length)return go();
         var er=new Error((j.error&&j.error.message)||("HTTP "+r.status));er.code=r.status;throw er;});
     });
   }
@@ -1649,13 +1649,15 @@ function coachErr(e){
   return "The AI could not answer right now. Try again.";
 }
 function coachPrompt(info){
-  var lo=info.min,hi=info.max,lines=[],best=Math.ceil(Math.log(info.max-info.min+1)/Math.log(2));
+  var lo=info.min,hi=info.max,worst=null,lines=[],best=Math.ceil(Math.log(info.max-info.min+1)/Math.log(2));
   info.guesses.forEach(function(g,i){
-    var mid=Math.floor((lo+hi)/2),res=g===info.secret?"correct":(g>info.secret?"too high":"too low");
-    lines.push((i+1)+". guessed "+g+" (possible range was "+lo+"-"+hi+", best guess "+mid+") -> "+res);
+    var mid=Math.floor((lo+hi)/2),size=hi-lo+1,res=g===info.secret?"correct":(g>info.secret?"too high":"too low");
+    lines.push((i+1)+". guessed "+g+" (range "+lo+"-"+hi+", ideal "+mid+") -> "+res);
+    if(g!==info.secret){var off=size>2?Math.abs(g-mid)/size:0;if(!worst||off>worst.off)worst={i:i+1,g:g,mid:mid,lo:lo,hi:hi,off:off};}
     if(g<info.secret)lo=Math.max(lo,g+1);if(g>info.secret)hi=Math.min(hi,g-1);
   });
-  return "You are a friendly coach for a number guessing game. The secret number was "+info.secret+" in the range "+info.min+" to "+info.max+". The player "+(info.won?"found it":"did not find it")+" in "+info.guesses.length+" guesses; binary search needs at most "+best+".\nTheir guesses:\n"+lines.join("\n")+"\nGive feedback in exactly 3 short bullet points starting with '- ': what they did well, their biggest mistake with the concrete better guess, and one tip for next time. Plain simple English, under 70 words total, no headings, no emojis.";
+  var mistake=worst&&worst.off>.15?"Biggest mistake: guess #"+worst.i+" ("+worst.g+") when the range was "+worst.lo+"-"+worst.hi+"; the ideal guess was "+worst.mid+".":"No big mistakes: every guess was close to the middle of the range.";
+  return "You coach a number guessing game (guess the secret, get \"too high\" or \"too low\"). Facts, all correct, do not recalculate or change them:\n- Range "+info.min+"-"+info.max+", secret "+info.secret+".\n- Player "+(info.won?"found it":"did not find it")+" in "+info.guesses.length+" guesses; the best possible worst case is "+best+".\n- "+mistake+"\nGuesses:\n"+lines.join("\n")+"\nWrite exactly 3 short bullets starting with \"- \": (1) one thing they did well, (2) the biggest mistake using the fact above, (3) one tip for next time (split the remaining range in half). Under 60 words, simple English, no headings, no emojis. Talk only about this game.";
 }
 function coachHtml(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split(/\n+/).filter(function(x){return x.trim();}).map(function(x){return "<p>"+x.replace(/^[-*•]\s*/,"")+"</p>";}).join("");}
 function coachRemote(info){
