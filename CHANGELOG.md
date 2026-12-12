@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.11.1 — logic fixes
+- Fixed: a background cloud sync in the middle of a game wiped the current Campaign level. That made valid guesses show "Out of range! Pick between 1 and 50", the screen say "Campaign null", the result screen show a wrong range, and the AI Coach fail.
+- Campaign levels, sign out and reset can no longer leave the game in a level-less Campaign mode (it falls back to Classic).
+- The AI Coach now uses the exact range the game was played in.
+
+## 2.10.0 — AI Coach for every player
+
 ## 2.11.0 — up to 6 players online (Part 13)
 - Online rooms now take 2 to 6 players. Host starts when at least 2 have joined.
 - Race: everyone guesses the same number in fair rotating turns; the round finishes for all, so ties share the win.
