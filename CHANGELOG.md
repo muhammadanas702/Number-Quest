@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.13.0 — Ask the Guide chat, faster AI
+- New "Ask the Guide" card on Home (and in Settings): a full-screen chat for tips and how to play.
+- Common questions (how to play, strategy, power-ups, modes, ranks, coins, online rooms, your own stats, how many guesses a range needs) are answered instantly inside the app, with no server, no sign-in and no waiting. It understands English and Roman Urdu.
+- Other game questions go to the AI, and the answer now streams in word by word. The server answers from the fastest model first and gives up on a slow one after 3.5 seconds.
+- Questions that are not about Number Quest are politely refused.
+- Removed the other AI options: AI Coach buttons on result screens, Rival Bot line, and the own-key setting. The game itself is unchanged.
+- Re-paste `server/ai-worker.js` into your Cloudflare Worker to get the streaming Guide.
+
 ## 2.12.1 — faster online rooms
 - Guess no longer needs repeated presses: a background refresh could silently swallow the tap. Taps are now always accepted.
 - Your guess shows up instantly and is saved in the background (one server call instead of two). If someone wrote at the same moment, it retries by itself.
