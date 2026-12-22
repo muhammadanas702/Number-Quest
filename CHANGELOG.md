@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.14.0 — three new twist modes
+- Hot & Cold: no higher or lower. You only see how hot or cold you are and whether you got warmer than your last guess.
+- Detective: a secret from 10 to 99 with 3 to 6 clues (odd or even, divisible by, digit sum, prime and more). You get 3 tries, and a guess that breaks a clue costs nothing.
+- Bomb: you and the AI take turns picking safe numbers in a shrinking range. Whoever picks the bomb loses. The AI plays the mathematically best pick on Hard, and the coach shows you the best pick too.
+- Fixed: Zen and Bomb no longer add a huge bonus for unused tries.
+
 ## 2.13.0 — Ask the Guide chat, faster AI
 - New "Ask the Guide" card on Home (and in Settings): a full-screen chat for tips and how to play.
 - Common questions (how to play, strategy, power-ups, modes, ranks, coins, online rooms, your own stats, how many guesses a range needs) are answered instantly inside the app, with no server, no sign-in and no waiting. It understands English and Roman Urdu.
