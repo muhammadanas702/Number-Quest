@@ -121,6 +121,12 @@ body.playing .app{padding:8px 10px calc(8px + var(--sab))}
 .orb{width:84px;height:84px;flex-shrink:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#5eead4,#0d9488 62%,#115e59);color:#fff;display:grid;place-items:center;border:4px solid rgba(255,255,255,.14);box-shadow:0 0 28px rgba(34,211,197,.45)}
 .orb span{font-family:var(--font-num);font-size:34px;font-weight:800;line-height:1}
 .orb.shake{animation:shake .45s}.orb.pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1)}.orb.pulse{animation:pulse 2.4s ease-in-out infinite}
+#dots i{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);animation:dotIn .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes dotIn{from{transform:scale(0)}to{transform:scale(1)}}
+body.fl-ok::after,body.fl-bad::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;animation:flash .5s ease-out forwards}
+body.fl-ok::after{background:radial-gradient(circle,rgba(34,197,94,.35),transparent 70%)}body.fl-bad::after{background:radial-gradient(circle,rgba(239,68,68,.32),transparent 70%)}
+@keyframes flash{from{opacity:1}to{opacity:0}}
+.pop-num{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
@@ -544,7 +550,7 @@ body.chatting{padding-bottom:0}body.chatting .bottom-nav,body.chatting .hud{disp
         <div class="combo-badge" id="comboBadge"></div>
       </div>
       <div class="survival-bar" id="survivalBar"><span id="survRound">Round 1</span><span id="survLives">♥♥♥ Lives</span><span id="survScore">Score 0</span></div>
-      <div><div class="meter-track" title="Proximity: cold to hot"><div class="meter-fill" id="meterFill"></div></div><div class="range-track"><div class="range-fill" id="rangeFill"></div></div><div class="range-nums"><span id="lowNum">1</span><span>Possible range</span><span id="highNum">50</span></div></div>
+      <div><div class="meter-track" title="Proximity: cold to hot"><div class="meter-fill" id="meterFill"></div></div><div class="range-track"><div class="range-fill" id="rangeFill"></div><div id="dots"></div></div><div class="range-nums"><span id="lowNum">1</span><span>Possible range</span><span id="highNum">50</span></div></div>
       <div class="history-line"><div id="historyEmpty" class="empty">No guesses yet</div><div class="chips" id="chips"></div><span id="historyCount">0 guesses</span></div>
       <div class="clue-box" id="clueBox"></div>
       <div id="aiLog"></div>
@@ -906,7 +912,7 @@ function newGame(){
 }
 function updateSurvivalBar(){ $("survRound").textContent="Round "+G.survRound; $("survLives").textContent="♥".repeat(G.survLives)+" Lives: "+G.survLives; $("survScore").textContent="Score "+G.survScore; }
 function renderHearts(){ if(G.mode==="reverse"){ $("heartsLabel").textContent="AI hunts you"; return; } if(G.triesTotal>=999){$("heartsLabel").textContent="∞ tries";return;} var s=""; for(var i=0;i<Math.min(G.triesTotal,10);i++) s+='<svg class="'+(i<G.triesLeft?"heart-on":"heart-off")+'" aria-hidden="true"><use href="#i-heart"/></svg>'; $("heartsLabel").innerHTML=s+(G.triesTotal>10?" ×"+G.triesLeft:""); }
-function updateRange(){var d=cfg();var total=Math.max(1,d.max-d.min);var left=((G.low-d.min)/total)*100;var w=Math.max(3,((G.high-G.low)/total)*100);$("rangeFill").style.left=left+"%";$("rangeFill").style.width=w+"%";$("lowNum").textContent=G.low;$("highNum").textContent=G.high;}
+function updateRange(){var d=cfg();var total=Math.max(1,d.max-d.min);var left=((G.low-d.min)/total)*100;var w=Math.max(3,((G.high-G.low)/total)*100);$("rangeFill").style.left=left+"%";$("rangeFill").style.width=w+"%";$("lowNum").textContent=G.low;$("highNum").textContent=G.high;renderDots();}
 function updateDisplay(){var has=G.input.length>0;$("displayValue").style.display=has?"block":"none";$("displayPh").style.display=has?"none":"block";$("displayValue").textContent=G.input;$("displayBox").classList.toggle("has",has);$("guessBtn").disabled=!has||G.over||(G.mode==="reverse"&&G.revPhase!=="set");}
 function setInput(v){G.input=v;updateDisplay();}
 function addKey(k){if(G.over||G.paused)return;var d=cfg();if(k==="clear"){setInput("");return;}if(k==="back"){setInput(G.input.slice(0,-1));return;}if(G.input.length>=String(d.max).length)return;if(G.input==="0")G.input="";setInput(G.input+k);beep(520,.05);}
@@ -917,7 +923,14 @@ function renderHistory(){$("historyEmpty").style.display="none";$("chips").inner
   else if(G.mode==="detective"){cls=g===G.secret?"correct":"";a=g===G.secret?"✓":"✗";}
   else if(G.mode==="bomb"&&g===G.secret){cls="high";a="boom";}
   else{cls=g===G.secret?"correct":(g>G.secret?"high":"low");a=g===G.secret?"✓":(g>G.secret?"↓ high":"↑ low");}
-  return '<span class="chip '+cls+'">'+g+' <small>'+a+'</small></span>';}).join("");$("chips").scrollLeft=99999;$("historyCount").textContent=G.guesses.length+(G.guesses.length===1?" guess":" guesses");}
+  return '<span class="chip '+cls+'">'+g+' <small>'+a+'</small></span>';}).join("");renderDots();$("chips").scrollLeft=99999;$("historyCount").textContent=G.guesses.length+(G.guesses.length===1?" guess":" guesses");}
+/* ===== Part 16: juice ===== */
+function renderDots(){var el=$("dots");if(!el)return;if(G.mode==="hotcold"||G.mode==="detective"||G.mode==="bomb"||G.mode==="reverse"||!G.guesses){el.innerHTML="";return;}
+  var d=cfg(),t=Math.max(1,d.max-d.min);el.innerHTML=G.guesses.map(function(g){var pc=Math.max(0,Math.min(1,1-Math.abs(g-G.secret)/t));return '<i style="left:'+((g-d.min)/t*100)+'%;background:hsl('+Math.round(210-210*pc)+',85%,52%)"></i>';}).join("");}
+function flash(ok){if(!settings.anim)return;var b=document.body;b.classList.remove("fl-ok","fl-bad");void b.offsetWidth;b.classList.add(ok?"fl-ok":"fl-bad");setTimeout(function(){b.classList.remove("fl-ok","fl-bad");},520);}
+function countUp(id,pre,n){var el=$(id);if(!settings.anim||n<=0){el.textContent=pre+n;return;}var t0=performance.now(),D=900;el.classList.remove("pop-num");(function f(t){var k=Math.min(1,(t-t0)/D);el.textContent=pre+Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);else{void el.offsetWidth;el.classList.add("pop-num");}})(t0);}
+function winJingle(){[523,659,784,1047,1319].forEach(function(f,i){setTimeout(function(){beep(f,.16,"triangle");},i*95);});}
+function loseJingle(){[392,330,262,196].forEach(function(f,i){setTimeout(function(){beep(f,.2,"sawtooth");},i*140);});}
 /* ===== Part 15: Hot & Cold, Detective and Bomb modes ===== */
 function hcTemp(g){var d=cfg(),r=Math.abs(g-G.secret)/(d.max-d.min);return r<.03?"Burning hot":r<.08?"Very hot":r<.16?"Warm":r<.32?"Cool":"Ice cold";}
 function hcFeedback(val,p,d){
@@ -1044,7 +1057,7 @@ function winReverse(){
   $("resText").innerHTML="Your secret was <b>"+G.revSecret+"</b>. The AI needed <b>"+G.revCount+" guesses</b> (it never needs more than "+opt+").<br>Streak: "+player.streak+" • Level "+player.level;
   $("resStars").textContent=great?"★★★":good?"★★☆":"★☆☆";
   $("resEff").textContent="Defence rating: AI took "+G.revCount+" of max "+opt+" guesses — "+(great?"excellent, you picked a tricky spot!":good?"solid defence.":"avoid middle numbers next time.");
-  $("resPoints").textContent="+"+pts; $("resCoins").textContent="+"+coins; $("resXp").textContent="+"+xp;
+  countUp("resPoints","+",pts); countUp("resCoins","+",coins); countUp("resXp","+",xp);
   $("resNextBtn").textContent="Play Reverse Again";
   beep(660,.12); setTimeout(function(){beep(880,.14)},120); buzz([80,50,120]);
   if(settings.confetti&&settings.anim)launchConfetti();
@@ -1119,12 +1132,12 @@ function winGame(){
   $("resText").innerHTML="The number was <b>"+G.secret+"</b>. You solved <b>"+MODES[G.mode].name+"</b> in <b>"+used+" tries</b>"+(mult>1?" with a ×"+mult+" combo bonus":"")+".<br>Streak: "+player.streak+" • "+rankFor(player.level).name+" • Level "+player.level;
   $("resStars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
   $("resEff").textContent="Efficiency "+eff+"% — optimal play needs ~"+opt+" guesses, you used "+used+". "+(eff>=85?"Pro-level binary search!":eff>=60?"Good — keep halving the range.":"Tip: always guess the middle.");
-  $("resPoints").textContent="+"+pts; $("resCoins").textContent="+"+coins; $("resXp").textContent="+"+xp;
+  countUp("resPoints","+",pts); countUp("resCoins","+",coins); countUp("resXp","+",xp);
   if(G.mode==="bomb"){$("fbMain").textContent="The AI had to pick the bomb!";$("resTitle").textContent="You outsmarted the AI!";$("resText").innerHTML="The bomb was <b>"+G.secret+"</b>. You made <b>"+used+" safe picks</b>"+(mult>1?" with a ×"+mult+" combo bonus":"")+".<br>Streak: "+player.streak+" • "+rankFor(player.level).name+" • Level "+player.level;$("resEff").textContent="Tip: with 3 numbers left, pick the middle one. It wins 2 times out of 3.";}
   if(G.mode==="detective"){$("resEff").textContent="Detective tip: pick the clue that removes the most numbers first.";}
   if(G.mode==="hotcold"){$("resEff").textContent="Hot & Cold tip: guess far apart at first, then use warmer/colder to close in.";}
   $("resNextBtn").textContent=G.mode==="campaign"?(campaign.level<20?"Next Level":"Replay Level 20"):daily?"Play Classic":"Play Again";
-  beep(660,.12); setTimeout(function(){beep(880,.14)},120); setTimeout(function(){beep(1100,.2)},260); buzz([80,50,120]);
+  winJingle(); flash(true); buzz([80,50,120,50,200]);
   if(settings.confetti&&settings.anim)launchConfetti();
   showResult(450);
 }
@@ -1168,7 +1181,7 @@ function loseGame(reason){if(G.over)return;G.over=true;stopTimer();player.played
   $("fbMain").textContent=reason;$("fbMain").className="fb-main hot";$("fbSub").textContent="The number was "+G.secret+".";$("coachBox").classList.remove("show");
   $("resEmoji").innerHTML='<svg class="icn icn-xl" aria-hidden="true"><use href="#i-flag"/></svg>';$("resTitle").textContent=reason;$("resText").innerHTML="The secret number was <b>"+G.secret+"</b>.<br>"+({hotcold:"Tip: use warmer/colder to close in.",detective:"Tip: check every clue before you guess.",bomb:"Tip: with 3 numbers left, pick the middle."}[G.mode]||"Tip: always guess the middle of the remaining range.");
   $("resStars").textContent="☆☆☆";$("resEff").textContent="Optimal play solves "+cfg().label+" in ~"+optimalSteps()+" guesses. Turn on Smart Coach to learn the pattern.";$("resPoints").textContent="+0";$("resCoins").textContent="+0";$("resXp").textContent="+5";addXP(5);
-  $("resNextBtn").textContent="Try Again";beep(200,.25,"sawtooth");buzz(150);
+  $("resNextBtn").textContent="Try Again";flash(false);loseJingle();buzz([200,80,200]);
   showResult(400);
 }
 function launchConfetti(){if(!settings.anim)return;var box=$("confetti");box.innerHTML="";var colors=["#0d9488","#f59e0b","#ef4444","#3b82f6","#22c55e"];for(var i=0;i<42;i++){var el=document.createElement("i");el.style.left=(Math.random()*100)+"%";el.style.background=colors[i%colors.length];el.style.animationDuration=(900+Math.random()*900)+"ms";el.style.animationDelay=(Math.random()*250)+"ms";box.appendChild(el);}setTimeout(function(){box.innerHTML=""},2400);}
