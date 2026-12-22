@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.15.0 — game feel
+- Every guess now drops a coloured dot on the range bar (cold blue to hot red), so you can see your search close in.
+- Win and lose now flash the screen and play a short jingle, with stronger vibration.
+- Points, coins and XP on the result screen count up with a pop.
+
 ## 2.14.0 — three new twist modes
 - Hot & Cold: no higher or lower. You only see how hot or cold you are and whether you got warmer than your last guess.
 - Detective: a secret from 10 to 99 with 3 to 6 clues (odd or even, divisible by, digit sum, prime and more). You get 3 tries, and a guess that breaks a clue costs nothing.
