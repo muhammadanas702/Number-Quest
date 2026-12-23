@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.17.0 — weekly leaderboard
+- New "Weekly Leaderboard" card on Home: top 20 players by points earned this week. Resets every Monday.
+- Needs a signed-in, verified account with a username. Your score only ever goes up.
+- Firestore rules changed: publish the new `firestore.rules` (adds the `lb` block).
+
 ## 2.16.0 — daily quests and share
 - Home shows 3 Daily Quests that change every day (win games, win fast, win on Hard, try a new twist mode). Finish one and tap Claim for coins.
 - New "Share result" button on the result screen: shares or copies a short result line with a bar of your guesses.
