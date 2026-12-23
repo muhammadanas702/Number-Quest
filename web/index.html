@@ -149,6 +149,9 @@ body.th-midnight .title span{color:#c7d2fe!important;-webkit-text-stroke:0!impor
 .ava.fr-ice{background:linear-gradient(#e0f2fe,#38bdf8)!important;box-shadow:0 0 0 2px #0ea5e9,0 0 12px #7dd3fc!important}
 .ava.fr-rainbow{background:conic-gradient(#ef4444,#f59e0b,#22c55e,#3b82f6,#a855f7,#ef4444)!important;box-shadow:0 0 0 2px #a855f7,0 0 12px #c084fc!important;color:#fff!important}
 .ava.fr-royal{background:linear-gradient(#fde68a,#b45309)!important;box-shadow:0 0 0 3px #7c3aed,0 0 14px #fbbf24!important}
+.ev-banner{margin:-2px 0 8px;padding:7px 10px;border-radius:12px;background:linear-gradient(90deg,#fde68a,#fbbf24);color:#5a3200;font-size:12.5px;font-weight:700}.ev-banner b{font-weight:900;text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
+.wk-cal{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}.wk-cal small{flex:1;font-weight:700;color:var(--muted);font-size:12px;text-align:right}
+.wd-row{display:flex;gap:5px}.wd{width:24px;height:24px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--muted)}.wd.on{background:#22c55e;color:#fff}.wd.now{outline:2px solid #f59e0b;outline-offset:1px}.wd i{font-style:normal}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
@@ -984,9 +987,17 @@ function qDef(id){for(var i=0;i<QPOOL.length;i++)if(QPOOL[i].id===id)return QPOO
 function questEvent(e){try{questLoad();QS.list.forEach(function(q){var d=qDef(q.id);if(!d||q.p>=d.n)return;q.p=Math.min(d.n,q.p+d.f(e,q));});questSave();renderQuests();}catch(x){}}
 function questClaim(i){questLoad();var q=QS.list[i],d=qDef(q.id);if(q.c||q.p<d.n)return;q.c=true;player.coins+=d.r;questSave();updateHUD();persist();renderQuests();beep(880,.12,"triangle");buzz(60);toast("+"+d.r+" coins");}
 function renderQuests(){var b=$("questCard");if(!b)return;questLoad();var left=QS.list.filter(function(q){return !q.c;}).length;
-  b.innerHTML='<h4>Daily Quests <small>'+(left?left+" left today":"All done today")+'</small></h4>'+QS.list.map(function(q,i){var d=qDef(q.id),ok=q.p>=d.n;
-   return '<div class="q-row"><div class="q-info"><b>'+d.t+'</b><div class="q-bar"><i style="width:'+Math.round(q.p/d.n*100)+'%"></i></div></div><button class="q-btn'+(q.c?' done':'')+'" data-q="'+i+'"'+(ok&&!q.c?'':' disabled')+'>'+(q.c?'Claimed':ok?'Claim +'+d.r:q.p+'/'+d.n)+'</button></div>';}).join("");}
+  var em=MODES[evMode()].name,ds=dayStreak();
+  b.innerHTML='<div class="ev-banner"><b>Weekly event</b> Win in '+em+' for double coins</div><h4>Daily Quests <small>'+(left?left+" left today":"All done today")+'</small></h4>'+QS.list.map(function(q,i){var d=qDef(q.id),ok=q.p>=d.n;
+   return '<div class="q-row"><div class="q-info"><b>'+d.t+'</b><div class="q-bar"><i style="width:'+Math.round(q.p/d.n*100)+'%"></i></div></div><button class="q-btn'+(q.c?' done':'')+'" data-q="'+i+'"'+(ok&&!q.c?'':' disabled')+'>'+(q.c?'Claimed':ok?'Claim +'+d.r:q.p+'/'+d.n)+'</button></div>';}).join("")+'<div class="wk-cal"><div class="wd-row">'+weekRow()+'</div><small>'+(ds?ds+(ds===1?" day":" days")+" in a row":"Win a game today to start a streak")+'</small></div>';}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".q-btn");if(t&&t.dataset.q!==undefined)questClaim(+t.dataset.q);});
+/* ===== Part 22: weekly event and streak calendar ===== */
+var EVM=["hotcold","detective","bomb","timed","duel","classic"];
+function evMode(){var k=weekKey().split("-"),d=Date.UTC(+k[0],+k[1]-1,+k[2])/864e5;return EVM[Math.floor(d/7)%EVM.length];}
+function dayLoad(){var s={};try{s=JSON.parse(localStorage.getItem("nq_days"))||{};}catch(e){}return s;}
+function dayMark(){var s=dayLoad(),t=today(),k,keep={};s[t]=(s[t]||0)+1;for(k=0;k<60;k++){var key=today(k);if(s[key])keep[key]=s[key];}try{localStorage.setItem("nq_days",JSON.stringify(keep));}catch(e){}}
+function dayStreak(){var s=dayLoad(),n=0,k=s[today()]?0:1;while(k<60&&s[today(k)]){n++;k++;}return n;}
+function weekRow(){var s=dayLoad(),o="",k,L="SMTWTFS";for(k=6;k>=0;k--){var d=new Date();d.setDate(d.getDate()-k);o+='<span class="wd'+(s[today(k)]?" on":"")+(k===0?" now":"")+'"><i>'+L[d.getDay()]+'</i></span>';}return o;}
 var lastShare="";
 function buildShare(won,used){var d=cfg(),n=G.guesses.length,bar="";G.guesses.forEach(function(g){var pc=Math.abs(g-G.secret)/Math.max(1,d.max-d.min);bar+=g===G.secret?"#":pc<.08?"=":pc<.25?"-":".";});
   lastShare="Number Quest - "+(G.daily?"Daily Challenge":MODES[G.mode].name)+" ("+d.label+")\n"+(won?"Solved in "+n:"Failed after "+n)+(d.tries<999?"/"+d.tries:"")+" guesses\n["+bar+"]\nCan you beat me?";}
@@ -1226,7 +1237,7 @@ function winGame(){
     return;
   }
   G.over=true; G.won=true; stopTimer(); var daily=G.daily; var opt=optimalSteps(); var timeBonus=G.mode==="timed"?G.timeLeft:0; var mult=comboMult();
-  var pts=Math.round(Math.max(20,d.base-(used-1)*12+(G.triesTotal<999?G.triesLeft*4:0)+timeBonus)*mult); var coins=Math.round((d.coins+(G.mode==="timed"?Math.ceil(G.timeLeft/3):0))*mult); var xp=d.xp;
+  var pts=Math.round(Math.max(20,d.base-(used-1)*12+(G.triesTotal<999?G.triesLeft*4:0)+timeBonus)*mult); var coins=Math.round((d.coins+(G.mode==="timed"?Math.ceil(G.timeLeft/3):0))*mult); var evOn=(G.mode===evMode()); if(evOn)coins*=2; dayMark(); var xp=d.xp;
   player.score+=pts; player.coins+=coins; player.played++; player.won++; player.streak++; player.bestStreak=Math.max(player.bestStreak,player.streak); player.totalWinGuesses+=used; if(!player.fastest||used<player.fastest)player.fastest=used;
   if(used===1)player.perfectWin=true;
   if(G.diff==="expert"&&!daily&&G.mode!=="campaign")player.expertWin=true; if(G.mode==="timed")player.timedWin=true; if(G.mode==="duel")player.duelWin=true;
@@ -1247,7 +1258,7 @@ function winGame(){
   if(G.mode==="detective"){$("resEff").textContent="Detective tip: pick the clue that removes the most numbers first.";}
   if(G.mode==="hotcold"){$("resEff").textContent="Hot & Cold tip: guess far apart at first, then use warmer/colder to close in.";}
   $("resNextBtn").textContent=G.mode==="campaign"?(campaign.level<20?"Next Level":"Replay Level 20"):daily?"Play Classic":"Play Again";
-  lbAdd(pts); buildShare(true,used); questEvent({won:true,used:used,mode:G.mode,diff:G.diff}); winJingle(); flash(true); buzz([80,50,120,50,200]);
+  lbAdd(pts); buildShare(true,used); questEvent({won:true,used:used,mode:G.mode,diff:G.diff}); if(evOn)toast("Weekly event: double coins!"); winJingle(); flash(true); buzz([80,50,120,50,200]);
   if(settings.confetti&&settings.anim)launchConfetti();
   showResult(450);
 }

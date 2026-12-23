@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.20.0 — weekly event and streak calendar
+- Each week one mode gives double coins (it changes every Monday). The banner on Home shows which one.
+- The Daily Quests card now has a 7-day calendar of the days you won, with a days-in-a-row count.
+
 ## 2.19.1 — small-screen polish
 - Game screen now fits phones up to 780 px tall without the Guess button dropping off the bottom (it was cut off on 740 px screens).
 - Extra compact layout on very small phones (under 640 px tall): tighter keypad, power-ups and header.
