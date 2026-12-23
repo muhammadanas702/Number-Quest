@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.18.0 — shop
+- New Shop card on Home: spend coins on 4 themes (Sunset, Forest, Grape, Midnight) and 4 badge frames (Fire, Ice, Rainbow, Royal).
+- Purchases sync with your account, so they follow you to every device. Which one you use is chosen per device.
+
 ## 2.17.0 — weekly leaderboard
 - New "Weekly Leaderboard" card on Home: top 20 players by points earned this week. Resets every Monday.
 - Needs a signed-in, verified account with a username. Your score only ever goes up.
