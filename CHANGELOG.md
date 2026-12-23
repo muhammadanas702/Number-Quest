@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.19.1 — small-screen polish
+- Game screen now fits phones up to 780 px tall without the Guess button dropping off the bottom (it was cut off on 740 px screens).
+- Extra compact layout on very small phones (under 640 px tall): tighter keypad, power-ups and header.
+- Detective clue list is more compact on small screens.
+
 ## 2.19.0 — Bomb online
 - New online room mode "Bomb" for 2 to 6 friends: a bomb hides in the range, everyone takes turns picking a safe number, and each safe pick shrinks the range. Whoever picks the bomb (or is left with only the bomb) loses; everyone else wins.
 - A shared pick feed shows what each player chose and whether the bomb is higher or lower.
