@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.16.0 — daily quests and share
+- Home shows 3 Daily Quests that change every day (win games, win fast, win on Hard, try a new twist mode). Finish one and tap Claim for coins.
+- New "Share result" button on the result screen: shares or copies a short result line with a bar of your guesses.
+
 ## 2.15.0 — game feel
 - Every guess now drops a coloured dot on the range bar (cold blue to hot red), so you can see your search close in.
 - Win and lose now flash the screen and play a short jingle, with stronger vibration.

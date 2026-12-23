@@ -127,6 +127,11 @@ body.fl-ok::after,body.fl-bad::after{content:"";position:fixed;inset:0;pointer-e
 body.fl-ok::after{background:radial-gradient(circle,rgba(34,197,94,.35),transparent 70%)}body.fl-bad::after{background:radial-gradient(circle,rgba(239,68,68,.32),transparent 70%)}
 @keyframes flash{from{opacity:1}to{opacity:0}}
 .pop-num{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.quest-card{margin-top:10px;padding:12px 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.quest-card h4{margin:0 0 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center}.quest-card h4 small{font-weight:700;color:var(--muted);font-size:12px}
+.q-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.q-row:first-of-type{border-top:0}
+.q-info{flex:1;min-width:0}.q-info b{display:block;font-size:13.5px}.q-bar{height:7px;border-radius:99px;background:var(--surface2);margin-top:5px;overflow:hidden}.q-bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .4s}
+.q-btn{border:0;border-radius:12px;padding:8px 12px;font:800 13px var(--font-body);background:#f59e0b;color:#fff;box-shadow:0 3px 0 #b45309;display:flex;align-items:center;gap:4px}.q-btn:disabled{background:var(--surface2);color:var(--muted);box-shadow:none}.q-btn.done{background:#22c55e;box-shadow:0 3px 0 #15803d}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
@@ -494,6 +499,7 @@ body.chatting{padding-bottom:0}body.chatting .bottom-nav,body.chatting .hud{disp
     <div class="modes"><button class="mode-card m-classic" data-goto="game" data-mode="classic"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-target"/></svg><h3>Classic</h3></button><button class="mode-card m-timed" data-goto="game" data-mode="timed"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-clock"/></svg><h3>Rush</h3></button><button class="mode-card m-duel" data-goto="game" data-mode="duel"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-bot"/></svg><h3>AI Duel</h3></button><button class="mode-card m-zen" data-goto="game" data-mode="zen"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-leaf"/></svg><h3>Zen</h3></button><button class="mode-card m-reverse" data-goto="game" data-mode="reverse"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-swap"/></svg><h3>Reverse</h3></button><button class="mode-card m-survival" data-goto="game" data-mode="survival"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-heart"/></svg><h3>Survival</h3></button><button class="mode-card m-hotcold" data-goto="game" data-mode="hotcold"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-flame"/></svg><h3>Hot &amp; Cold</h3></button><button class="mode-card m-detective" data-goto="game" data-mode="detective"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-eye"/></svg><h3>Detective</h3></button><button class="mode-card m-bomb" data-goto="game" data-mode="bomb"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-zap"/></svg><h3>Bomb</h3></button></div>
     <button class="online-card" id="onlineBtn"><svg class="art" width="46" height="46" aria-hidden="true"><use href="#a-online"/></svg><span><b>Play Online</b><small>Play with up to 6 friends</small></span><i>›</i></button>
     <button class="online-card guide-card" id="guideHome"><svg class="art" width="46" height="46" aria-hidden="true"><use href="#a-bot"/></svg><span><b>Ask the Guide</b><small>Tips and how to play, instant answers</small></span><i>›</i></button>
+    <div class="quest-card" id="questCard"></div>
   </section>
 
   <!-- ONLINE -->
@@ -651,6 +657,7 @@ body.chatting{padding-bottom:0}body.chatting .bottom-nav,body.chatting .hud{disp
   <div class="eff-box" id="resEff">Efficiency: —</div>
   <div class="reward-row"><div class="reward"><svg class="art" width="26" height="26" aria-hidden="true"><use href="#a-trophy"/></svg><strong id="resPoints">+0</strong><span>Points</span></div><div class="reward"><svg class="art" width="26" height="26" aria-hidden="true"><use href="#a-coin"/></svg><strong id="resCoins">+0</strong><span>Coins</span></div><div class="reward"><svg class="art" width="26" height="26" aria-hidden="true"><use href="#a-zap"/></svg><strong id="resXp">+0</strong><span>XP</span></div></div>
   <button class="btn btn-amber" id="resNextBtn">Next Game</button>
+  <button class="btn btn-outline" id="resShareBtn">Share result</button>
   <button class="btn btn-outline" id="resHomeBtn"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-home"/></svg> Back to Home</button>
 </div></div>
 
@@ -810,7 +817,7 @@ function xpNeeded(){return player.level*100;}
 function addXP(n){player.xp+=n;while(player.xp>=xpNeeded()){player.xp-=xpNeeded();player.level++;toast("Level Up! "+rankFor(player.level).name+" — Level "+player.level);beep(880,.15);setTimeout(function(){beep(1180,.2)},140);}updateHUD();}
 function updateHUD(){ $("coinVal").textContent=player.coins; $("gameCoins").textContent=player.coins; $("streakVal").textContent=player.streak; var need=xpNeeded(); $("xpFill").style.width=Math.round(player.xp/need*100)+"%"; $("xpText").textContent=player.xp+"/"+need; $("rankBadge").textContent=(acct&&acct.username?acct.username:"Guest")+" · "+rankFor(player.level).name; $("avaLvl").textContent=player.level; updateComboBadge(); persist(); }
 function updateComboBadge(){ var m=comboMult(); var b=$("comboBadge"); if(m>1&&!G.over){ b.textContent="COMBO ×"+m+" — "+player.streak+" win streak bonus"; b.classList.add("show"); } else b.classList.remove("show"); }
-function renderHome(){ var n=campaign.unlocked, done=Object.keys(campaign.stars).length; $("playSub").textContent=done>=20?"All 20 levels cleared!":"Level "+n+" · World "+worldOf(n); $("campFill").style.width=(done/20*100)+"%"; renderDaily(); persist(); }
+function renderHome(){ renderQuests(); var n=campaign.unlocked, done=Object.keys(campaign.stars).length; $("playSub").textContent=done>=20?"All 20 levels cleared!":"Level "+n+" · World "+worldOf(n); $("campFill").style.width=(done/20*100)+"%"; renderDaily(); persist(); }
 function levelConfig(n){var max=[30,40,50,60,75,90,100,120,150,180,200,250,300,400,500,600,750,1000,1500,2000][n-1];var tries=Math.max(need(max),max<=100?8:(max<=300?9:10));return {min:1,max:max,tries:tries};}
 function worldOf(n){ return n<=7?1:(n<=14?2:3); }
 var CHESTS={1:150,2:300,3:500};
@@ -924,6 +931,35 @@ function renderHistory(){$("historyEmpty").style.display="none";$("chips").inner
   else if(G.mode==="bomb"&&g===G.secret){cls="high";a="boom";}
   else{cls=g===G.secret?"correct":(g>G.secret?"high":"low");a=g===G.secret?"✓":(g>G.secret?"↓ high":"↑ low");}
   return '<span class="chip '+cls+'">'+g+' <small>'+a+'</small></span>';}).join("");renderDots();$("chips").scrollLeft=99999;$("historyCount").textContent=G.guesses.length+(G.guesses.length===1?" guess":" guesses");}
+/* ===== Part 17: daily quests and share ===== */
+var QPOOL=[
+ {id:"win2",t:"Win 2 games",n:2,r:40,f:function(e){return e.won?1:0;}},
+ {id:"win4",t:"Win 4 games",n:4,r:80,f:function(e){return e.won?1:0;}},
+ {id:"play3",t:"Play 3 games",n:3,r:30,f:function(e){return 1;}},
+ {id:"fast",t:"Win in 5 guesses or fewer",n:1,r:50,f:function(e){return e.won&&e.used<=5?1:0;}},
+ {id:"hard",t:"Win a Hard or Expert game",n:1,r:60,f:function(e){return e.won&&(e.diff==="hard"||e.diff==="expert")?1:0;}},
+ {id:"twist",t:"Win a Hot & Cold, Detective or Bomb game",n:1,r:70,f:function(e){return e.won&&(e.mode==="hotcold"||e.mode==="detective"||e.mode==="bomb")?1:0;}},
+ {id:"modes",t:"Win in 2 different modes",n:2,r:60,f:function(e,q){if(!e.won)return 0;q.m=q.m||[];if(q.m.indexOf(e.mode)<0){q.m.push(e.mode);return 1;}return 0;}}
+];
+var QKEY="nq_quests",QS=null;
+function questLoad(){var t=today(),s=null;try{s=JSON.parse(localStorage.getItem(QKEY));}catch(e){}
+  if(s&&s.day===t&&s.list&&s.list.length===3){QS=s;return;}
+  var seed=0,k;for(k=0;k<t.length;k++)seed=(seed*31+t.charCodeAt(k))>>>0;
+  var pool=QPOOL.slice(),pick=[];while(pick.length<3){seed=(seed*1103515245+12345)>>>0;pick.push(pool.splice((seed>>>8)%pool.length,1)[0]);}
+  QS={day:t,list:pick.map(function(q){return {id:q.id,p:0,c:false};})};questSave();}
+function questSave(){try{localStorage.setItem(QKEY,JSON.stringify(QS));}catch(e){}}
+function qDef(id){for(var i=0;i<QPOOL.length;i++)if(QPOOL[i].id===id)return QPOOL[i];}
+function questEvent(e){try{questLoad();QS.list.forEach(function(q){var d=qDef(q.id);if(!d||q.p>=d.n)return;q.p=Math.min(d.n,q.p+d.f(e,q));});questSave();renderQuests();}catch(x){}}
+function questClaim(i){questLoad();var q=QS.list[i],d=qDef(q.id);if(q.c||q.p<d.n)return;q.c=true;player.coins+=d.r;questSave();updateHUD();persist();renderQuests();beep(880,.12,"triangle");buzz(60);toast("+"+d.r+" coins");}
+function renderQuests(){var b=$("questCard");if(!b)return;questLoad();var left=QS.list.filter(function(q){return !q.c;}).length;
+  b.innerHTML='<h4>Daily Quests <small>'+(left?left+" left today":"All done today")+'</small></h4>'+QS.list.map(function(q,i){var d=qDef(q.id),ok=q.p>=d.n;
+   return '<div class="q-row"><div class="q-info"><b>'+d.t+'</b><div class="q-bar"><i style="width:'+Math.round(q.p/d.n*100)+'%"></i></div></div><button class="q-btn'+(q.c?' done':'')+'" data-q="'+i+'"'+(ok&&!q.c?'':' disabled')+'>'+(q.c?'Claimed':ok?'Claim +'+d.r:q.p+'/'+d.n)+'</button></div>';}).join("");}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".q-btn");if(t&&t.dataset.q!==undefined)questClaim(+t.dataset.q);});
+var lastShare="";
+function buildShare(won,used){var d=cfg(),n=G.guesses.length,bar="";G.guesses.forEach(function(g){var pc=Math.abs(g-G.secret)/Math.max(1,d.max-d.min);bar+=g===G.secret?"#":pc<.08?"=":pc<.25?"-":".";});
+  lastShare="Number Quest - "+(G.daily?"Daily Challenge":MODES[G.mode].name)+" ("+d.label+")\n"+(won?"Solved in "+n:"Failed after "+n)+(d.tries<999?"/"+d.tries:"")+" guesses\n["+bar+"]\nCan you beat me?";}
+$("resShareBtn").addEventListener("click",function(){var t=lastShare||"Number Quest - can you beat me?";if(navigator.share){navigator.share({text:t}).catch(function(){});return;}
+  try{navigator.clipboard.writeText(t).then(function(){toast("Result copied");},function(){toast("Copy failed");});}catch(e){toast("Copy failed");}});
 /* ===== Part 16: juice ===== */
 function renderDots(){var el=$("dots");if(!el)return;if(G.mode==="hotcold"||G.mode==="detective"||G.mode==="bomb"||G.mode==="reverse"||!G.guesses){el.innerHTML="";return;}
   var d=cfg(),t=Math.max(1,d.max-d.min);el.innerHTML=G.guesses.map(function(g){var pc=Math.max(0,Math.min(1,1-Math.abs(g-G.secret)/t));return '<i style="left:'+((g-d.min)/t*100)+'%;background:hsl('+Math.round(210-210*pc)+',85%,52%)"></i>';}).join("");}
@@ -1137,7 +1173,7 @@ function winGame(){
   if(G.mode==="detective"){$("resEff").textContent="Detective tip: pick the clue that removes the most numbers first.";}
   if(G.mode==="hotcold"){$("resEff").textContent="Hot & Cold tip: guess far apart at first, then use warmer/colder to close in.";}
   $("resNextBtn").textContent=G.mode==="campaign"?(campaign.level<20?"Next Level":"Replay Level 20"):daily?"Play Classic":"Play Again";
-  winJingle(); flash(true); buzz([80,50,120,50,200]);
+  buildShare(true,used); questEvent({won:true,used:used,mode:G.mode,diff:G.diff}); winJingle(); flash(true); buzz([80,50,120,50,200]);
   if(settings.confetti&&settings.anim)launchConfetti();
   showResult(450);
 }
@@ -1181,7 +1217,7 @@ function loseGame(reason){if(G.over)return;G.over=true;stopTimer();player.played
   $("fbMain").textContent=reason;$("fbMain").className="fb-main hot";$("fbSub").textContent="The number was "+G.secret+".";$("coachBox").classList.remove("show");
   $("resEmoji").innerHTML='<svg class="icn icn-xl" aria-hidden="true"><use href="#i-flag"/></svg>';$("resTitle").textContent=reason;$("resText").innerHTML="The secret number was <b>"+G.secret+"</b>.<br>"+({hotcold:"Tip: use warmer/colder to close in.",detective:"Tip: check every clue before you guess.",bomb:"Tip: with 3 numbers left, pick the middle."}[G.mode]||"Tip: always guess the middle of the remaining range.");
   $("resStars").textContent="☆☆☆";$("resEff").textContent="Optimal play solves "+cfg().label+" in ~"+optimalSteps()+" guesses. Turn on Smart Coach to learn the pattern.";$("resPoints").textContent="+0";$("resCoins").textContent="+0";$("resXp").textContent="+5";addXP(5);
-  $("resNextBtn").textContent="Try Again";flash(false);loseJingle();buzz([200,80,200]);
+  $("resNextBtn").textContent="Try Again";buildShare(false,G.guesses.length); questEvent({won:false,used:G.guesses.length,mode:G.mode,diff:G.diff}); flash(false);loseJingle();buzz([200,80,200]);
   showResult(400);
 }
 function launchConfetti(){if(!settings.anim)return;var box=$("confetti");box.innerHTML="";var colors=["#0d9488","#f59e0b","#ef4444","#3b82f6","#22c55e"];for(var i=0;i<42;i++){var el=document.createElement("i");el.style.left=(Math.random()*100)+"%";el.style.background=colors[i%colors.length];el.style.animationDuration=(900+Math.random()*900)+"ms";el.style.animationDelay=(Math.random()*250)+"ms";box.appendChild(el);}setTimeout(function(){box.innerHTML=""},2400);}
