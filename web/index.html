@@ -1645,7 +1645,7 @@ function aliveList(s){var a=[];s.names.forEach(function(_,i){if(!s.left[i])a.pus
 function nextSeat(s,from,pred){var n=s.names.length,k,i;for(k=1;k<=n;k++){i=(from+k)%n;if(!s.left[i]&&pred(i))return i;}return -1;}
 function firstSeat(s,from,pred){var n=s.names.length,k,i;for(k=0;k<n;k++){i=(from+k)%n;if(!s.left[i]&&pred(i))return i;}return -1;}
 function endGame(s,w,why){s.status="done";s.winners=w;s.why=why||"";s.turn=-1;}
-function fresh(s){var n=s.names.length,z=function(v){return s.names.map(function(){return v;});};s.g=s.names.map(function(){return [];});s.rm=z(false);s.res=z(null);s.left=z(false);s.winners=[];s.why="";s.last=-1;s.turn=-1;s.secret=0;s.status="lobby";return n;}
+function fresh(s){var n=s.names.length,z=function(v){return s.names.map(function(){return v;});};s.g=s.names.map(function(){return [];});s.rm=z(false);s.res=z(null);s.left=z(false);s.winners=[];s.why="";s.last=-1;s.turn=-1;s.secret=0;s.feed=[];s.loser=-1;s.status="lobby";return n;}
 function nextRound(s){
   var n=s.names.length,i,al,min;
   for(;;){
@@ -1658,7 +1658,7 @@ function nextRound(s){
 function startMatch(s,first){
   var n=fresh(s);s.first=first%n;s.round++;s.n++;
   if(s.mode==="set"){s.tot=s.names.map(function(){return 0;});s.rd=0;nextRound(s);}
-  else{s.status="play";s.secret=Math.floor(Math.random()*s.max)+1;s.turn=firstSeat(s,s.first,function(){return true;});}
+  else{s.status="play";s.secret=Math.floor(Math.random()*s.max)+1;s.turn=firstSeat(s,s.first,function(){return true;});if(s.mode==="bomb"){s.lo=1;s.hi=s.max;}}
 }
 function raceRound(s){
   var al=aliveList(s),hit=al.filter(function(i){return s.g[i].some(function(x){return x[1]===0;});});
@@ -1672,6 +1672,11 @@ function advance(s,m){
   var al=aliveList(s),gs;
   if(al.length<2){endGame(s,al,"left");return;}
   if(s.status==="pick"){if(s.left[s.setter])nextRound(s);return;}
+  if(s.mode==="bomb"){
+    if(s.turn<0||s.left[s.turn])s.turn=nextSeat(s,m>=0?m:Math.max(s.turn,0),function(){return true;});
+    if(s.status==="play"&&s.hi-s.lo+1<=1&&s.turn>=0){s.loser=s.turn;s.feed.push([s.turn,s.secret,0]);endGame(s,al.filter(function(i){return i!==s.loser;}),"bomb");}
+    return;
+  }
   if(s.mode==="race"){
     if(al.every(function(i){return s.rm[i];}))raceRound(s);
     else if(s.turn<0||s.left[s.turn]||s.rm[s.turn])s.turn=nextSeat(s,m>=0?m:Math.max(s.turn,0),function(i){return !s.rm[i];});
@@ -1681,7 +1686,7 @@ function advance(s,m){
     else if(s.turn<0||s.left[s.turn]||s.res[s.turn]!=null)s.turn=nextSeat(s,m>=0?m:Math.max(s.turn,0),function(i){return i!==s.setter&&s.res[i]==null;});
   }
 }
-function rangeOf(s,i){var lo=1,hi=s.max;((s.g||[])[i]||[]).forEach(function(x){if(x[1]===1)lo=Math.max(lo,x[0]+1);else if(x[1]===-1)hi=Math.min(hi,x[0]-1);});return [lo,hi];}
+function rangeOf(s,i){if(s.mode==="bomb")return [s.lo,s.hi];var lo=1,hi=s.max;((s.g||[])[i]||[]).forEach(function(x){if(x[1]===1)lo=Math.max(lo,x[0]+1);else if(x[1]===-1)hi=Math.min(hi,x[0]-1);});return [lo,hi];}
 /* ---- actions ---- */
 function setRoom(code,r){var changed=!room||room.code!==code||!room.r||room.r.s.n!==r.s.n||room.r.players.length!==r.players.length;room={code:code,r:r};if(changed)onRender();if(!onTimer)onTimer=setInterval(onPoll,1000);}
 function onPoll(){
@@ -1769,6 +1774,12 @@ function onGuess(){
     var s=r.s,m=myIdx(r);
     if(m<0||s.status!=="play"||s.turn!==m)throw new Error("NOT_YOUR_TURN");
     var q=rangeOf(s,m);if(n<q[0]||n>q[1])throw new Error("BAD_GUESS");
+    if(s.mode==="bomb"){
+      s.last=m;s.g[m].push([n,5]);
+      if(n===s.secret){s.loser=m;s.feed.push([m,n,0]);endGame(s,aliveList(s).filter(function(i){return i!==m;}),"bomb");}
+      else{var dir=n<s.secret?1:-1;if(dir===1)s.lo=n+1;else s.hi=n-1;s.feed.push([m,n,dir]);if(s.feed.length>10)s.feed.shift();s.turn=nextSeat(s,m,function(){return true;});advance(s,m);}
+      s.n++;return {s:s};
+    }
     var hit=n===s.secret;
     s.g[m].push([n,hit?0:(n<s.secret?1:-1)]);s.last=m;
     if(s.mode==="set"){if(hit||s.g[m].length>=s.tries)s.res[m]=hit?s.g[m].length:s.tries+1;s.turn=-1;}
@@ -1777,6 +1788,7 @@ function onGuess(){
   },0,room.r,function(o){if(room&&room.code===code0){$("onInput").value="";setRoom(code0,o);}}).then(function(r){onBusy=false;actSeq++;if(room&&room.code===code0){setRoom(code0,r);room.r=r;}},function(e){onBusy=false;actSeq++;$("onGuess").disabled=false;toast(onErr(e));if(room&&room.code===code0)fsDoc("rooms/"+code0).then(function(d){if(d&&room&&room.code===code0){var r=parseRoom(d);room.r=r;onRender();}}).catch(function(){});});
 }
 function onCopy(){var c=room&&room.code;if(!c)return;try{navigator.clipboard.writeText(c).then(function(){toast("Code copied");},function(){toast("Code: "+c);});}catch(e){toast("Code: "+c);}}
+function esc0(t){return String(t==null?"?":t);}
 /* ---- screens ---- */
 function pCard(name,note,cls){return '<div class="on-p '+(cls||"")+'"><b>'+esc(name)+'</b><small>'+esc(note)+'</small></div>';}
 function onRender(){
@@ -1791,14 +1803,14 @@ function onRender(){
     $("onJoinRow").style.display=ok?"flex":"none";
     return;
   }
-  var set=s.mode==="set",N=s.names.length;
+  var set=s.mode==="set",bomb=s.mode==="bomb",N=s.names.length,MN={race:"Race",set:"Think & Guess",bomb:"Bomb"};
   if(s.status==="lobby"){
     $("onCodeBig").textContent=room.code;
     var cards=s.names.map(function(nm,i){return pCard(nm,i===0?"Host":"Joined",i===me?"me":"");});
     $("onPlayers").innerHTML=cards.join("");$("onCount").textContent=N+" of "+MAXP+" players";
     $("onHostBox").style.display=me===0?"block":"none";$("onWaitHost").style.display=me===0?"none":"block";
-    $("onWaitHost").textContent="Waiting for the host to start… ("+(set?"Think & Guess":"Race")+", 1 to "+s.max+")";
-    $("onModes").innerHTML=[["race","Race","Everyone guesses one number"],["set","Think & Guess","Take turns setting a number"]].map(function(x){return '<button class="on-chip'+(s.mode===x[0]?" on":"")+'" data-mode="'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>';}).join("");
+    $("onWaitHost").textContent="Waiting for the host to start… ("+MN[s.mode]+", 1 to "+s.max+")";
+    $("onModes").innerHTML=[["race","Race","Everyone guesses one number"],["set","Think & Guess","Take turns setting a number"],["bomb","Bomb","Whoever picks the bomb loses"]].map(function(x){return '<button class="on-chip'+(s.mode===x[0]?" on":"")+'" data-mode="'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>';}).join("");
     $("onRanges").innerHTML=RANGES.map(function(x){return '<button class="on-chip'+(s.max===x.max?" on":"")+'" data-max="'+x.max+'"><b>'+x.t+'</b><small>'+x.s+'</small></button>';}).join("");
     $("onStartBtn").disabled=N<2;$("onStartBtn").textContent=N<2?"Waiting for players":"Start game ("+N+" players)";
     return;
@@ -1811,12 +1823,13 @@ function onRender(){
     var note;
     if(s.left[i])note="Left";
     else if(set){note=(i===s.setter&&s.status!=="done")?"Setter":(s.res[i]!=null?(s.res[i]>s.tries?"Not found":s.res[i]+" guesses"):(s.g[i].length?"Guess "+s.g[i].length+" of "+s.tries:"Guesser"));note+=" · "+s.tot[i]+" pts";}
+    else if(bomb)note=s.g[i].length?"Safe picks: "+(s.g[i].length-(s.loser===i?1:0)):"Ready";
     else note=s.g[i].length?"Guess "+s.g[i].length+" of "+s.tries:"Ready";
     return pCard(i===me?nm+" (you)":nm,note,(i===me?"me ":"")+(s.left[i]?"gone ":"")+(s.status!=="done"&&((playing&&s.turn===i)||(picking&&s.setter===i))?"turn":""));
   }).join("");
-  $("onRangeLbl").textContent=canPick?"Think of a number between":(set&&isSetter?s.names[view]+" is narrowing it down":"The number is between");
+  $("onRangeLbl").textContent=bomb?"The bomb is hiding between":canPick?"Think of a number between":(set&&isSetter?s.names[view]+" is narrowing it down":"The number is between");
   $("onRange").textContent=canPick?"1 to "+s.max:(rg[0]===rg[1]?String(rg[0]):rg[0]+" to "+rg[1]);
-  $("onTries").textContent=set?("Round "+Math.min(s.rd,N)+" of "+N+((picking||isSetter)?"":" · guess "+Math.min(mine.length+1,s.tries)+" of "+s.tries)):("Your guess "+Math.min(mine.length+1,s.tries)+" of "+s.tries);
+  $("onTries").textContent=bomb?"Do not pick the bomb!":set?("Round "+Math.min(s.rd,N)+" of "+N+((picking||isSetter)?"":" · guess "+Math.min(mine.length+1,s.tries)+" of "+s.tries)):("Your guess "+Math.min(mine.length+1,s.tries)+" of "+s.tries);
   var t;
   if(s.status==="done")t="Game over";
   else if(canPick)t="Pick your secret number";
@@ -1830,7 +1843,7 @@ function onRender(){
   $("onGuess").textContent=canPick?"Lock number":"Guess";
   $("onInput").type=canPick?"password":"number";
   $("onInput").placeholder=canPick?"Secret number":(myTurn?"Type your guess":"Not your turn");
-  $("onHist").innerHTML=mine.slice().reverse().map(function(x,k){var up=x[1]===1,hit=x[1]===0;return '<div class="on-h '+(hit?"hit":(up?"up":"dn"))+'"><span>#'+(mine.length-k)+'</span><b>'+x[0]+'</b><em>'+(hit?"Correct!":(up?"Go higher ↑":"Go lower ↓"))+'</em></div>';}).join("")||'<p class="on-empty">'+(set&&isSetter?"Guesses will appear here.":"Your guesses will appear here. Only you can see them.")+'</p>';
+  $("onHist").innerHTML=bomb?((s.feed||[]).slice().reverse().map(function(f){var boom=f[2]===0;return '<div class="on-h '+(boom?"hit":(f[2]===1?"up":"dn"))+'"><span>'+esc(s.names[f[0]]||"?")+'</span><b>'+f[1]+'</b><em>'+(boom?"BOOM!":(f[2]===1?"Safe, bomb is higher":"Safe, bomb is lower"))+'</em></div>';}).join("")||'<p class="on-empty">Picks will appear here.</p>'):mine.slice().reverse().map(function(x,k){var up=x[1]===1,hit=x[1]===0;return '<div class="on-h '+(hit?"hit":(up?"up":"dn"))+'"><span>#'+(mine.length-k)+'</span><b>'+x[0]+'</b><em>'+(hit?"Correct!":(up?"Go higher ↑":"Go lower ↓"))+'</em></div>';}).join("")||'<p class="on-empty">'+(set&&isSetter?"Guesses will appear here.":"Your guesses will appear here. Only you can see them.")+'</p>';
   if(can&&!$("onInput").value)setTimeout(function(){try{$("onInput").focus();}catch(e){}},50);
   if(s.status==="done")onFinish(s,me);else $("onlineResult").classList.remove("show");
 }
@@ -1841,6 +1854,7 @@ function onFinish(s,me){
   $("onResTitle").textContent=none?"No winner":(win?(tie?"You share the win!":"You win!"):"You lost");
   var txt;
   if(s.why==="left")txt="Everyone else left the match.";
+  else if(s.why==="bomb")txt=esc0(s.names[s.loser])+" picked the bomb! It was "+s.secret+".";
   else if(s.mode==="set"){var order=s.names.map(function(n,i){return i;}).filter(function(i){return !s.left[i];}).sort(function(a,b){return s.tot[a]-s.tot[b];});txt="Fewest guesses wins. "+order.map(function(i){return s.names[i]+" "+s.tot[i];}).join(" · ");}
   else txt=(W.length?(W.length>1?W.map(function(i){return s.names[i];}).join(" and ")+" found it in the same round. ":s.names[W[0]]+" found it. "):"")+"The secret number was "+s.secret+".";
   $("onResText").textContent=txt;

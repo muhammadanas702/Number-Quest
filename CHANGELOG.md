@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.19.0 — Bomb online
+- New online room mode "Bomb" for 2 to 6 friends: a bomb hides in the range, everyone takes turns picking a safe number, and each safe pick shrinks the range. Whoever picks the bomb (or is left with only the bomb) loses; everyone else wins.
+- A shared pick feed shows what each player chose and whether the bomb is higher or lower.
+- No Firestore rules change needed.
+
 ## 2.18.0 — shop
 - New Shop card on Home: spend coins on 4 themes (Sunset, Forest, Grape, Midnight) and 4 badge frames (Fire, Ice, Rainbow, Royal).
 - Purchases sync with your account, so they follow you to every device. Which one you use is chosen per device.
