@@ -782,6 +782,14 @@ body.chatting{padding-bottom:0}body.chatting .bottom-nav,body.chatting .hud{disp
   <button class="btn btn-outline" id="authClose">Cancel</button>
 </div></div>
 
+<div class="overlay" id="tutOverlay"><div class="sheet">
+  <div class="sheet-badge"><svg class="icn icn-xl" aria-hidden="true"><use href="#i-target"/></svg></div>
+  <h2 id="tutTitle">Welcome to Number Quest!</h2><p class="sub" id="tutText"></p>
+  <div id="tutDots" style="text-align:center;font-size:18px;letter-spacing:6px;margin:6px 0 14px"></div>
+  <button class="btn btn-teal" id="tutNextBtn">Next</button>
+  <button class="btn btn-outline" id="tutSkipBtn">Skip</button>
+</div></div>
+
 <div class="toast" id="toast"></div>
 <div class="confetti" id="confetti"></div>
 
@@ -812,16 +820,20 @@ var ACHS=[
   {id:"survival10",icon:"shield",name:"Iron Will",desc:"Clear 10 Survival rounds",coins:250,test:function(p){return (p.bestSurvival||0)>=10},prog:function(p){return [Math.min(p.bestSurvival||0,10),10]}},
   {id:"vet",icon:"award",name:"Veteran",desc:"Play 25 games",coins:100,test:function(p){return (p.played||0)>=25},prog:function(p){return [Math.min(p.played||0,25),25]}},
   {id:"champ",icon:"trophy",name:"Champion",desc:"Win 50 games",coins:250,test:function(p){return (p.won||0)>=50},prog:function(p){return [Math.min(p.won||0,50),50]}},
-  {id:"scorer",icon:"crown",name:"High Scorer",desc:"Reach 10000 points",coins:200,test:function(p){return (p.score||0)>=10000},prog:function(p){return [Math.min(p.score||0,10000),10000]}}
+  {id:"scorer",icon:"crown",name:"High Scorer",desc:"Reach 10000 points",coins:200,test:function(p){return (p.score||0)>=10000},prog:function(p){return [Math.min(p.score||0,10000),10000]}},
+  {id:"hotcold",icon:"flame",name:"Temperature Tamer",desc:"Win a Hot & Cold game",coins:75,test:function(p){return !!p.hotcoldWin}},
+  {id:"detective",icon:"eye",name:"Master Detective",desc:"Win a Detective game",coins:100,test:function(p){return !!p.detectiveWin}},
+  {id:"bomb",icon:"zap",name:"Bomb Defuser",desc:"Win a Bomb game against the AI",coins:100,test:function(p){return !!p.bombWin}},
+  {id:"code",icon:"lock",name:"Code Cracked",desc:"Crack the Code Breaker code",coins:100,test:function(p){return !!p.codeWin}}
 ];
-var player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,bestSurvival:0,unlocked:{}};
+var player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,hotcoldWin:false,detectiveWin:false,bombWin:false,codeWin:false,bestSurvival:0,unlocked:{}};
 var settings={sound:true,vibrate:true,anim:true,confetti:true,coach:true};
 var campaign={unlocked:1,stars:{},level:null};
 var scores=[];
 var G={mode:"classic",diff:"easy",secret:0,triesLeft:10,triesTotal:10,guesses:[],input:"",over:false,low:1,high:50,timeLeft:60,timer:null,aiLow:1,aiHigh:50,aiGuesses:0,paused:false,daily:false,revPhase:"set",revSecret:0,revGuess:0,revCount:0,survRound:1,survLives:3,survScore:0,survActive:false};
 var audioCtx=null;
 var meta=newMeta();
-function newMeta(){return {dailyDate:"",rewardDate:"",rewardDay:0,chests:{},epoch:0};}
+function newMeta(){return {dailyDate:"",rewardDate:"",rewardDay:0,chests:{},epoch:0,tutorial:false};}
 var SAVE_KEY="numberQuestSave";
 function today(back){var d=new Date();d.setDate(d.getDate()-(back||0));return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 /* Worst-case guesses binary search needs for n numbers */
@@ -833,12 +845,12 @@ function num(v,min){v=Math.floor(+v);return isFinite(v)&&v>min?v:min;}
 function applySave(data){
   if(!data||data.app!=="number-quest"||!data.player)throw new Error("bad");
   var p=data.player;
-  player={coins:num(p.coins,0),xp:num(p.xp,0),level:num(p.level,1),score:num(p.score,0),played:num(p.played,0),won:num(p.won,0),revWins:num(p.revWins,0),streak:num(p.streak,0),bestStreak:num(p.bestStreak,0),fastest:(p.fastest==null?null:num(p.fastest,1)),totalWinGuesses:num(p.totalWinGuesses,0),expertWin:!!p.expertWin,timedWin:!!p.timedWin,duelWin:!!p.duelWin,reverseWin:!!p.reverseWin,perfectWin:!!p.perfectWin,bestSurvival:num(p.bestSurvival,0),unlocked:(p.unlocked&&typeof p.unlocked==="object")?p.unlocked:{}};
+  player={coins:num(p.coins,0),xp:num(p.xp,0),level:num(p.level,1),score:num(p.score,0),played:num(p.played,0),won:num(p.won,0),revWins:num(p.revWins,0),streak:num(p.streak,0),bestStreak:num(p.bestStreak,0),fastest:(p.fastest==null?null:num(p.fastest,1)),totalWinGuesses:num(p.totalWinGuesses,0),expertWin:!!p.expertWin,timedWin:!!p.timedWin,duelWin:!!p.duelWin,reverseWin:!!p.reverseWin,perfectWin:!!p.perfectWin,hotcoldWin:!!p.hotcoldWin,detectiveWin:!!p.detectiveWin,bombWin:!!p.bombWin,codeWin:!!p.codeWin,bestSurvival:num(p.bestSurvival,0),unlocked:(p.unlocked&&typeof p.unlocked==="object")?p.unlocked:{}};
   var st=data.settings; if(st)settings={sound:st.sound!==false,vibrate:st.vibrate!==false,anim:st.anim!==false,confetti:st.confetti!==false,coach:st.coach!==false};
   var c=data.campaign; if(c){var stars={};for(var i=1;i<=20;i++){var v=c.stars&&Math.floor(+c.stars[i]);if(v>=1)stars[i]=Math.min(3,v);}campaign={unlocked:Math.min(20,num(c.unlocked,1)),stars:stars,level:(campaign&&campaign.level)||null};}
   var OKM=["Classic","Timed Rush","Zen Mode","AI Duel","Daily Challenge","Campaign","Reverse","Survival","Hot & Cold","Detective","Bomb","Code Breaker"],OKD=["easy","medium","hard","expert","daily","run"];
   scores=Array.isArray(data.scores)?data.scores.filter(function(x){return x&&typeof x.pts==="number"&&isFinite(x.pts)&&OKM.indexOf(x.mode)!==-1&&(OKD.indexOf(x.diff)!==-1||/^Level \d{1,2}$/.test(x.diff));}).map(function(x){return {mode:x.mode,diff:x.diff,guesses:num(x.guesses,0),pts:x.pts};}):[];
-  var m=data.meta||{}; meta=newMeta(); if(typeof m.dailyDate==="string")meta.dailyDate=m.dailyDate; if(typeof m.rewardDate==="string")meta.rewardDate=m.rewardDate; meta.rewardDay=Math.min(7,num(m.rewardDay,0)); [1,2,3].forEach(function(w){if(m.chests&&m.chests[w])meta.chests[w]=true;}); meta.epoch=num(m.epoch,0);
+  var m=data.meta||{}; meta=newMeta(); if(typeof m.dailyDate==="string")meta.dailyDate=m.dailyDate; if(typeof m.rewardDate==="string")meta.rewardDate=m.rewardDate; meta.rewardDay=Math.min(7,num(m.rewardDay,0)); [1,2,3].forEach(function(w){if(m.chests&&m.chests[w])meta.chests[w]=true;}); meta.epoch=num(m.epoch,0); meta.tutorial=!!m.tutorial;
 }
 function addScore(e){scores.push(e);scores.sort(function(a,b){return b.pts-a.pts});scores.length=Math.min(scores.length,20);}
 function later(fn,ms){G.pending=setTimeout(fn,ms);}
@@ -1271,7 +1283,7 @@ function winGame(){
   var pts=Math.round(Math.max(20,d.base-(used-1)*12+(G.triesTotal<999?G.triesLeft*4:0)+timeBonus)*mult); var coins=Math.round((d.coins+(G.mode==="timed"?Math.ceil(G.timeLeft/3):0))*mult); var evOn=(G.mode===evMode()); if(evOn)coins*=2; dayMark(); var xp=d.xp;
   player.score+=pts; player.coins+=coins; player.played++; player.won++; player.streak++; player.bestStreak=Math.max(player.bestStreak,player.streak); player.totalWinGuesses+=used; if(!player.fastest||used<player.fastest)player.fastest=used;
   if(used===1)player.perfectWin=true;
-  if(G.diff==="expert"&&!daily&&G.mode!=="campaign")player.expertWin=true; if(G.mode==="timed")player.timedWin=true; if(G.mode==="duel")player.duelWin=true;
+  if(G.diff==="expert"&&!daily&&G.mode!=="campaign")player.expertWin=true; if(G.mode==="timed")player.timedWin=true; if(G.mode==="duel")player.duelWin=true; if(G.mode==="hotcold")player.hotcoldWin=true; if(G.mode==="detective")player.detectiveWin=true; if(G.mode==="bomb")player.bombWin=true; if(G.mode==="code")player.codeWin=true;
   var stars=starsFor(used,G.triesTotal>=999?10:G.triesTotal);
   if(G.mode==="campaign"&&campaign.level){var lv=campaign.level;if(stars>(campaign.stars[lv]||0))campaign.stars[lv]=stars;if(lv===campaign.unlocked&&campaign.unlocked<20)campaign.unlocked++;}
   addScore({mode:daily?"Daily Challenge":MODES[G.mode].name,diff:daily?"daily":G.mode==="campaign"?("Level "+campaign.level):G.diff,guesses:used,pts:pts});
@@ -1384,7 +1396,7 @@ $("swAnim").addEventListener("click",function(){ var on=!(settings.anim&&setting
 bindSwitch("swCoach","coach");
 function showInfo(title,html){$("infoTitle").textContent=title;$("infoBody").innerHTML=html;$("infoOverlay").classList.add("show");}
 $("infoCloseBtn").addEventListener("click",function(){$("infoOverlay").classList.remove("show");});
-$("howBtn").addEventListener("click",function(){showInfo("How to Play",'<div class="how-step"><div class="n">1</div><div><b>Classic / Timed / Zen / Duel</b><p>Guess the secret number. ↑ go higher, ↓ go lower. Timed gives you 60s, Duel races the AI, Zen is unlimited practice.</p></div></div><div class="how-step"><div class="n">2</div><div><b>Reverse</b><p>You pick a secret number, the AI hunts it. Answer Higher/Lower honestly. More AI guesses = more points for you.</p></div></div><div class="how-step"><div class="n">3</div><div><b>Survival</b><p>Clear rounds back-to-back with only 3 lives for the whole run. Ranges grow every round.</p></div></div><div class="how-step"><div class="n">4</div><div><b>Combos, Coach &amp; Power-ups</b><p>Win streaks build a ×1.5 / ×2 combo bonus. Smart Coach shows the optimal guess. Coins buy Parity, Narrow, +1 Try and Reveal hints.</p></div></div>');});
+$("howBtn").addEventListener("click",function(){showInfo("How to Play",'<div class="how-step"><div class="n">1</div><div><b>Classic / Timed / Zen / Duel</b><p>Guess the secret number. ↑ go higher, ↓ go lower. Timed gives you 60s, Duel races the AI, Zen is unlimited practice.</p></div></div><div class="how-step"><div class="n">2</div><div><b>Reverse</b><p>You pick a secret number, the AI hunts it. Answer Higher/Lower honestly. More AI guesses = more points for you.</p></div></div><div class="how-step"><div class="n">3</div><div><b>Survival</b><p>Clear rounds back-to-back with only 3 lives for the whole run. Ranges grow every round.</p></div></div><div class="how-step"><div class="n">4</div><div><b>Combos, Coach &amp; Power-ups</b><p>Win streaks build a ×1.5 / ×2 combo bonus. Smart Coach shows the optimal guess. Coins buy Parity, Narrow, +1 Try and Reveal hints.</p></div></div><div class="how-step"><div class="n">5</div><div><b>Hot &amp; Cold / Detective / Bomb</b><p>Hot &amp; Cold gives no higher/lower, only warmer or colder. Detective gives clues about a 2-digit secret — 3 tries. In Bomb you and the AI take turns picking safe numbers; whoever picks the bomb loses.</p></div></div><div class="how-step"><div class="n">6</div><div><b>Code Breaker</b><p>Crack a code of 4 different digits in 10 tries. A bull is the right digit in the right place, a cow is the right digit in the wrong place.</p></div></div>');});
 $("strategyBtn").addEventListener("click",function(){showInfo("Pro Strategy Guide",'<div class="tip"><b>Binary search:</b> Always guess the middle. 1–100 falls in at most 7 guesses, 1–1000 in 10.</div><div class="tip"><b>Use the Coach:</b> It always shows the true midpoint — follow it until the pattern clicks, then play solo.</div><div class="tip"><b>Reverse trick:</b> The top number of the range takes this AI the longest. Centre numbers fall fastest.</div><div class="tip"><b>Survival:</b> Never waste a guess — one sloppy round can cost a life. Use Narrow before Reveal (cheaper first).</div><div class="tip"><b>Protect the streak:</b> At 3+ wins your combo pays ×1.5, at 6+ it pays ×2. Play Zen to warm up before risking it.</div>');});
 $("resetCampaignBtn").addEventListener("click",function(){campaign={unlocked:1,stars:{},level:null};renderLevels();renderHome();if(acct){forceNext=true;cloudSync();}toast("Campaign reset — Level 1 unlocked");});
 $("resetAllBtn").addEventListener("click",function(){player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,bestSurvival:0,unlocked:{}};scores=[];campaign={unlocked:1,stars:{},level:null};meta=newMeta();G.mode="classic";G.daily=false;G.survActive=false;G.over=true;updateHUD();renderHome();newGame();toast("All progress reset");showScreen("home");if(acct){forceNext=true;clearTimeout(syncTimer);cloudSync();}});
@@ -1498,7 +1510,7 @@ function mergeSaves(l,c,b){
   var T=Math.max(0,tx(cp)+tx(lp)-tx(bp)),lv=1;while(T>=lv*100){T-=lv*100;lv++;}p.level=lv;p.xp=T;
   p.streak=lp.streak!==bp.streak?lp.streak:cp.streak;
   ["bestStreak","bestSurvival"].forEach(function(f){p[f]=Math.max(lp[f],cp[f]);});
-  ["expertWin","timedWin","duelWin","reverseWin","perfectWin"].forEach(function(f){p[f]=!!(lp[f]||cp[f]);});
+  ["expertWin","timedWin","duelWin","reverseWin","perfectWin","hotcoldWin","detectiveWin","bombWin","codeWin"].forEach(function(f){p[f]=!!(lp[f]||cp[f]);});
   p.fastest=lp.fastest==null?cp.fastest:(cp.fastest==null?lp.fastest:Math.min(lp.fastest,cp.fastest));
   p.unlocked=Object.assign({},cp.unlocked,lp.unlocked);
   var stars={},i;for(i=1;i<=20;i++){var s=Math.max(l.campaign.stars[i]||0,c.campaign.stars[i]||0);if(s)stars[i]=s;}
@@ -1508,7 +1520,7 @@ function mergeSaves(l,c,b){
   if(lm.rewardDate===cm.rewardDate){m.rewardDate=lm.rewardDate;m.rewardDay=Math.max(lm.rewardDay,cm.rewardDay);}
   else{var pick=lm.rewardDate===t?lm:cm;m.rewardDate=pick.rewardDate;m.rewardDay=pick.rewardDay;}
   [1,2,3].forEach(function(w){if(lm.chests[w]||cm.chests[w])m.chests[w]=true;});
-  m.epoch=Math.max(lm.epoch,cm.epoch);
+  m.epoch=Math.max(lm.epoch,cm.epoch); m.tutorial=!!(lm.tutorial||cm.tutorial);
   return {app:"number-quest",version:2,player:p,campaign:{unlocked:Math.max(l.campaign.unlocked,c.campaign.unlocked),stars:stars},scores:sc,meta:m};
 }
 function baseKey(){return "nqBase_"+acct.uid;}
@@ -2035,7 +2047,18 @@ $("chSend").addEventListener("click",function(){chAsk($("chIn").value);});
 $("chIn").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();chAsk($("chIn").value);}});
 Array.prototype.forEach.call(document.querySelectorAll("#chChips button"),function(b){b.addEventListener("click",function(){chAsk(b.getAttribute("data-q")||b.textContent);});});
 (function(){var sh=showScreen;showScreen=function(n){document.body.classList.toggle("chatting",n==="chat");sh(n);};})();
+/* First-time tutorial: shown once to new players, replayable from Settings > How to Play. */
+var TUT=[["Welcome to Number Quest!","I am thinking of a secret number. Guess it in as few tries as you can — after each guess I tell you to go higher or lower."],
+["Guess the middle","The smartest first guess is always the middle of the range. It cuts the numbers left in half every time, so 1 to 100 falls in at most 7 guesses. The Smart Coach can show you the best guess."],
+["Win coins, XP and ranks","Winning earns points, coins and XP. Spend coins on power-ups like Parity, Narrow and Reveal, and on themes in the Shop. Win streaks pay a combo bonus."],
+["10 modes to explore","Race the clock in Timed Rush, duel the AI, survive growing ranges, crack codes in Code Breaker, play the 20-level Campaign — or invite friends to an online room. Daily Quests and the Daily Spin give free coins every day."]];
+var tutStep=0;
+function showTut(step){tutStep=step;$("tutTitle").textContent=TUT[step][0];$("tutText").textContent=TUT[step][1];$("tutDots").textContent=TUT.map(function(_,i){return i===step?"●":"○";}).join("");$("tutNextBtn").textContent=step===TUT.length-1?"Start playing":"Next";$("tutOverlay").classList.add("show");}
+function endTut(){$("tutOverlay").classList.remove("show");if(!meta.tutorial){meta.tutorial=true;persist();}}
+$("tutNextBtn").addEventListener("click",function(){if(tutStep<TUT.length-1)showTut(tutStep+1);else endTut();});
+$("tutSkipBtn").addEventListener("click",endTut);
 loadSaved(); updateHUD(); renderHome(); renderLevels(); syncSettingsUI(); newGame(); offerReward();
+if(!meta.tutorial&&(player.played||0)===0)showTut(0); else if(!meta.tutorial){meta.tutorial=true;persist();}
 if(acct)cloudSync();
 </script>
 </body>

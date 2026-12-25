@@ -4,7 +4,7 @@ An advanced number-guessing game with 10 play modes, a 20-level campaign
 across 3 worlds, online rooms for up to 6 friends, daily quests, a weekly
 leaderboard, a coin shop and an in-app Guide.
 
-**Version: 2.21.0**
+**Version: 2.22.0**
 
 **Full project record (look, features, setup, status, what is left to do):
 [docs/PROJECT.md](docs/PROJECT.md)**
@@ -26,7 +26,7 @@ leaderboard, a coin shop and an in-app Guide.
 
 Plus: Daily Quests, Daily Spin, weekly double-coins event, 7-day win calendar,
 Weekly Leaderboard, Shop (themes and badge frames), share result, **Ask the Guide**
-chat, Smart Coach, combo streaks, a Novice-to-Legend rank system and 16 achievements.
+chat, Smart Coach, combo streaks, a Novice-to-Legend rank system and 20 achievements.
 
 ## Play on the web
 
@@ -68,7 +68,7 @@ gradle assembleDebug
 `android/app/build.gradle` and merge to `main`. With the signing secrets set,
 the release is published and installed apps offer the update.
 
-Package ID: `ai.muse.numberquest.twa` — Version **2.21.0** (versionCode 34)
+Package ID: `ai.muse.numberquest.twa` — Version **2.22.0** (versionCode 35)
 
 ## Security — read this
 
