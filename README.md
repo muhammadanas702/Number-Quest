@@ -4,7 +4,7 @@ An advanced number-guessing game with 10 play modes, a 20-level campaign
 across 3 worlds, online rooms for up to 6 friends, daily quests, a weekly
 leaderboard, a coin shop and an in-app Guide.
 
-**Version: 2.22.0**
+**Version: 2.23.0**
 
 **Complete project report (purpose, how it works, architecture, deployment,
 work done, what is left): [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md)**
@@ -70,7 +70,7 @@ gradle assembleDebug
 `android/app/build.gradle` and merge to `main`. With the signing secrets set,
 the release is published and installed apps offer the update.
 
-Package ID: `ai.muse.numberquest.twa` — Version **2.22.0** (versionCode 35)
+Package ID: `ai.muse.numberquest.twa` — Version **2.23.0** (versionCode 36)
 
 ## Security — read this
 
@@ -94,9 +94,8 @@ the code already on GitHub. See `WORKFLOW.md` for the full rule.
 node tests/run-tests.js
 ```
 
-11 automated tests (modes, achievements, tutorial, Code Breaker scoring, two-player
-online Bomb + leaderboard simulation, version
-consistency, Guide Worker prompt, no committed secrets). See
-[docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md) for what they cover and the
-remaining owner actions (CI workflow file, Firestore rules publish, Cloudflare
-secret type, two-phone online test), also tracked as GitHub Issues.
+12 automated tests (modes, achievements, tutorial, Code Breaker scoring, two-player
+online Bomb + leaderboard simulation, version consistency, Guide Worker prompt,
+no committed secrets, responsive/motion/perf guards). See
+[docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md) for what they cover.
+Nothing is pending: issues #39-#42 are closed.

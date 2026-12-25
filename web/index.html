@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Number Quest Advanced — 6 modes including Reverse & Survival, Smart Coach, combo streaks, 20-level campaign and ranks.">
+<meta name="description" content="Number Quest Advanced — 10 modes including Hot & Cold, Detective, Bomb and Code Breaker, Smart Coach, combo streaks, 20-level campaign and ranks.">
 <meta name="theme-color" content="#7fd8ff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Number Quest">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/fredoka-latin-700-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/poppins-latin-600-normal.woff2">
 <link rel="manifest" href="assets/manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
@@ -434,6 +436,175 @@ body.chatting{padding-bottom:0}body.chatting .bottom-nav,body.chatting .hud{disp
 .on-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}.on-card>.on-grid:first-child{margin-top:0}
 .on-cnt{float:right;text-transform:none;letter-spacing:0;font-weight:700}
 .on-p.gone{opacity:.45}
+/* ===== v2.23.0: speed, responsive layout, motion, UI polish =====
+   One consistent motion language: 150ms press feedback, ~280ms entrances,
+   transform/opacity only (compositor-friendly, no layout animation).
+   Everything here is disabled by the in-app Animations setting (.no-anim)
+   and by the system prefers-reduced-motion setting. */
+:root{--ease:cubic-bezier(.2,.9,.3,1);--ease-pop:cubic-bezier(.2,1.6,.4,1)}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{overscroll-behavior-y:none}
+button{touch-action:manipulation}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.fld:focus-visible{outline-offset:0}
+/* HUD and bottom nav are opaque white in this theme: backdrop blur under them
+   only costs GPU on every scroll frame, so drop it. Sheets keep a light blur. */
+.hud,.bottom-nav{backdrop-filter:none;-webkit-backdrop-filter:none}
+.overlay{backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+/* Progress bars: scaleX instead of width (see setBar in the script) */
+.xp-fill,.campaign-bar .fill,.rank-card .fill,.q-bar i,.ach .bar i,.meter-fill,.timer-fill,.play-big i{
+  width:100%;transform-origin:left center;transition:transform .45s var(--ease)}
+.meter-fill{transform:scaleX(.08)}
+.timer-fill{transition:transform 1s linear}
+.range-fill{left:0;width:100%;transform-origin:left center;transition:transform .4s var(--ease)}
+.play-big i{transform:scaleX(0)}
+/* Press feedback on everything tappable that lacked it */
+.btn,.list-btn,.online-card,.level-cell,.chip-sel,.tab,.icon-btn,.mode-btn,.tool-btn,
+.daily button,.q-btn,.shop-item button,.chest,.seg button,.ch-chips button,.on-chip,.power,.pad-btn{
+  transition:transform .15s var(--ease),box-shadow .15s var(--ease),background-color .15s var(--ease),border-color .15s var(--ease),opacity .15s var(--ease)}
+.list-btn:active,.tab:active,.icon-btn:active,.mode-btn:active,.tool-btn:active,
+.seg button:active,.ch-chips button:active,.on-chip:active{transform:scale(.97)}
+.online-card:active,.level-cell:active{transform:translateY(4px);box-shadow:none}
+.daily button:active,.q-btn:active,.shop-item button:active,.chest:active{transform:translateY(3px);box-shadow:none}
+.chip-sel:active{transform:scale(.96)}
+#modeChips .chip-sel:active{transform:translateY(2px) scale(.98)}
+.power:active{transform:scale(.94)}
+.btn:disabled,.q-btn:disabled,.shop-item button:disabled{transform:none}
+/* Nav: active icon lifts; play button grows slightly */
+.nav-btn .ni{transition:transform .22s var(--ease-pop)}
+.nav-btn.active .ni{transform:translateY(-2px) scale(1.1)}
+.nav-btn.play.active .ni{transform:scale(1.07)}
+.nav-btn:active .ni{transform:scale(.92)}
+/* Entrances: gentle rise, staggered. fill backwards so :active transforms
+   still work after the entrance finishes. */
+@keyframes riseIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+#screen-home.active .title,#screen-home.active .daily,#screen-home.active .online-card,#screen-home.active .quest-card{
+  animation:riseIn .38s var(--ease) backwards}
+#screen-home.active .daily{animation-delay:.05s}
+#screen-home.active .online-card{animation-delay:.16s}
+#screen-home.active .online-card:nth-of-type(3){animation-delay:.2s}
+#screen-home.active .online-card:nth-of-type(4){animation-delay:.23s}
+#screen-home.active .online-card:nth-of-type(5){animation-delay:.26s}
+#screen-home.active .quest-card{animation-delay:.24s}
+#screen-home.active .mode-card{animation:riseIn .38s var(--ease) backwards}
+#screen-home.active .mode-card:nth-child(2){animation-delay:.03s}
+#screen-home.active .mode-card:nth-child(3){animation-delay:.06s}
+#screen-home.active .mode-card:nth-child(4){animation-delay:.09s}
+#screen-home.active .mode-card:nth-child(5){animation-delay:.12s}
+#screen-home.active .mode-card:nth-child(6){animation-delay:.15s}
+#screen-home.active .mode-card:nth-child(7){animation-delay:.18s}
+#screen-home.active .mode-card:nth-child(8){animation-delay:.21s}
+#screen-home.active .mode-card:nth-child(9){animation-delay:.24s}
+#screen-home.active .mode-card:nth-child(10){animation-delay:.27s}
+.screen.active .ach,.screen.active .lb-row,.screen.active .level-cell,.screen.active .stat-card{
+  animation:riseIn .34s var(--ease) backwards}
+.screen.active .ach:nth-child(2),.screen.active .lb-row:nth-child(2),.screen.active .level-cell:nth-child(2),.screen.active .stat-card:nth-child(2){animation-delay:.04s}
+.screen.active .ach:nth-child(3),.screen.active .lb-row:nth-child(3),.screen.active .level-cell:nth-child(3),.screen.active .stat-card:nth-child(3){animation-delay:.08s}
+.screen.active .ach:nth-child(4),.screen.active .lb-row:nth-child(4),.screen.active .level-cell:nth-child(4){animation-delay:.12s}
+.screen.active .ach:nth-child(n+5),.screen.active .lb-row:nth-child(n+5),.screen.active .level-cell:nth-child(n+5){animation-delay:.16s}
+/* Latest guess chip pops in; earlier chips stay put */
+@keyframes chipIn{from{opacity:0;transform:translateY(6px) scale(.8)}to{opacity:1;transform:none}}
+.chips .chip:last-child{animation:chipIn .3s var(--ease-pop) backwards}
+/* Coin pill + typed digit micro-pops (classes toggled from JS) */
+.pill.pop{animation:pop .45s var(--ease-pop)}
+@keyframes digitPop{0%{transform:scale(1.18)}100%{transform:scale(1)}}
+.display-value.digit-pop{animation:digitPop .18s var(--ease)}
+/* Sheets fade/slide with transitions (so closing animates too) */
+.overlay{display:grid;opacity:0;visibility:hidden;transition:opacity .22s var(--ease),visibility 0s .22s}
+.overlay.show{opacity:1;visibility:visible;transition:opacity .22s var(--ease)}
+.sheet{animation:none;transform:translateY(28px);opacity:.6;transition:transform .3s var(--ease),opacity .25s var(--ease)}
+.overlay.show .sheet{transform:none;opacity:1}
+.reward-row .reward{animation:riseIn .4s var(--ease) backwards}
+.reward-row .reward:nth-child(2){animation-delay:.08s}
+.reward-row .reward:nth-child(3){animation-delay:.16s}
+/* Toast + switch: transform/opacity only */
+.toast{transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.switch::after{transition:transform .2s var(--ease)}
+.switch.on::after{left:3px;transform:translateX(22px)}
+.confetti{contain:strict}
+/* Comfortable touch targets (44px) where they were smaller */
+.chest,.daily button,.q-btn,.shop-item button,.coach button,.seg button,.link-btn,.ch-act{min-height:44px}
+.display-clear{width:44px;height:44px}
+.ch-back{flex-basis:44px;height:44px}
+.tab{min-height:48px}
+.switch{width:56px;height:34px}
+.switch::after{width:28px;height:28px}
+.switch.on::after{transform:translateX(22px)}
+/* Small phones: tighten the HUD so nothing squeezes or clips */
+@media(max-width:380px){
+  .hud{gap:8px;padding:8px 9px}
+  .ava{width:40px;height:40px;font-size:17px}
+  .pill{padding:5px 8px 5px 5px;font-size:13px}
+  .modes{gap:9px}
+  .mode-card h3{font-size:13.5px}
+  .mode-card .art{width:38px;height:38px}
+  .daily .art{width:40px;height:40px}
+  .online-card{padding:11px 13px}
+  .on-input .btn{min-width:104px}
+  .on-code{font-size:36px}
+}
+@media(max-width:340px){
+  .modes{grid-template-columns:1fr 1fr}
+  .modes .mode-card.m-code{grid-column:1/-1}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .ach-grid{grid-template-columns:1fr}
+}
+/* Tablet portrait: use the width instead of a narrow phone column */
+@media(min-width:600px) and (max-width:859px){
+  .app{max-width:680px}
+  .ach-grid{grid-template-columns:repeat(3,1fr)}
+  .level-cell{flex-basis:12.5%}
+  .bottom-nav{max-width:560px}
+}
+/* Large screens: 10 modes as a clean 5x2 grid (Code Breaker no longer spans) */
+@media(min-width:860px){
+  #screen-home.active{max-width:860px}
+  .modes{grid-template-columns:repeat(5,1fr);max-height:none}
+  .modes .mode-card.m-code{grid-column:auto;min-height:0!important}
+}
+/* Landscape phones: game becomes two columns and fits the short height
+   instead of forcing a 500px-tall screen that clipped the keypad. */
+@media(orientation:landscape) and (max-height:560px){
+  .app{max-width:920px}
+  body.playing .app{padding:6px 12px calc(6px + var(--sab))}
+  #screen-game.active{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    grid-template-rows:auto minmax(0,1fr);column-gap:12px;gap:6px 12px;
+    height:calc(100dvh - 12px - var(--top) - var(--sab));min-height:0}
+  #screen-game .g-bar{grid-column:1/-1}
+  .g-info{overflow-y:auto;min-height:0;scrollbar-width:none}
+  .g-info::-webkit-scrollbar{display:none}
+  .g-input{min-height:0}
+  .stage{padding:8px 10px}
+  .orb{width:56px;height:56px}
+  .orb span{font-size:22px}
+  .fb-main{font-size:16px}
+  .meta-row{margin-top:6px}
+  .range-nums{display:none}
+  .coach{padding:3px 3px 3px 9px}
+  .coach button{min-height:36px}
+  .display{min-height:40px}
+  .display-value{font-size:24px}
+  .power{min-height:38px}
+  .power .art{display:none}
+  .pad-grid{grid-auto-rows:minmax(30px,1fr);gap:5px}
+  .pad-btn{font-size:18px}
+  #guessBtn{min-height:46px}
+  .reverse-controls button{min-height:52px}
+  #screen-home.active{min-height:0}
+  .title span{font-size:22px}
+  .title em{font-size:34px}
+  .modes{grid-template-columns:repeat(5,1fr);grid-auto-rows:minmax(78px,1fr);max-height:none}
+  .modes .mode-card.m-code{grid-column:auto;min-height:0!important}
+  .mode-card .art{width:36px;height:36px}
+  .hud{position:static}
+}
+/* Reduced motion: system setting and the in-app Animations switch both
+   turn every animation/transition effectively off. */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body.no-anim *,body.no-anim *::before,body.no-anim *::after{
+  animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 </style>
 </head>
 <body>
@@ -510,7 +681,7 @@ body.chatting{padding-bottom:0}body.chatting .bottom-nav,body.chatting .hud{disp
     <div class="ava" id="avaLvl">1</div>
     <div class="hud-mid">
       <div class="name" id="rankBadge">Novice</div>
-      <div class="xp-track"><div class="xp-fill" id="xpFill" style="width:0%"></div><span class="xp-text" id="xpText">0/100</span></div>
+      <div class="xp-track"><div class="xp-fill" id="xpFill" style="transform:scaleX(0)"></div><span class="xp-text" id="xpText">0/100</span></div>
     </div>
     <div class="pill" title="Win streak"><svg class="art " width="22" height="22" aria-hidden="true"><use href="#a-flame"/></svg><span id="streakVal">0</span></div>
     <div class="pill"><svg class="art " width="22" height="22" aria-hidden="true"><use href="#a-coin"/></svg><span id="coinVal">250</span></div>
@@ -569,7 +740,7 @@ body.chatting{padding-bottom:0}body.chatting .bottom-nav,body.chatting .hud{disp
     </div>
     <div class="g-info">
       <div class="stage">
-        <div class="timer-text" id="timerText"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-clock"/></svg> <span id="timerNum">60s</span></div><div class="timerbar" id="timerBar"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>
+        <div class="timer-text" id="timerText"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-clock"/></svg> <span id="timerNum">60s</span></div><div class="timerbar" id="timerBar"><div class="timer-fill" id="timerFill" style="transform:scaleX(1)"></div></div>
         <div class="stage-main">
           <div class="orb pulse" id="orb"><span id="orbText">?</span></div>
           <div class="stage-text" aria-live="polite"><h2 id="heroTitle">I'm thinking of a number…</h2><p id="heroSub"></p><div class="fb-main" id="fbMain">Make your first guess</div><div class="fb-sub" id="fbSub"></div></div>
@@ -838,7 +1009,14 @@ var SAVE_KEY="numberQuestSave";
 function today(back){var d=new Date();d.setDate(d.getDate()-(back||0));return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 /* Worst-case guesses binary search needs for n numbers */
 function need(n){return Math.floor(Math.log2(Math.max(1,n)))+1;}
-function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(saveData()));}catch(e){}rev++;if(acct)schedSync();}
+/* Saves are coalesced: a burst of updateHUD()/persist() calls (win, achievements,
+   quests) becomes one localStorage write ~250ms later instead of blocking the
+   tap handler each time. flushPersist() runs on pagehide/hidden so nothing is lost. */
+var persistTimer=null,persistDirty=false;
+function persist(){rev++;persistDirty=true;if(acct)schedSync();if(persistTimer)return;persistTimer=setTimeout(flushPersist,250);}
+function flushPersist(){if(persistTimer){clearTimeout(persistTimer);persistTimer=null;}if(!persistDirty)return;persistDirty=false;try{localStorage.setItem(SAVE_KEY,JSON.stringify(saveData()));}catch(e){}}
+window.addEventListener("pagehide",flushPersist);
+document.addEventListener("visibilitychange",function(){if(document.hidden)flushPersist();});
 function loadSaved(){try{var t=localStorage.getItem(SAVE_KEY);if(t)applySave(JSON.parse(t));}catch(e){}}
 function num(v,min){v=Math.floor(+v);return isFinite(v)&&v>min?v:min;}
 /* Validates a save object and applies it. Throws if it is not a Number Quest save. */
@@ -862,19 +1040,34 @@ function beep(f,d,type){if(!settings.sound)return;try{if(!audioCtx)audioCtx=new 
 function buzz(p){if(settings.vibrate&&navigator.vibrate)navigator.vibrate(p);}
 var toastTimer=null;function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2300);}
 function comboMult(){ if(player.streak>=6) return 2; if(player.streak>=3) return 1.5; return 1; }
+/* Progress bars animate with transform:scaleX (GPU/compositor only) instead of
+   width, so they never trigger layout while animating. */
+function setBar(el,frac){if(el)el.style.transform="scaleX("+Math.max(0,Math.min(1,frac))+")";}
+var screenEls=null,navEls=null;
 function showScreen(name){
-  document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("active")});
+  if(!screenEls){screenEls=document.querySelectorAll(".screen");navEls=document.querySelectorAll(".nav-btn");}
+  var cur=document.querySelector(".screen.active");
+  if(cur&&cur.id==="screen-"+name)return; /* already here: no re-render, no scroll jump */
+  screenEls.forEach(function(s){s.classList.remove("active")});
   $("screen-"+name).classList.add("active");
   document.body.classList.toggle("playing",name==="game");
-  document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-nav")===name)});
-  window.scrollTo({top:0,behavior:"smooth"});
+  navEls.forEach(function(b){b.classList.toggle("active",b.getAttribute("data-nav")===name)});
+  window.scrollTo(0,0); /* instant: smooth-scrolling a fresh screen only feels slow */
   if(name==="stats")renderStats(); if(name==="levels")renderLevels(); if(name==="home")renderHome();
 }
 function xpNeeded(){return player.level*100;}
 function addXP(n){player.xp+=n;while(player.xp>=xpNeeded()){player.xp-=xpNeeded();player.level++;toast("Level Up! "+rankFor(player.level).name+" — Level "+player.level);beep(880,.15);setTimeout(function(){beep(1180,.2)},140);}updateHUD();}
-function updateHUD(){ if(typeof applyEquip==="function")applyEquip(); $("coinVal").textContent=player.coins; $("gameCoins").textContent=player.coins; $("streakVal").textContent=player.streak; var need=xpNeeded(); $("xpFill").style.width=Math.round(player.xp/need*100)+"%"; $("xpText").textContent=player.xp+"/"+need; $("rankBadge").textContent=(acct&&acct.username?acct.username:"Guest")+" · "+rankFor(player.level).name; $("avaLvl").textContent=player.level; updateComboBadge(); persist(); }
+var hudCache={};
+function hudSet(id,val){if(hudCache[id]!==val){hudCache[id]=val;$(id).textContent=val;}}
+function updateHUD(){ if(typeof applyEquip==="function")applyEquip();
+  if(hudCache.coins!==undefined&&player.coins>hudCache.coins&&settings.anim){var pill=$("coinVal").parentElement;pill.classList.remove("pop");void pill.offsetWidth;pill.classList.add("pop");}
+  hudCache.coins=player.coins;
+  hudSet("coinVal",player.coins); hudSet("gameCoins",player.coins); hudSet("streakVal",player.streak);
+  var need=xpNeeded(); setBar($("xpFill"),player.xp/need); hudSet("xpText",player.xp+"/"+need);
+  hudSet("rankBadge",(acct&&acct.username?acct.username:"Guest")+" · "+rankFor(player.level).name);
+  hudSet("avaLvl",player.level); updateComboBadge(); persist(); }
 function updateComboBadge(){ var m=comboMult(); var b=$("comboBadge"); if(m>1&&!G.over){ b.textContent="COMBO ×"+m+" — "+player.streak+" win streak bonus"; b.classList.add("show"); } else b.classList.remove("show"); }
-function renderHome(){ renderQuests(); var n=campaign.unlocked, done=Object.keys(campaign.stars).length; $("playSub").textContent=done>=20?"All 20 levels cleared!":"Level "+n+" · World "+worldOf(n); $("campFill").style.width=(done/20*100)+"%"; renderDaily(); persist(); }
+function renderHome(){ renderQuests(); var n=campaign.unlocked, done=Object.keys(campaign.stars).length; $("playSub").textContent=done>=20?"All 20 levels cleared!":"Level "+n+" · World "+worldOf(n); setBar($("campFill"),done/20); renderDaily(); persist(); }
 function levelConfig(n){var max=[30,40,50,60,75,90,100,120,150,180,200,250,300,400,500,600,750,1000,1500,2000][n-1];var tries=Math.max(need(max),max<=100?8:(max<=300?9:10));return {min:1,max:max,tries:tries};}
 function worldOf(n){ return n<=7?1:(n<=14?2:3); }
 var CHESTS={1:150,2:300,3:500};
@@ -900,14 +1093,14 @@ function renderLevels(){
 function renderStats(){ $("stScore").textContent=player.score; $("stCoins").textContent=player.coins; $("stWinRate").textContent=player.played?Math.round(player.won/player.played*100)+"%":"—"; $("stWinDetail").textContent=player.played?(player.won+" wins from "+player.played+" games"):"No games yet"; $("stBestStreak").textContent=player.bestStreak; $("stAvg").textContent=player.won>player.revWins?(player.totalWinGuesses/Math.max(1,player.won-player.revWins)).toFixed(1):"—"; $("stSurvival").textContent=player.bestSurvival||0;
   var rk=rankFor(player.level), nx=nextRank(player.level); $("rankBig").textContent=rk.name+" — Level "+player.level;
   $("rankNext").textContent=nx?("Next rank: "+nx.name+" at Level "+nx.min+". Keep winning to climb."):"Top rank reached — you're a Legend.";
-  var need=xpNeeded(); $("rankFill").style.width=Math.round(player.xp/need*100)+"%"; $("rankXpText").textContent=player.xp+" / "+need+" XP to Level "+(player.level+1);
+  var need=xpNeeded(); setBar($("rankFill"),player.xp/need); $("rankXpText").textContent=player.xp+" / "+need+" XP to Level "+(player.level+1);
   if(!scores.length){$("leaderboard").innerHTML='<div class="lb-row"><span class="rank">–</span><span>No scores yet — win a game to appear here.</span></div>';}
   else{var sorted=scores.slice().sort(function(a,b){return b.pts-a.pts}).slice(0,5); $("leaderboard").innerHTML=sorted.map(function(s,i){return '<div class="lb-row"><span class="rank">'+(i+1)+'</span><span>'+esc(s.mode)+' • '+esc(s.diff)+'</span><span style="color:var(--muted);font-size:12px">'+(+s.guesses||0)+(s.mode==="Survival"?' rounds':' guesses')+'</span><span class="pts">'+(+s.pts||0)+' pts</span></div>';}).join("");}
-  var uc=0; $("achGrid").innerHTML=ACHS.map(function(a){var un=!!player.unlocked[a.id];if(un)uc++;return '<div class="ach '+(un?"unlocked":"locked")+'"><div class="ai"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-'+a.icon+'"/></svg></div><h4>'+a.name+'</h4><p>'+a.desc+'</p>'+(un?'<span class="got">✓ Done</span>':(a.prog?'<div class="bar"><i style="width:'+(a.prog(player)[0]/a.prog(player)[1]*100)+'%"></i></div><span>'+a.prog(player)[0]+' / '+a.prog(player)[1]+'</span>':'')+'<span class="prize"><svg width="14" height="14" aria-hidden="true"><use href="#a-coin"/></svg>'+a.coins+'</span>')+'</div>';}).join(""); $("achCount").textContent=uc+" / "+ACHS.length;
+  var uc=0; $("achGrid").innerHTML=ACHS.map(function(a){var un=!!player.unlocked[a.id];if(un)uc++;return '<div class="ach '+(un?"unlocked":"locked")+'"><div class="ai"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-'+a.icon+'"/></svg></div><h4>'+a.name+'</h4><p>'+a.desc+'</p>'+(un?'<span class="got">✓ Done</span>':(a.prog?'<div class="bar"><i style="transform:scaleX('+(a.prog(player)[0]/a.prog(player)[1])+')"></i></div><span>'+a.prog(player)[0]+' / '+a.prog(player)[1]+'</span>':'')+'<span class="prize"><svg width="14" height="14" aria-hidden="true"><use href="#a-coin"/></svg>'+a.coins+'</span>')+'</div>';}).join(""); $("achCount").textContent=uc+" / "+ACHS.length;
 }
-function checkAch(){ACHS.forEach(function(a){if(!player.unlocked[a.id]&&a.test(player)){player.unlocked[a.id]=true;player.coins+=a.coins;toast(a.name+" unlocked: +"+a.coins+" coins");beep(990,.15);updateHUD();}});}
+function checkAch(){var any=false;ACHS.forEach(function(a){if(!player.unlocked[a.id]&&a.test(player)){player.unlocked[a.id]=true;player.coins+=a.coins;toast(a.name+" unlocked: +"+a.coins+" coins");beep(990,.15);any=true;}});if(any)updateHUD();}
 function stopTimer(){if(G.timer){clearInterval(G.timer);G.timer=null;}}
-function startTimer(){stopTimer();if(G.mode!=="timed")return;G.timer=setInterval(function(){if(G.paused||G.over||document.hidden||!$("screen-game").classList.contains("active")||document.querySelector(".overlay.show"))return;G.timeLeft--;$("timerNum").textContent=G.timeLeft+"s";$("timerFill").style.width=Math.max(0,G.timeLeft/60*100)+"%";if(G.timeLeft<=10)beep(440,.06);if(G.timeLeft<=0){stopTimer();loseGame("Time's up!");}},1000);}
+function startTimer(){stopTimer();if(G.mode!=="timed")return;G.timer=setInterval(function(){if(G.paused||G.over||document.hidden||!$("screen-game").classList.contains("active")||document.querySelector(".overlay.show"))return;G.timeLeft--;$("timerNum").textContent=G.timeLeft+"s";setBar($("timerFill"),G.timeLeft/60);if(G.timeLeft<=10)beep(440,.06);if(G.timeLeft<=0){stopTimer();loseGame("Time's up!");}},1000);}
 function cfg(){
   if(G.mode==="campaign"&&campaign.level){var c=levelConfig(campaign.level);return {min:c.min,max:c.max,tries:c.tries,label:"1 to "+c.max,base:80+campaign.level*25,coins:15+campaign.level*4,xp:15+campaign.level*3};}
   if(G.daily){return {min:1,max:200,tries:8,label:"1 to 200",base:260,coins:80,xp:60};}
@@ -966,7 +1159,7 @@ function newGame(){
   $("modeLabel").textContent=(MODES[G.mode]?MODES[G.mode].name:G.mode)+(G.mode==="campaign"?" "+campaign.level:"")+(G.mode==="survival"?" R"+G.survRound:"");
   $("aiLabel").style.display=G.mode==="duel"?"inline-flex":"none"; $("aiLabel").innerHTML='<svg class="icn icn-sm" aria-hidden="true"><use href="#i-bot"/></svg> AI: thinking…';
   $("aiLog").innerHTML=G.mode==="duel"?"The AI guesses right after you, every turn.":G.mode==="reverse"?"Tip: middle numbers are found fastest.":"";
-  $("timerBar").className="timerbar"+(G.mode==="timed"?" show":""); $("timerText").className="timer-text"+(G.mode==="timed"?" show":""); $("timerNum").textContent="60s"; $("timerFill").style.width="100%";
+  $("timerBar").className="timerbar"+(G.mode==="timed"?" show":""); $("timerText").className="timer-text"+(G.mode==="timed"?" show":""); $("timerNum").textContent="60s"; setBar($("timerFill"),1);
   if(G.mode==="reverse"){ $("fbMain").textContent="Pick your secret number"; $("fbSub").textContent="Range "+d.label+". Lock it in — the AI will try to find it with binary search."; $("guessBtn").textContent="Lock Number →"; }
   else if(G.mode==="bomb"){ $("fbMain").textContent="Pick a safe number"; $("fbSub").textContent="Pick between "+G.low+" and "+G.high+". Do not pick the bomb!"; $("guessBtn").textContent="Pick →"; }
   else if(G.mode==="code"){ $("fbMain").textContent="Guess the 4-digit code"; $("fbSub").textContent="All 4 digits are different. Bulls = right digit, right place. Cows = right digit, wrong place."; $("guessBtn").textContent="Guess →"; }
@@ -974,16 +1167,17 @@ function newGame(){
   else if(G.mode==="hotcold"){ $("fbMain").textContent="Make your first guess"; $("fbSub").textContent=d.tries+" tries. You will only see hot or cold."; $("guessBtn").textContent="Guess →"; }
   else { $("fbMain").textContent="Make your first guess"; $("fbSub").textContent="Range "+d.label+" • "+(d.tries>=999?"Unlimited tries":d.tries+" tries")+". Closer = hotter."; $("guessBtn").textContent="Guess →"; }
   $("fbMain").className="fb-main";
-  $("meterFill").style.width="8%"; $("chips").innerHTML=""; $("historyEmpty").style.display="block"; $("historyEmpty").textContent=G.mode==="reverse"?"AI guesses will appear here.":"No guesses yet"; $("historyCount").textContent="0 guesses";
+  setBar($("meterFill"),.08); $("chips").innerHTML=""; $("historyEmpty").style.display="block"; $("historyEmpty").textContent=G.mode==="reverse"?"AI guesses will appear here.":"No guesses yet"; $("historyCount").textContent="0 guesses";
   if(G.daily){$("modeLabel").textContent="Daily Challenge";$("heroTitle").textContent="Daily Challenge — one attempt!";}
   updateDisplay(); renderHearts(); updateRange(); updateCoach(); updateComboBadge(); startTimer();
 }
 function updateSurvivalBar(){ $("survRound").textContent="Round "+G.survRound; $("survLives").textContent="♥".repeat(G.survLives)+" Lives: "+G.survLives; $("survScore").textContent="Score "+G.survScore; }
 function renderHearts(){ if(G.mode==="reverse"){ $("heartsLabel").textContent="AI hunts you"; return; } if(G.triesTotal>=999){$("heartsLabel").textContent="∞ tries";return;} var s=""; for(var i=0;i<Math.min(G.triesTotal,10);i++) s+='<svg class="'+(i<G.triesLeft?"heart-on":"heart-off")+'" aria-hidden="true"><use href="#i-heart"/></svg>'; $("heartsLabel").innerHTML=s+(G.triesTotal>10?" ×"+G.triesLeft:""); }
-function updateRange(){var d=cfg();var total=Math.max(1,d.max-d.min);var left=((G.low-d.min)/total)*100;var w=Math.max(3,((G.high-G.low)/total)*100);$("rangeFill").style.left=left+"%";$("rangeFill").style.width=w+"%";$("lowNum").textContent=G.low;$("highNum").textContent=G.high;renderDots();}
+function updateRange(){var d=cfg();var total=Math.max(1,d.max-d.min);var left=(G.low-d.min)/total;var w=Math.max(.03,(G.high-G.low)/total);$("rangeFill").style.transform="translateX("+(left*100)+"%) scaleX("+w+")";$("lowNum").textContent=G.low;$("highNum").textContent=G.high;renderDots();}
 function updateDisplay(){var has=G.input.length>0;$("displayValue").style.display=has?"block":"none";$("displayPh").style.display=has?"none":"block";$("displayValue").textContent=G.input;$("displayBox").classList.toggle("has",has);$("guessBtn").disabled=!has||G.over||(G.mode==="reverse"&&G.revPhase!=="set");}
 function setInput(v){G.input=v;updateDisplay();}
-function addKey(k){if(G.over||G.paused)return;var d=cfg();if(k==="clear"){setInput("");return;}if(k==="back"){setInput(G.input.slice(0,-1));return;}if(G.input.length>=String(d.max).length)return;if(G.input==="0")G.input="";setInput(G.input+k);beep(520,.05);}
+function addKey(k){if(G.over||G.paused)return;var d=cfg();if(k==="clear"){setInput("");return;}if(k==="back"){setInput(G.input.slice(0,-1));return;}if(G.input.length>=String(d.max).length)return;if(G.input==="0")G.input="";setInput(G.input+k);beep(520,.05);
+  if(settings.anim){var dv=$("displayValue");dv.classList.remove("digit-pop");void dv.offsetWidth;dv.classList.add("digit-pop");}}
 function proxOf(g){var d=cfg();var dist=Math.abs(g-G.secret);var range=d.max-d.min;return {dist:dist,pct:Math.max(.04,Math.min(1,1-dist/range))};}
 function tempText(dist,range){var r=dist/range;if(r<.03)return "Burning hot — almost there";if(r<.08)return "Very hot — super close";if(r<.16)return "Warm — getting closer";if(r<.32)return "Cool — still a way to go";return "Ice cold — far away";}
 function renderHistory(){$("historyEmpty").style.display="none";$("chips").innerHTML=G.guesses.map(function(g){var cls,a;
@@ -1016,7 +1210,7 @@ function questClaim(i){questLoad();var q=QS.list[i],d=qDef(q.id);if(q.c||q.p<d.n
 function renderQuests(){var b=$("questCard");if(!b)return;questLoad();var left=QS.list.filter(function(q){return !q.c;}).length;
   var em=MODES[evMode()].name,ds=dayStreak();
   b.innerHTML='<div class="ev-banner"><b>Weekly event</b> Win in '+em+' for double coins</div><button class="spin-btn" id="spinOpen"'+'>'+(spinReady()?"Daily Spin: free coins ready":"Daily Spin used. Back tomorrow")+'</button><h4>Daily Quests <small>'+(left?left+" left today":"All done today")+'</small></h4>'+QS.list.map(function(q,i){var d=qDef(q.id),ok=q.p>=d.n;
-   return '<div class="q-row"><div class="q-info"><b>'+d.t+'</b><div class="q-bar"><i style="width:'+Math.round(q.p/d.n*100)+'%"></i></div></div><button class="q-btn'+(q.c?' done':'')+'" data-q="'+i+'"'+(ok&&!q.c?'':' disabled')+'>'+(q.c?'Claimed':ok?'Claim +'+d.r:q.p+'/'+d.n)+'</button></div>';}).join("")+'<div class="wk-cal"><div class="wd-row">'+weekRow()+'</div><small>'+(ds?ds+(ds===1?" day":" days")+" in a row":"Win a game today to start a streak")+'</small></div>';}
+   return '<div class="q-row"><div class="q-info"><b>'+d.t+'</b><div class="q-bar"><i style="transform:scaleX('+(q.p/d.n)+')"></i></div></div><button class="q-btn'+(q.c?' done':'')+'" data-q="'+i+'"'+(ok&&!q.c?'':' disabled')+'>'+(q.c?'Claimed':ok?'Claim +'+d.r:q.p+'/'+d.n)+'</button></div>';}).join("")+'<div class="wk-cal"><div class="wd-row">'+weekRow()+'</div><small>'+(ds?ds+(ds===1?" day":" days")+" in a row":"Win a game today to start a streak")+'</small></div>';}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".q-btn");if(t&&t.dataset.q!==undefined)questClaim(+t.dataset.q);});
 /* ===== Part 23: Code Breaker and Daily Spin ===== */
 function cbValid(n){var s=String(n);return s.length===4&&new Set(s.split("")).size===4;}
@@ -1071,7 +1265,10 @@ var SHOP={theme:[
  {id:"rainbow",n:"Rainbow frame",c:250,sw:"conic-gradient(#ef4444,#f59e0b,#22c55e,#3b82f6,#a855f7,#ef4444)"},{id:"royal",n:"Royal frame",c:400,sw:"linear-gradient(#fde68a,#b45309)"}]};
 var EQ={theme:"",frame:""};try{var _e=JSON.parse(localStorage.getItem("nq_equip"));if(_e){EQ.theme=String(_e.theme||"");EQ.frame=String(_e.frame||"");}}catch(e){}
 function shopHas(k,id){return !!(player.unlocked&&player.unlocked["shop_"+k+"_"+id]);}
-function applyEquip(){var b=document.body;["sunset","forest","grape","midnight"].forEach(function(t){b.classList.remove("th-"+t);});
+var equipKey=null;
+function applyEquip(){var key=EQ.theme+"|"+EQ.frame+"|"+shopHas("theme",EQ.theme)+"|"+shopHas("frame",EQ.frame);
+  if(key===equipKey)return; equipKey=key;
+  var b=document.body;["sunset","forest","grape","midnight"].forEach(function(t){b.classList.remove("th-"+t);});
   if(EQ.theme&&shopHas("theme",EQ.theme))b.classList.add("th-"+EQ.theme);
   var a=$("avaLvl");if(a){["fire","ice","rainbow","royal"].forEach(function(f){a.classList.remove("fr-"+f);});if(EQ.frame&&shopHas("frame",EQ.frame))a.classList.add("fr-"+EQ.frame);}}
 function eqSave(){try{localStorage.setItem("nq_equip",JSON.stringify(EQ));}catch(e){}applyEquip();}
@@ -1243,7 +1440,7 @@ function doGuess(){
   if(G.mode==="detective"&&G.clues){for(var ci=0;ci<G.clues.length;ci++){if(!G.clues[ci].f(val)){$("fbMain").textContent="That breaks clue "+(ci+1);$("fbMain").className="fb-main warm";$("fbSub").textContent=G.clues[ci].t+". Pick a number that fits every clue.";shakeOrb();beep(220,.1);return;}}}
   if(G.mode==="code"&&!cbValid(val)){$("fbMain").textContent="Use 4 different digits";$("fbMain").className="fb-main warm";$("fbSub").textContent="No digit can repeat. For example 4271 is fine, 4221 is not.";shakeOrb();beep(220,.1);return;}
   if(G.daily){meta.dailyDate=today();persist();}
-  G.guesses.push(val); if(G.triesTotal<999)G.triesLeft--; var p=proxOf(val); $("meterFill").style.width=Math.round(p.pct*100)+"%";
+  G.guesses.push(val); if(G.triesTotal<999)G.triesLeft--; var p=proxOf(val); setBar($("meterFill"),p.pct);
   if(val<G.secret)G.low=Math.max(G.low,val+1); if(val>G.secret)G.high=Math.min(G.high,val-1);
   updateRange(); renderHearts(); renderHistory(); setInput(""); updateCoach();
   if(val===G.secret){if(G.mode==="bomb")loseGame("BOOM! You picked the bomb");else winGame();return;}
@@ -1291,7 +1488,7 @@ function winGame(){
   var eff=Math.min(100,Math.round(opt/Math.max(1,used)*100));
   $("orbText").textContent=G.secret; $("orb").style.background="#16a34a"; $("orb").className="orb"+(settings.anim?" pop":"");
   $("fbMain").textContent="Correct! It was "+G.secret; $("fbMain").className="fb-main win"; $("fbSub").textContent="Solved in "+used+(used===1?" try":" tries")+" • +"+pts+" points";
-  $("meterFill").style.width="100%"; $("coachBox").classList.remove("show");
+  setBar($("meterFill"),1); $("coachBox").classList.remove("show");
   $("resEmoji").innerHTML='<svg class="icn icn-xl" aria-hidden="true"><use href="#i-trophy"/></svg>'; $("resTitle").textContent=G.mode==="duel"?"You beat the AI!":(used<=3?"Brilliant! Lightning fast!":"You got it!");
   $("resText").innerHTML="The number was <b>"+G.secret+"</b>. You solved <b>"+MODES[G.mode].name+"</b> in <b>"+used+" tries</b>"+(mult>1?" with a ×"+mult+" combo bonus":"")+".<br>Streak: "+player.streak+" • "+rankFor(player.level).name+" • Level "+player.level;
   $("resStars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
@@ -1313,7 +1510,7 @@ function newGameSurvivalRound(round,lives,score){
   $("heroTitle").textContent="Survival — Round "+round; $("heroSub").textContent="Range grows every round. Lives left: "+lives+".";
   $("rangeLabel").textContent=d.label; $("modeLabel").textContent="Survival R"+round;
   $("fbMain").textContent="Round "+round+" — make your first guess"; $("fbMain").className="fb-main"; $("fbSub").textContent="Range "+d.label+" • "+d.tries+" tries.";
-  $("meterFill").style.width="8%"; $("chips").innerHTML=""; $("historyEmpty").style.display="block"; $("historyEmpty").textContent="No guesses yet"; $("historyCount").textContent="0 guesses";
+  setBar($("meterFill"),.08); $("chips").innerHTML=""; $("historyEmpty").style.display="block"; $("historyEmpty").textContent="No guesses yet"; $("historyCount").textContent="0 guesses";
   $("survivalBar").className="survival-bar show"; updateSurvivalBar();
   updateDisplay(); renderHearts(); updateRange(); updateCoach();
 }
@@ -1348,7 +1545,7 @@ function loseGame(reason){if(G.over)return;G.over=true;stopTimer();player.played
   $("resNextBtn").textContent="Try Again";buildShare(false,G.guesses.length); questEvent({won:false,used:G.guesses.length,mode:G.mode,diff:G.diff}); flash(false);loseJingle();buzz([200,80,200]);
   showResult(400);
 }
-function launchConfetti(){if(!settings.anim)return;var box=$("confetti");box.innerHTML="";var colors=["#0d9488","#f59e0b","#ef4444","#3b82f6","#22c55e"];for(var i=0;i<42;i++){var el=document.createElement("i");el.style.left=(Math.random()*100)+"%";el.style.background=colors[i%colors.length];el.style.animationDuration=(900+Math.random()*900)+"ms";el.style.animationDelay=(Math.random()*250)+"ms";box.appendChild(el);}setTimeout(function(){box.innerHTML=""},2400);}
+function launchConfetti(){if(!settings.anim)return;var box=$("confetti");box.innerHTML="";var colors=["#0d9488","#f59e0b","#ef4444","#3b82f6","#22c55e"];var frag=document.createDocumentFragment();for(var i=0;i<36;i++){var el=document.createElement("i");el.style.left=(Math.random()*100)+"%";el.style.background=colors[i%colors.length];el.style.animationDuration=(900+Math.random()*900)+"ms";el.style.animationDelay=(Math.random()*250)+"ms";frag.appendChild(el);}box.appendChild(frag);setTimeout(function(){box.innerHTML=""},2400);}
 function spend(cost){if(player.coins<cost){toast("Not enough coins — win games to earn more!");beep(200,.12,"sawtooth");return false;}player.coins-=cost;updateHUD();return true;}
 function powerMsg(main,sub){$("fbMain").textContent=main;$("fbMain").className="fb-main warm";$("fbSub").textContent=sub;beep(740,.1);}
 $("powParity").addEventListener("click",function(){if(G.over||G.mode==="reverse")return;if(G.used.parity){toast("Parity already used this round");return;}if(!spend(15))return;G.used.parity=true;powerMsg("Parity Hint","The secret number is "+(G.secret%2===0?"EVEN":"ODD")+". Range: "+G.low+" – "+G.high+".");checkAch();});
@@ -1375,7 +1572,7 @@ $("pauseBtn").addEventListener("click",function(){if(G.over)return;G.paused=true
 $("resumeBtn").addEventListener("click",function(){G.paused=false;$("pauseOverlay").classList.remove("show");});
 $("pauseHomeBtn").addEventListener("click",function(){$("pauseOverlay").classList.remove("show");stopTimer();if(G.guesses.length&&G.mode!=="zen"&&G.mode!=="reverse"){player.played++;player.streak=0;}G.over=true;G.paused=false;G.survActive=false;G.daily=false;updateHUD();showScreen("home");});
 $("soundBtn2").addEventListener("click",function(){settings.sound=!settings.sound;syncSettingsUI();toast(settings.sound?"Sound ON":"Sound OFF");if(settings.sound)beep(700,.08);});
-$("resNextBtn").addEventListener("click",function(){$("resultOverlay").classList.remove("show");if(G.mode==="campaign"&&G.won){startCampaign(Math.min(20,campaign.level+1));}else{G.survActive=false;newGame();}window.scrollTo({top:0,behavior:"smooth"});});
+$("resNextBtn").addEventListener("click",function(){$("resultOverlay").classList.remove("show");if(G.mode==="campaign"&&G.won){startCampaign(Math.min(20,campaign.level+1));}else{G.survActive=false;newGame();}window.scrollTo(0,0);});
 $("resHomeBtn").addEventListener("click",function(){$("resultOverlay").classList.remove("show");G.survActive=false;showScreen("home");});
 $("gameHomeBtn").addEventListener("click",function(){showScreen("home");});
 $("modeBtn").addEventListener("click",function(){$("modeOverlay").classList.add("show");});
