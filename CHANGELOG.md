@@ -1,11 +1,41 @@
 # Changelog
 
-## Unreleased — all remaining issues closed (25 Dec 2026)
+## 2.23.0 — fast, responsive, animated, UI polish (26 Dec 2026)
+
+Owner request: "make it fast, responsive, add animations for more interactions, fix ui".
+No game rules, modes, online/Firestore behaviour or Guide integration changed.
+
+- **Faster:** saves are coalesced — a burst of HUD updates (win, achievements, quests)
+  becomes one `localStorage` write instead of blocking every tap, flushed on
+  pagehide/hidden so nothing is lost. The HUD only writes values that changed, and
+  shop-theme application is skipped when nothing changed. All progress bars (XP,
+  campaign, rank, quests, achievements, proximity meter, timer, possible-range)
+  animate with GPU-friendly `transform: scaleX` instead of layout-triggering width.
+  Removed backdrop blur from the opaque HUD/bottom nav (it cost GPU on every scroll
+  frame), screen switches scroll instantly instead of smooth-scrolling a fresh
+  screen, re-tapping the current tab no longer re-renders it, confetti is built in
+  one fragment append, and the two main fonts are preloaded.
+- **Responsive:** landscape phones now get a two-column game screen that fits the
+  short height (before, a forced 500 px minimum clipped the keypad). Small phones
+  (<=380 px, <=340 px) get a tighter HUD and roomier mode grid; tablet portrait
+  (600-859 px) uses a wider column with 3-column achievements; large screens show
+  the 10 modes as a clean 5x2 grid. Every tappable control is at least 44 px.
+- **Animations/interactions:** consistent motion language — 150 ms press feedback on
+  every button/card/chip, staggered card entrances on Home/Levels/Awards, latest
+  guess chip pops in, coin pill pops when coins increase, typed digits pop, nav icon
+  lifts on the active tab, reward cards stagger in, and sheets now slide/fade both
+  opening and closing. All transform/opacity only, and fully disabled by the in-app
+  Animations switch and the system `prefers-reduced-motion` setting.
+- **UI fixes:** page meta description corrected to 10 modes, visible keyboard focus
+  on all controls, no horizontal overflow, switch knob animates with transform.
+- **Tests:** 12 automated tests, all passing (new responsive/motion/perf guard test).
+
+Also included since 2.22.0 (PR #44, 25 Dec 2026 — all remaining issues closed):
 
 - CI: tests now run on every push/PR via the Gradle `runGameTests` task in the Build APK workflow (issue #39).
 - Firestore rules verified already published/live via unauthenticated REST probes; no account access used (issue #40).
 - Gemini key converted to a Cloudflare Secret (issue #41).
-- Two-player online Bomb + leaderboard automated simulation tests added — 11 tests total, all passing (issue #42).
+- Two-player online Bomb + leaderboard automated simulation tests added (issue #42).
 
 
 ## 2.22.0 — tutorial, new achievements, tests

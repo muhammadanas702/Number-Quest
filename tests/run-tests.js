@@ -161,4 +161,23 @@ check("leaderboard row validation simulation", () => {
   assert.deepStrictEqual(board.map(x => x.name), ["player_two","player_one"]);
 });
 
+// 12. Speed / responsive / motion guards (v2.23.0 UI pass)
+check("responsive, motion and perf guards", () => {
+  // Bars animate via transform, never width/left layout animation
+  assert(!html.includes(".style.width"), "width-animated bar crept back in");
+  assert(html.includes("function setBar"), "setBar helper missing");
+  assert(html.includes("scaleX("), "scaleX bars missing");
+  // Saves coalesced instead of a localStorage write per HUD update
+  assert(html.includes("function flushPersist"), "coalesced persist missing");
+  assert(html.includes('"pagehide"'), "persist flush on pagehide missing");
+  // Responsive: landscape phones, small phones, tablet widths
+  assert(html.includes("orientation:landscape"), "landscape layout missing");
+  assert(html.includes("max-width:340px"), "small-phone layout missing");
+  assert(html.includes("min-width:600px"), "tablet layout missing");
+  // Motion: entrances + press feedback, all honouring reduced motion / setting
+  assert(html.includes("@keyframes riseIn"), "entrance animation missing");
+  assert(html.includes("prefers-reduced-motion:reduce"), "reduced-motion support missing");
+  assert(html.includes("body.no-anim"), "in-app animations-off support missing");
+});
+
 console.log("\nAll " + passed + " tests passed.");

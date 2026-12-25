@@ -4,7 +4,7 @@ Companion to [PROJECT_REPORT.md](PROJECT_REPORT.md) (the complete report). This 
 what has been done, and what is still to do. Keep it updated with every release.
 
 - Repository: `muhammadanas702/Number-Quest`
-- Current version: **2.22.0** (Android versionCode 35)
+- Current version: **2.23.0** (Android versionCode 36)
 - Owner: Muhammad Anas (GitHub `muhammadanas702`)
 - Package ID: `ai.muse.numberquest.twa`
 
@@ -35,7 +35,13 @@ and an in-app Guide. It runs as one web page (`web/index.html`) and as an Androi
 - Layout rules we follow: no wasted empty space, everything scales from 320 px wide
   phones up, the game screen fits without scrolling on phones up to 780 px tall, a bottom
   navigation bar (Home, Map, Play, Awards, Settings) on every screen except the game
-  and the Guide chat.
+  and the Guide chat. Since v2.23.0: landscape phones get a two-column game screen,
+  tablet portrait uses a wider column, large screens show the 10 modes as a 5x2 grid,
+  and every tappable control is at least 44 px.
+- Motion (v2.23.0): one consistent language — 150 ms press feedback, ~280 ms staggered
+  card entrances, coin/digit/chip micro-pops, sheets that slide both ways. Animations use
+  transform/opacity only and are fully disabled by the in-app Animations switch and by
+  the system `prefers-reduced-motion` setting.
 - Game feel ("juice"): coloured dots on the range bar for every guess, screen flash and
   jingle on win or lose, vibration, confetti, reward numbers that count up. Sound,
   vibration, animations and confetti can each be switched off in Settings.

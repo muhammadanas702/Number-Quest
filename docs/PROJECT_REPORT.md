@@ -5,7 +5,7 @@
 > inside it, how it works end to end, what work has been done and how it was verified,
 > what is deployed, what is still left, and exactly what to do next.
 >
-> Last updated: 25 December 2026 · Current version: **2.22.0** (Android versionCode 35)
+> Last updated: 26 December 2026 · Current version: **2.23.0** (Android versionCode 36)
 > Repository: `muhammadanas702/Number-Quest` · Owner: Muhammad Anas
 > Package ID: `ai.muse.numberquest.twa`
 > Companion documents: [README](../README.md) (short intro),
@@ -42,12 +42,12 @@ Cloudflare in one codebase.
 
 | Item | Status |
 |---|---|
-| Game version | **2.22.0** (Android versionCode 35), merged to `main` in PR #38 |
-| Web game | Complete in `web/index.html` (~2,065 lines: HTML + CSS + JS) |
+| Game version | **2.23.0** (Android versionCode 36) — speed/responsive/motion/UI pass; v2.22.0 was merged to `main` in PR #38 |
+| Web game | Complete in `web/index.html` (~2,262 lines: HTML + CSS + JS) |
 | Android app | WebView wrapper in `android/`, builds via GitHub Actions (`build-apk.yml`) |
 | AI Guide Worker | **Deployed and live**: `https://number-quest-ai.anasali2988.workers.dev/` |
 | Firestore rules | **Published and verified live** 25 Dec 2026 by unauthenticated REST probes (see §11.2); repo file remains source of truth |
-| Automated tests | `tests/run-tests.js` — **11 tests, all passing**; run in CI on every push/PR via the Gradle `runGameTests` task in the Build APK workflow (see §11.1) |
+| Automated tests | `tests/run-tests.js` — **12 tests, all passing**; run in CI on every push/PR via the Gradle `runGameTests` task in the Build APK workflow (see §11.1) |
 | Open work | **None** — issues #39–#42 all closed 25 Dec 2026 (see §11) |
 
 ## 3. Features and modes
@@ -180,7 +180,7 @@ fewest total guesses wins), Bomb (turn-based safe picks, bomb picker loses).
 
 | Path | What it is |
 |---|---|
-| `web/index.html` | The whole game: HTML, CSS and JS in one file (~2,065 lines). Key parts: `MODES`, `cfg()`, `newGame()`, `doGuess()`, `winGame()`, `loseGame()`, online rooms module, Guide module, quests, shop, leaderboard, Bomb AI, Detective clue generator, Code Breaker scorer, tutorial overlay |
+| `web/index.html` | The whole game: HTML, CSS and JS in one file (~2,262 lines). Key parts: `MODES`, `cfg()`, `newGame()`, `doGuess()`, `winGame()`, `loseGame()`, online rooms module, Guide module, quests, shop, leaderboard, Bomb AI, Detective clue generator, Code Breaker scorer, tutorial overlay |
 | `web/assets/manifest.webmanifest` | PWA manifest; description carries the version, bumped every release |
 | `web/assets/fonts/` | Bundled Fredoka/Poppins font licences (`OFL-*.txt`) and font files |
 | `android/app/build.gradle` | Android config: package ID, SDK levels, `versionCode`/`versionName`, signing from command-line properties (never stored), `copyWeb` task bundling `web/` |
@@ -255,7 +255,7 @@ Run everything with one command (Node.js, no dependencies):
 node tests/run-tests.js
 ```
 
-The 9 tests cover:
+The 12 tests cover:
 
 1. The inline game script parses as valid JavaScript.
 2. All 10 modes + Daily Challenge + Campaign exist.
@@ -269,10 +269,18 @@ The 9 tests cover:
    `docs/PROJECT.md` and the web manifest.
 8. Guide Worker syntax and prompt coverage of all modes/features.
 9. No secrets committed (private-key shapes, Gemini key shape in the Worker).
+10. Two-player online Bomb simulation: the real online-rules functions play a
+    full two-player match (turn order, shrinking range, bomb loser, room-state
+    size limit).
+11. Weekly leaderboard row validation simulation (mirrors `firestore.rules`),
+    including the Monday week-key.
+12. Responsive/motion/perf guards: bars animate via `transform` (no
+    `.style.width`), coalesced saves with pagehide flush, landscape/small-phone/
+    tablet layouts present, entrance animations honour reduced motion and the
+    in-app Animations switch.
 
-Latest run (25 Dec 2026): **all 9 passed.** There is no headless-browser visual
-test in this suite; UI changes should also be eyeballed on a real phone
-(see remaining tasks).
+Latest run (26 Dec 2026): **all 12 passed.** There is no headless-browser visual
+test in this suite; UI changes should also be eyeballed on a real phone.
 
 ## 9. Work completed in v2.22.0 — what was done and how
 
@@ -302,6 +310,48 @@ merged into `main` by the owner (merge commit `7dce720`). Changes:
 This documentation pass (branch `docs-complete-report`) then recorded everything
 in this report, fixed stale statements (Worker deploy now done; tests in CI via Gradle; cloud sync exists alongside on-device auto-save), and filed the remaining
 owner actions as GitHub Issues (§11).
+
+### v2.23.0 — fast, responsive, animated, UI polish (26 Dec 2026)
+
+Owner request: "make it fast, responsive, add animations for more interactions,
+fix ui". Implemented in `web/index.html` (plus version/docs/test updates) with no
+change to game rules, modes, online/Firestore behaviour or the Guide:
+
+- **Performance:** `persist()` coalesces bursts of saves into one `localStorage`
+  write (~250 ms, flushed on `pagehide`/`visibilitychange`); `updateHUD()` writes
+  only changed values; `applyEquip()` no-ops when the equipped theme/frame is
+  unchanged; achievement unlocks batch into one HUD update; every progress bar
+  (XP, campaign, rank, quest, achievement, proximity meter, timer, possible
+  range) animates via `transform: scaleX` (`setBar()`) instead of width/left;
+  backdrop blur removed from the opaque HUD/bottom nav; screen switches scroll
+  instantly and re-tapping the current tab does not re-render; confetti built in
+  one `DocumentFragment` append (36 pieces); Fredoka 700 + Poppins 600 preloaded.
+- **Responsive:** landscape phones (orientation landscape, height <=560 px) get a
+  two-column game screen that fits the short height — previously a forced 500 px
+  minimum clipped the keypad — plus a 5-column mode grid and static HUD. Small
+  phones (<=380 px / <=340 px): tighter HUD, roomier mode grid, single-column
+  achievements at the narrowest width. Tablet portrait (600-859 px): 680 px
+  column, 3-column achievements, one-row level worlds. Large screens (>=860 px):
+  10 modes as a clean 5x2 grid. All tappable controls are at least 44 px.
+- **Animations/interactions:** one motion language (150 ms press feedback,
+  ~280 ms staggered entrances, `--ease`/`--ease-pop` curves, transform/opacity
+  only): press feedback on every button/card/chip/tab, staggered Home mode-card
+  and online-card entrances, staggered Levels/Awards/leaderboard rows, latest
+  guess chip pop, coin-pill pop on coin gain, typed-digit pop, active nav icon
+  lift, staggered reward cards, sheets slide/fade on open **and** close
+  (visibility+opacity transition). Fully disabled by the in-app Animations
+  switch (`.no-anim`) and system `prefers-reduced-motion`.
+- **UI fixes:** stale "6 modes" meta description corrected to 10 modes, visible
+  `:focus-visible` outline on all controls, `overflow-x: clip`, switch knob
+  animates with transform, toast transitions opacity/transform only.
+- **Verified:** `node tests/run-tests.js` — 12/12 pass (new test 12 guards the
+  above). Static checks: CSS braces balanced, no duplicate element IDs, every
+  `$("id")` reference resolves. No headless browser was available in the working
+  environment, so no screenshot check was done — worth a quick eyeball on a real
+  phone in portrait and landscape.
+- **Version bumped consistently** to 2.23.0 / versionCode 36 in
+  `android/app/build.gradle`, README, CHANGELOG, `docs/PROJECT.md`,
+  `docs/PROJECT_REPORT.md` and `web/assets/manifest.webmanifest`.
 
 ## 10. Known limitations
 
