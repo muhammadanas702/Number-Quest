@@ -1,0 +1,407 @@
+# Number Quest — Complete Project Report
+
+> **Purpose of this document:** one complete record of this project so that anyone
+> opening the repository can understand what Number Quest is, why it exists, what is
+> inside it, how it works end to end, what work has been done and how it was verified,
+> what is deployed, what is still left, and exactly what to do next.
+>
+> Last updated: 25 December 2026 · Current version: **2.22.0** (Android versionCode 35)
+> Repository: `muhammadanas702/Number-Quest` · Owner: Muhammad Anas
+> Package ID: `ai.muse.numberquest.twa`
+> Companion documents: [README](../README.md) (short intro),
+> [PROJECT.md](PROJECT.md) (look, features, status, to-do),
+> [CHANGELOG.md](../CHANGELOG.md) (every release),
+> [WORKFLOW.md](../WORKFLOW.md) (how we work).
+
+---
+
+## 1. What this project is and why (purpose)
+
+**Number Quest** is an advanced number-guessing game. The core idea is simple —
+find a secret number from higher/lower hints — but the project grew it into a full
+casual game: 10 play modes, a 20-level campaign, online rooms for up to 6 friends,
+daily quests and spin, a weekly leaderboard, a coin shop, ranks and achievements,
+and an in-app AI Guide that answers questions about the game.
+
+**Target users:** casual/mobile players (especially friends playing together online),
+and the owner as a learning/portfolio project covering web, Android, Firebase and
+Cloudflare in one codebase.
+
+**Design goals that shaped the project**
+
+- One game codebase, two platforms: the whole game is a single web page
+  (`web/index.html`) that also runs inside the Android app, so a fix is made once.
+- Works offline on Android (game bundled in the APK); internet is only needed for
+  accounts, cloud sync, online rooms, leaderboard, Guide AI and app updates.
+- No build step and no third-party JS dependencies for the game itself.
+- GitHub is the source of truth: code goes to GitHub first (branch + pull request),
+  and every deploy/build is made from code already on GitHub (see `WORKFLOW.md`).
+- Secrets never live in the repo or the app (signing keystore, Gemini key).
+
+## 2. Current status at a glance
+
+| Item | Status |
+|---|---|
+| Game version | **2.22.0** (Android versionCode 35), merged to `main` in PR #38 |
+| Web game | Complete in `web/index.html` (~2,065 lines: HTML + CSS + JS) |
+| Android app | WebView wrapper in `android/`, builds via GitHub Actions (`build-apk.yml`) |
+| AI Guide Worker | **Deployed and live**: `https://number-quest-ai.anasali2988.workers.dev/` |
+| Firestore rules | Source of truth is `firestore.rules` in this repo; publishing in Firebase Console is an owner action (see §11) |
+| Automated tests | `tests/run-tests.js` — **9 tests, all passing** locally; CI workflow file still needs to be added by the owner (see §10–§11) |
+| Open work | Tracked as GitHub Issues (see §11) |
+
+## 3. Features and modes
+
+### 3.1 Play modes (10 + Daily + Campaign)
+
+| Mode | What it is |
+|---|---|
+| Classic | Higher/lower hints. Easy 1–50 (10 tries), Medium 1–100 (8), Hard 1–500 (10), Expert 1–1000 (10) |
+| Timed Rush | 60 seconds on the clock |
+| AI Duel | Race the AI to the number |
+| Zen | Unlimited tries, relaxed practice |
+| Reverse | You pick the number, the AI hunts it (answer Higher/Lower honestly) |
+| Survival | Endless chain, 3 lives for the whole run, range grows each round |
+| Hot & Cold | No higher/lower — only how hot/cold you are and warmer/colder than last guess |
+| Detective | Secret 10–99 with 3–6 clues, 3 tries; a guess breaking a clue costs nothing |
+| Bomb | Take turns with the AI picking safe numbers; whoever picks the bomb loses |
+| Code Breaker | Crack a 4-digit code (different digits) in 10 tries, bulls-and-cows feedback |
+| Daily Challenge | Range 1–200, 8 tries, once a day |
+| Campaign | 20 levels across 3 worlds, ranges up to 2000, stars per level |
+
+**Online rooms (2–6 players, 5-letter code, verified email required):**
+Race (same number, rotating turns), Think & Guess (each player sets a number,
+fewest total guesses wins), Bomb (turn-based safe picks, bomb picker loses).
+
+### 3.2 Progression, rewards and extras
+
+- Points, coins and XP per win; XP raises level; ranks Novice (1), Explorer (3),
+  Hunter (5), Strategist (8), Mastermind (12), Legend (18).
+- Win-streak combo: ×1.5 coins at 3 wins in a row, ×2 at 6.
+- Power-ups bought with coins: Parity 15, Narrow 30, +1 Try 40, Reveal 60.
+- **20 achievements**, including wins in Hot & Cold, Detective, Bomb and Code Breaker.
+- 3 Daily Quests (change daily, claim coins), Daily Spin (one free spin/day,
+  10–250 coins), weekly double-coins event (changes Monday), 7-day win calendar.
+- Weekly Leaderboard: top 20 by points earned this week (needs account + username).
+- Shop: 4 themes (Sunset, Forest, Grape, Midnight) and 4 badge frames
+  (Fire, Ice, Rainbow, Royal), bought with coins.
+- Smart Coach (optional best-guess hint), share-result button, first-time tutorial
+  for new players, How to Play for every mode.
+- Look ("Candy Pop"): bright gradient, white rounded cards, chunky 3D buttons,
+  bundled Fredoka + Poppins fonts (no internet needed), custom SVG icons, no emojis
+  in the UI. Sound/vibration/animations/confetti can each be switched off.
+
+## 4. Architecture
+
+```
+                        ┌────────────────────────────────────────────┐
+                        │              Player's device               │
+                        │                                            │
+   Web browser ───────► │  web/index.html  (the whole game)          │
+                        │        ▲                                   │
+   Android app ───────► │  android/ WebView wrapper (bundles web/)   │
+                        └───────┬──────────────────┬─────────────────┘
+                                │                  │
+                 Firebase REST  │                  │  HTTPS POST (Firebase ID token)
+                                ▼                  ▼
+                    ┌───────────────────┐  ┌──────────────────────────────┐
+                    │ Firebase project  │  │ Cloudflare Worker            │
+                    │ number-quest-f8615│  │ number-quest-ai              │
+                    │ Auth + Firestore  │  │ (server/ai-worker.js)        │
+                    │ users / usernames │  │ verifies token, rate-limits, │
+                    │ rooms / lb        │  │ streams Gemini answer        │
+                    └───────────────────┘  └──────────────┬───────────────┘
+                                                          ▼
+                                                   Gemini API
+                                            (key only in Cloudflare)
+```
+
+- **Web game (`web/index.html`)** — everything: UI, all modes, progression,
+  accounts/cloud/online clients, Guide chat. Plain HTML/CSS/JS, no dependencies.
+  `web/assets/` holds fonts, icons/logo and `manifest.webmanifest` (PWA metadata,
+  versioned with each release).
+- **Android (`android/`)** — standalone WebView wrapper, no third-party
+  dependencies. Gradle copies `web/` into the APK at build time (`copyWeb` task),
+  so the game is bundled and runs offline. `MainActivity.java` hosts the WebView;
+  `Updater.java` checks GitHub Releases for a newer APK and offers the update.
+  minSdk 24, target/compile SDK 34, Java 17.
+- **Guide server (`server/ai-worker.js`)** — Cloudflare Worker. Verifies the
+  player's Firebase ID token (RS256 against Google JWKS, checks audience/issuer/
+  expiry and `email_verified`), enforces a per-player daily limit
+  (`ASK_LIMIT = 40`, optional KV binding `RATE`, in-memory fallback), then streams
+  a Gemini answer (models tried fastest-first) as plain text. The game rules/scope
+  live in the `GUIDE_SYS` prompt and must be kept in sync with the game.
+  Most Guide questions never reach the Worker: common questions are answered
+  instantly inside the app from a built-in knowledge base (English + Roman Urdu).
+- **Firebase (`firestore.rules`)** — Auth (email + verification, unique usernames)
+  and Firestore used through REST only. Collections: `users/{uid}` (cloud save),
+  `usernames/{name}` (uniqueness), `rooms/{code}` (online rooms),
+  `lb/{week}/scores/{uid}` (weekly leaderboard). Rules require a verified email,
+  restrict each user to their own documents, validate shapes/sizes, make usernames
+  set-once, control room join/update, and make leaderboard scores only go up.
+
+## 5. How it works end to end
+
+1. **First open:** a new player (no games played) sees a 4-step tutorial
+   (how to guess, guess the middle, coins/XP/ranks, the modes) with Skip/Next.
+   It shows once (`meta.tutorial` flag in the save); existing players are not
+   interrupted.
+2. **Playing a game:** pick a mode on Home → `newGame()` sets the range/tries from
+   `cfg()` → each guess goes through `doGuess()`, updates the range bar/history and
+   hints → `winGame()` / `loseGame()` award points, coins and XP, update streaks,
+   quests, calendar, achievements and campaign stars, then auto-save.
+3. **Saving:** progress auto-saves on the device. Settings also offers
+   Download/Restore Save File for manual backup.
+4. **Accounts and cloud sync:** sign up with email, verify it, choose a unique
+   username. The save syncs to Firestore `users/{uid}` with a three-way merge
+   (`mergeSaves()`), so progress follows the player across devices; flags such as
+   achievement wins are OR-merged so nothing is lost. Quests, calendar and the
+   equipped shop item are per-device by design; shop ownership, coins and progress
+   sync.
+5. **Online rooms:** host creates a room and shares the 5-letter code; 2–6 verified
+   players join. Room state lives in Firestore `rooms/{code}` with compare-and-set
+   updates (`updateTime` preconditions), ~1-second polling and optimistic guesses,
+   so taps are not lost when players act at the same time.
+6. **Weekly leaderboard:** signed-in players with a username write only their own
+   row under `lb/{monday-date}/scores/{uid}`; the score can only increase
+   (enforced in `firestore.rules`); top 20 are shown, resetting every Monday.
+7. **Ask the Guide:** common questions are answered locally in the app. Anything
+   else is sent (with the Firebase ID token) to the Cloudflare Worker, which
+   verifies the player, applies the daily limit, and streams back a short Gemini
+   answer restricted to Number Quest topics (off-topic questions are refused by
+   the `GUIDE_SYS` prompt).
+8. **Android updates:** merging a version bump to `main` triggers GitHub Actions
+   to build the APK and publish a GitHub Release `v<version>`; installed apps
+   check Releases and show an update popup. The update APK must be signed with
+   the same keystore and package ID, or Android refuses to install it over the
+   old app.
+
+## 6. File-by-file map
+
+| Path | What it is |
+|---|---|
+| `web/index.html` | The whole game: HTML, CSS and JS in one file (~2,065 lines). Key parts: `MODES`, `cfg()`, `newGame()`, `doGuess()`, `winGame()`, `loseGame()`, online rooms module, Guide module, quests, shop, leaderboard, Bomb AI, Detective clue generator, Code Breaker scorer, tutorial overlay |
+| `web/assets/manifest.webmanifest` | PWA manifest; description carries the version, bumped every release |
+| `web/assets/fonts/` | Bundled Fredoka/Poppins font licences (`OFL-*.txt`) and font files |
+| `android/app/build.gradle` | Android config: package ID, SDK levels, `versionCode`/`versionName`, signing from command-line properties (never stored), `copyWeb` task bundling `web/` |
+| `android/app/src/main/java/ai/muse/numberquest/twa/MainActivity.java` | WebView host activity |
+| `android/app/src/main/java/ai/muse/numberquest/twa/Updater.java` | In-app update check against GitHub Releases |
+| `android/app/src/main/AndroidManifest.xml` | App manifest/permissions |
+| `android/` (rest) | Gradle wrapper/settings, launcher icons, ProGuard rules |
+| `server/ai-worker.js` | Cloudflare Worker: token verification, rate limit, `GUIDE_SYS` prompt, Gemini streaming |
+| `server/README.md` | Worker setup steps (create, paste code, variables/secrets, optional KV) |
+| `firestore.rules` | Firestore security rules — source of truth; must be published in Firebase Console after changes |
+| `tests/run-tests.js` | Automated tests, no dependencies: `node tests/run-tests.js` |
+| `.github/workflows/build-apk.yml` | CI: builds debug APK on PRs; on merge to `main`, builds signed release (if signing secrets exist) and publishes GitHub Release |
+| `.github/workflows/test.yml` | CI for tests — **not yet on GitHub** (see §10); exact content in §11.1 |
+| `README.md` | Short intro: modes, how to play/build, security notes |
+| `docs/PROJECT.md` | Project record: look, features, status, to-do |
+| `docs/PROJECT_REPORT.md` | This complete report |
+| `CHANGELOG.md` | Every release, newest first |
+| `WORKFLOW.md` | Working rules: GitHub first, versioning, release checklist |
+
+## 7. How to run, build and deploy
+
+### 7.1 Web game
+
+Open `web/index.html` in a browser, or serve the folder:
+
+```bash
+cd web
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+### 7.2 Android app
+
+Easiest: GitHub → **Actions** tab → latest **Build APK** run → download the
+`number-quest-apk` artifact. Without signing secrets it is a debug APK (testing
+only). For a signed release, add repository secrets `KEYSTORE_BASE64`,
+`KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD` (values are never committed).
+
+Locally (Gradle 8.2, JDK 17, Android SDK 34):
+
+```bash
+cd android
+gradle assembleDebug
+```
+
+Releasing: bump `versionCode` (+1) and `versionName` in
+`android/app/build.gradle`, update README/CHANGELOG/`docs/PROJECT.md`/manifest,
+merge to `main`; with signing secrets set, the release is published automatically
+and installed apps offer the update.
+
+### 7.3 AI Guide Worker (Cloudflare)
+
+Full steps are in `server/README.md`. Summary: create a Worker named
+`number-quest-ai`, paste `server/ai-worker.js`, set variable `FIREBASE_PROJECT`
+(text) and `GEMINI_KEY` (**secret type**), optionally add KV binding `RATE`,
+deploy, and keep `AI_URL` in `web/index.html` pointing at the Worker URL.
+Current live Worker: `https://number-quest-ai.anasali2988.workers.dev/`
+(verified: GET → 405 "POST only", OPTIONS → 204 with CORS, unauthenticated
+POST → "Sign in again").
+
+### 7.4 Firestore rules (Firebase)
+
+`firestore.rules` in this repo is the source of truth. After any change:
+Firebase Console → Firestore Database → Rules → paste the file → **Publish**.
+Rules are not deployed by GitHub Actions.
+
+## 8. Testing
+
+Run everything with one command (Node.js, no dependencies):
+
+```bash
+node tests/run-tests.js
+```
+
+The 9 tests cover:
+
+1. The inline game script parses as valid JavaScript.
+2. All 10 modes + Daily Challenge + Campaign exist.
+3. Exactly 20 achievements with unique IDs; new-mode win flags are set on win
+   and restored from the save.
+4. First-time tutorial overlay/buttons and the seen-once flag exist.
+5. Code Breaker scoring logic, extracted and run for real (valid/invalid codes,
+   bulls/cows cases).
+6. `need()` binary-search maths quoted by the Guide (50→6, 100→7, 1000→10).
+7. Version consistency across `build.gradle`, README, CHANGELOG,
+   `docs/PROJECT.md` and the web manifest.
+8. Guide Worker syntax and prompt coverage of all modes/features.
+9. No secrets committed (private-key shapes, Gemini key shape in the Worker).
+
+Latest run (25 Dec 2026): **all 9 passed.** There is no headless-browser visual
+test in this suite; UI changes should also be eyeballed on a real phone
+(see remaining tasks).
+
+## 9. Work completed in v2.22.0 — what was done and how
+
+v2.22.0 completed the remaining items listed in `docs/PROJECT.md` §11 at the time.
+It was developed on branch `complete-project`, opened as **PR #38**, reviewed and
+merged into `main` by the owner (merge commit `7dce720`). Changes:
+
+- **First-time tutorial:** 4-step overlay (`tutOverlay`) shown once to new
+  players (`played = 0`, `meta.tutorial` persisted and cloud-merged), with
+  Skip/Next/Start; existing players are not interrupted.
+- **4 new achievements** (Temperature Tamer, Master Detective, Bomb Defuser,
+  Code Cracked) → 20 total. Win flags `hotcoldWin/detectiveWin/bombWin/codeWin`
+  are set in `winGame()`, restored in `applySave()` and OR-merged in
+  `mergeSaves()`, so they survive cloud sync.
+- **How to Play** expanded with Hot & Cold, Detective, Bomb and Code Breaker.
+- **Guide Worker prompt** (`GUIDE_SYS` in `server/ai-worker.js`) updated to cover
+  all modes including online Bomb, plus quests, spin, weekly event, leaderboard,
+  shop and 20 achievements. The updated Worker was then **deployed to Cloudflare**
+  (`number-quest-ai`, bindings preserved) and verified live with the checks in §7.3.
+- **Automated tests:** `tests/run-tests.js` (9 tests, §8) added and run — all pass.
+  A CI workflow to run them on every push/PR was prepared but could not be pushed
+  (see §10).
+- **Version bumped consistently** to 2.22.0 / versionCode 35 in
+  `android/app/build.gradle`, README, CHANGELOG, `docs/PROJECT.md` and
+  `web/assets/manifest.webmanifest` (test 7 guards this).
+
+This documentation pass (branch `docs-complete-report`) then recorded everything
+in this report, fixed stale statements (Worker deploy now done; tests not yet in
+CI; cloud sync exists alongside on-device auto-save), and filed the remaining
+owner actions as GitHub Issues (§11).
+
+## 10. Known limitations
+
+- **CI test workflow not on GitHub yet:** the automation account used to push
+  lacks GitHub *workflow* permission, so `.github/workflows/test.yml` was
+  rejected with `403 Resource not accessible by integration` (retried 25 Dec 2026,
+  same result). Tests pass locally; they just do not run automatically in CI yet.
+  Exact file content and 1-minute fix: §11.1.
+- **Gemini key storage type:** in Cloudflare, `GEMINI_KEY` is currently stored as
+  a plain-text variable, not a Secret, so its value is visible in the dashboard/API
+  to anyone with account access. It should be converted to a Secret (§11.3).
+  (No key value is recorded anywhere in this repo.)
+- **Firestore rules publishing is manual** (Firebase Console) and must be done by
+  the owner after rules changes, including the leaderboard `lb` block (§11.2).
+- **Real-device coverage is limited:** tested in a headless browser/with mocked
+  servers and automated tests, not on many real phones. Online Bomb and the
+  leaderboard still need a two-phone test (§11.4).
+- **Per-device data by design:** quests, calendar and equipped shop item do not
+  sync; shop ownership, coins and progress do.
+- **Leaderboard trust:** scores are client-reported; rules enforce own-row-only
+  and score-only-goes-up, but a determined cheater could still inflate a score.
+- **Guide AI dependency:** unusual Guide questions need the Worker + Gemini;
+  common questions work offline from the in-app knowledge base.
+
+## 11. Remaining tasks / next steps (owner actions)
+
+These are tracked as GitHub Issues so nothing is forgotten. Do them in this order.
+
+### 11.1 Add the CI test workflow file (1 minute) — [Issue #39](https://github.com/muhammadanas702/Number-Quest/issues/39)
+
+GitHub → repo → **Add file → Create new file** → name it
+`.github/workflows/test.yml` → paste exactly this → commit to `main`:
+
+```yaml
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run automated tests
+        run: node tests/run-tests.js
+```
+
+Then check the **Actions** tab: a "Tests" run should appear and pass.
+
+### 11.2 Publish the Firestore rules — [Issue #40](https://github.com/muhammadanas702/Number-Quest/issues/40)
+
+Firebase Console → project `number-quest-f8615` → Firestore Database → Rules →
+paste the current `firestore.rules` from this repo → **Publish**. Needed so the
+weekly leaderboard (`lb` block) and current room/user rules are live.
+
+### 11.3 Convert the Gemini key to a Cloudflare Secret — [Issue #41](https://github.com/muhammadanas702/Number-Quest/issues/41)
+
+Cloudflare dashboard → Workers & Pages → `number-quest-ai` → Settings →
+Variables and Secrets → change `GEMINI_KEY` from plain text to **Secret** type
+(re-enter the same value as a secret, then deploy). Do not paste the key into
+GitHub, chat or this repo.
+
+### 11.4 Two-phone online test — [Issue #42](https://github.com/muhammadanas702/Number-Quest/issues/42)
+
+With a friend on two real phones (verified accounts): create/join an online
+**Bomb** room and finish a game; check the **Weekly Leaderboard** shows both
+players after wins. Note any sync delay, lost taps or wrong scores as a new issue.
+
+### 11.5 Optional / later
+
+- Real-device pass on a low-end Android phone (layout from 320 px wide, game
+  screen without scrolling up to 780 px tall).
+- Consider a headless-browser smoke test in CI once §11.1 is done.
+
+## 12. Future roadmap ideas
+
+In suggested order (from `docs/PROJECT.md` §11):
+
+1. Daily Challenge ranking (separate board next to the weekly leaderboard).
+2. Avatars and more shop items / collectibles.
+3. Sound pack or background music with an on/off switch.
+4. Code Breaker online room mode.
+5. More automated UI tests (headless browser) once CI tests are running.
+
+## 13. Security rules for everyone working on this repo
+
+- Never commit the signing keystore, its passwords, API keys or tokens.
+- A new APK must use the same keystore + package ID to update the old app.
+- The Firebase web config in the app is public by design; never use/commit a
+  service-account key.
+- The Gemini key lives only in Cloudflare, as a Secret (§11.3).
+- Work on a branch, open a pull request, owner merges (`WORKFLOW.md`).
+- Every release: bump version everywhere (§7.2) and add a CHANGELOG entry;
+  keep `docs/PROJECT.md` and this report updated.

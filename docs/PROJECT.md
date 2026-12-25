@@ -1,6 +1,6 @@
 # Number Quest — Project Record
 
-The single place that records what Number Quest is, how it looks, how it is built,
+Companion to [PROJECT_REPORT.md](PROJECT_REPORT.md) (the complete report). This file records what Number Quest is, how it looks, how it is built,
 what has been done, and what is still to do. Keep it updated with every release.
 
 - Repository: `muhammadanas702/Number-Quest`
@@ -96,8 +96,10 @@ Online rooms (2 to 6 players, 5-letter code, verified email needed): **Race**,
   tips, stats and "how many guesses for range N" maths. Off-topic questions are refused.
 - Other questions are sent to a Cloudflare Worker (`server/ai-worker.js`) that checks the
   Firebase login and streams a Gemini answer. 40 questions per player per day.
-- The Gemini key lives only as the Worker secret `GEMINI_KEY`. It is never in the app or
-  in this repo. Setup steps are in `server/README.md`.
+- The Gemini key lives only in Cloudflare as `GEMINI_KEY` (convert it to Secret type;
+  see PROJECT_REPORT.md §11.3). It is never in the app or in this repo.
+  Setup steps are in `server/README.md`. Worker deployed live 25 Dec 2026:
+  https://number-quest-ai.anasali2988.workers.dev/
 - The Worker prompt knows all modes (updated in 2.22), as does the in-app knowledge base.
 
 ## 7. Code map
@@ -113,6 +115,8 @@ README.md                 short intro
 WORKFLOW.md               how we work
 CHANGELOG.md              every release
 docs/PROJECT.md           this file
+docs/PROJECT_REPORT.md    complete project report
+tests/run-tests.js        automated tests (node tests/run-tests.js)
 ```
 
 Main parts inside `index.html`: `MODES`, `cfg()` (per-mode settings), `newGame()`,
@@ -158,7 +162,7 @@ optimal play), Detective clue generator, Code Breaker scorer.
 | 2.19 | Bomb online, small-screen polish |
 | 2.20 | Weekly event, streak calendar |
 | 2.21 | Code Breaker mode, Daily Spin |
-| 2.22 | First-time tutorial, achievements for the new modes, Guide Worker prompt updated, automated tests in CI |
+| 2.22 | First-time tutorial, achievements for the new modes, Guide Worker prompt updated and deployed, automated tests added (CI workflow file pending owner add) |
 
 Full detail is in `CHANGELOG.md`.
 
@@ -167,8 +171,11 @@ Full detail is in `CHANGELOG.md`.
 Owner actions
 - [ ] Publish the latest `firestore.rules` in the Firebase Console (needed for the
       weekly leaderboard).
-- [ ] Deploy the current `server/ai-worker.js` on Cloudflare (Cloudflare sign-in was not
-      working; the app works without it, only AI answers for unusual questions are missing).
+- [x] Deploy the current `server/ai-worker.js` on Cloudflare — done 25 Dec 2026,
+      live at https://number-quest-ai.anasali2988.workers.dev/ (verified).
+- [ ] Add `.github/workflows/test.yml` on GitHub (exact content in
+      PROJECT_REPORT.md §11.1) so the 9 automated tests run in CI.
+- [ ] Convert `GEMINI_KEY` in Cloudflare from plain-text variable to Secret type.
 - [ ] Test online Bomb and the leaderboard with a friend on two real phones.
 - [ ] Optional: rewrite old commits that still show "Claude" as author (PR 24 to 26).
       Risky on `main`; only with a safe method.
@@ -181,7 +188,9 @@ Ideas, in the order we suggest
 5. Real-device testing pass on low-end Android phones.
 
 Done in 2.22: first-time "How to play" tutorial, Worker prompt updated with the
-newer modes, achievements for the new modes, automated tests in CI.
+newer modes and deployed live, achievements for the new modes, automated tests
+(9 passing locally; CI workflow file still to be added by owner). Full record:
+docs/PROJECT_REPORT.md. Remaining owner actions are tracked as GitHub Issues.
 
 ## 12. Known limits
 
@@ -189,4 +198,4 @@ newer modes, achievements for the new modes, automated tests in CI.
 - Quests, calendar and equipped theme are stored per device, not in the cloud.
 - The leaderboard is client-reported (score only goes up, own row only), so a determined
   cheater could still inflate a score.
-- The AI part of the Guide needs the Worker deployed.
+- The AI part of the Guide needs the Worker deployed (it is, since 25 Dec 2026).

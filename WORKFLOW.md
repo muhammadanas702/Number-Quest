@@ -6,8 +6,8 @@ anywhere before it is on GitHub.
 ## The rule
 
 1. **Code first goes to GitHub** — every improvement, fix or new feature
-   is committed to `muhammadanas702/Number-Quest` on the `main` branch
-   first.
+   goes to `muhammadanas702/Number-Quest` on a branch, as a pull request,
+   and the owner merges it into `main`.
 2. **Version control lives on GitHub** — history, versions and releases
    are tracked there, not in chat or in local files alone.
 3. **Deploy only from GitHub code** — the web version, the APK, or
@@ -27,7 +27,9 @@ anywhere before it is on GitHub.
 ## Release checklist
 
 1. Make the change and test it.
-2. Push it to GitHub `main`.
+2. Push a branch, open a pull request, owner merges to `main`.
+   Record what was done and how in `docs/PROJECT_REPORT.md` /
+   `docs/PROJECT.md` and `CHANGELOG.md`; file remaining work as GitHub Issues.
 3. Tag the release (`vX.Y.Z`).
 4. Build the APK **from the tagged GitHub code**, signed with the same
    retained keystore (`ai.muse.numberquest.twa`) so it updates over the
