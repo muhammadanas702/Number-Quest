@@ -152,6 +152,9 @@ body.th-midnight .title span{color:#c7d2fe!important;-webkit-text-stroke:0!impor
 .ev-banner{margin:-2px 0 8px;padding:7px 10px;border-radius:12px;background:linear-gradient(90deg,#fde68a,#fbbf24);color:#5a3200;font-size:12.5px;font-weight:700}.ev-banner b{font-weight:900;text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
 .wk-cal{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}.wk-cal small{flex:1;font-weight:700;color:var(--muted);font-size:12px;text-align:right}
 .wd-row{display:flex;gap:5px}.wd{width:24px;height:24px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--muted)}.wd.on{background:#22c55e;color:#fff}.wd.now{outline:2px solid #f59e0b;outline-offset:1px}.wd i{font-style:normal}
+.m-code{--c:#a3e635;--d2:#4d7c0f;--d:#365314}.modes .mode-card.m-code{grid-column:1/-1;min-height:74px!important}
+.spin-btn{width:100%;margin:0 0 8px;border:0;border-radius:12px;padding:9px;font:800 13px var(--font-body);background:linear-gradient(180deg,#a78bfa,#7c3aed);color:#fff;box-shadow:0 3px 0 #5b21b6}
+.spin-num{font:900 64px var(--font-num);text-align:center;margin:10px 0;color:#d97706}
 @keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
@@ -518,7 +521,7 @@ body.chatting{padding-bottom:0}body.chatting .bottom-nav,body.chatting .hud{disp
     <div class="title" aria-label="Number Quest"><span>NUMBER</span><em>QUEST</em></div>
     <button class="play-big" id="playBig"><b><svg class="icn icn-lg" aria-hidden="true"><use href="#i-play"/></svg>PLAY</b><small id="playSub">Level 1 · World 1</small><i id="campFill"></i></button>
     <div class="daily"><svg class="art " width="48" height="48" aria-hidden="true"><use href="#a-gift"/></svg><div><b>Daily Challenge</b><p id="dailyText"></p></div><button id="dailyBtn">GO</button></div>
-    <div class="modes"><button class="mode-card m-classic" data-goto="game" data-mode="classic"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-target"/></svg><h3>Classic</h3></button><button class="mode-card m-timed" data-goto="game" data-mode="timed"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-clock"/></svg><h3>Rush</h3></button><button class="mode-card m-duel" data-goto="game" data-mode="duel"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-bot"/></svg><h3>AI Duel</h3></button><button class="mode-card m-zen" data-goto="game" data-mode="zen"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-leaf"/></svg><h3>Zen</h3></button><button class="mode-card m-reverse" data-goto="game" data-mode="reverse"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-swap"/></svg><h3>Reverse</h3></button><button class="mode-card m-survival" data-goto="game" data-mode="survival"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-heart"/></svg><h3>Survival</h3></button><button class="mode-card m-hotcold" data-goto="game" data-mode="hotcold"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-flame"/></svg><h3>Hot &amp; Cold</h3></button><button class="mode-card m-detective" data-goto="game" data-mode="detective"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-eye"/></svg><h3>Detective</h3></button><button class="mode-card m-bomb" data-goto="game" data-mode="bomb"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-zap"/></svg><h3>Bomb</h3></button></div>
+    <div class="modes"><button class="mode-card m-classic" data-goto="game" data-mode="classic"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-target"/></svg><h3>Classic</h3></button><button class="mode-card m-timed" data-goto="game" data-mode="timed"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-clock"/></svg><h3>Rush</h3></button><button class="mode-card m-duel" data-goto="game" data-mode="duel"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-bot"/></svg><h3>AI Duel</h3></button><button class="mode-card m-zen" data-goto="game" data-mode="zen"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-leaf"/></svg><h3>Zen</h3></button><button class="mode-card m-reverse" data-goto="game" data-mode="reverse"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-swap"/></svg><h3>Reverse</h3></button><button class="mode-card m-survival" data-goto="game" data-mode="survival"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-heart"/></svg><h3>Survival</h3></button><button class="mode-card m-hotcold" data-goto="game" data-mode="hotcold"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-flame"/></svg><h3>Hot &amp; Cold</h3></button><button class="mode-card m-detective" data-goto="game" data-mode="detective"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-eye"/></svg><h3>Detective</h3></button><button class="mode-card m-bomb" data-goto="game" data-mode="bomb"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-zap"/></svg><h3>Bomb</h3></button><button class="mode-card m-code" data-goto="game" data-mode="code"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-lock"/></svg><h3>Code Breaker</h3></button></div>
     <button class="online-card" id="onlineBtn"><svg class="art" width="46" height="46" aria-hidden="true"><use href="#a-online"/></svg><span><b>Play Online</b><small>Play with up to 6 friends</small></span><i>›</i></button>
     <button class="online-card guide-card" id="guideHome"><svg class="art" width="46" height="46" aria-hidden="true"><use href="#a-bot"/></svg><span><b>Ask the Guide</b><small>Tips and how to play, instant answers</small></span><i>›</i></button>
     <button class="online-card lb-card" id="lbHome"><svg class="art" width="46" height="46" aria-hidden="true"><use href="#a-trophy"/></svg><span><b>Weekly Leaderboard</b><small>Top players this week</small></span><i>›</i></button>
@@ -696,6 +699,12 @@ body.chatting{padding-bottom:0}body.chatting .bottom-nav,body.chatting .hud{disp
   <div class="shop-list" id="shopList"></div>
   <button class="btn btn-outline" id="shopClose">Close</button>
 </div></div>
+<div class="overlay" id="spinOverlay"><div class="sheet">
+  <h2>Daily Spin</h2><p class="sub" id="spinMsg"></p>
+  <div class="spin-num" id="spinNum">?</div>
+  <button class="btn btn-amber" id="spinGo">Spin</button>
+  <button class="btn btn-outline" id="spinClose">Close</button>
+</div></div>
 <div class="overlay" id="pauseOverlay"><div class="sheet">
   <div class="sheet-badge"><svg class="icn icn-xl" aria-hidden="true"><use href="#i-pause"/></svg></div><h2>Paused</h2><p class="sub">Take a breath — the number isn't going anywhere.</p>
   <button class="btn btn-teal" id="resumeBtn"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-play"/></svg> Resume</button>
@@ -727,6 +736,7 @@ body.chatting{padding-bottom:0}body.chatting .bottom-nav,body.chatting .hud{disp
       <button class="chip-sel m-hotcold" data-mode="hotcold"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-flame"/></svg>Hot &amp; Cold</button>
       <button class="chip-sel m-detective" data-mode="detective"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-eye"/></svg>Detective</button>
       <button class="chip-sel m-bomb" data-mode="bomb"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-zap"/></svg>Bomb</button>
+      <button class="chip-sel m-code" data-mode="code"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-lock"/></svg>Code</button>
     </div>
     <div class="game-top" id="diffChips">
       <button class="chip-sel active" data-diff="easy"><b>Easy</b><small>1–50</small></button>
@@ -782,7 +792,7 @@ var DIFFS={
   hard:{min:1,max:500,tries:10,label:"1 to 500",base:320,coins:60,xp:55},
   expert:{min:1,max:1000,tries:10,label:"1 to 1000",base:500,coins:100,xp:85}
 };
-var MODES={classic:{name:"Classic"},timed:{name:"Timed Rush"},zen:{name:"Zen Mode"},duel:{name:"AI Duel"},reverse:{name:"Reverse"},survival:{name:"Survival"},hotcold:{name:"Hot & Cold"},detective:{name:"Detective"},bomb:{name:"Bomb"},daily:{name:"Daily Challenge"},campaign:{name:"Campaign"}};
+var MODES={classic:{name:"Classic"},timed:{name:"Timed Rush"},zen:{name:"Zen Mode"},duel:{name:"AI Duel"},reverse:{name:"Reverse"},survival:{name:"Survival"},hotcold:{name:"Hot & Cold"},detective:{name:"Detective"},bomb:{name:"Bomb"},code:{name:"Code Breaker"},daily:{name:"Daily Challenge"},campaign:{name:"Campaign"}};
 var RANKS=[{min:1,name:"Novice"},{min:3,name:"Explorer"},{min:5,name:"Hunter"},{min:8,name:"Strategist"},{min:12,name:"Mastermind"},{min:18,name:"Legend"}];
 function rankFor(level){ var r=RANKS[0]; for(var i=0;i<RANKS.length;i++) if(level>=RANKS[i].min) r=RANKS[i]; return r; }
 function nextRank(level){ for(var i=0;i<RANKS.length;i++) if(level<RANKS[i].min) return RANKS[i]; return null; }
@@ -826,7 +836,7 @@ function applySave(data){
   player={coins:num(p.coins,0),xp:num(p.xp,0),level:num(p.level,1),score:num(p.score,0),played:num(p.played,0),won:num(p.won,0),revWins:num(p.revWins,0),streak:num(p.streak,0),bestStreak:num(p.bestStreak,0),fastest:(p.fastest==null?null:num(p.fastest,1)),totalWinGuesses:num(p.totalWinGuesses,0),expertWin:!!p.expertWin,timedWin:!!p.timedWin,duelWin:!!p.duelWin,reverseWin:!!p.reverseWin,perfectWin:!!p.perfectWin,bestSurvival:num(p.bestSurvival,0),unlocked:(p.unlocked&&typeof p.unlocked==="object")?p.unlocked:{}};
   var st=data.settings; if(st)settings={sound:st.sound!==false,vibrate:st.vibrate!==false,anim:st.anim!==false,confetti:st.confetti!==false,coach:st.coach!==false};
   var c=data.campaign; if(c){var stars={};for(var i=1;i<=20;i++){var v=c.stars&&Math.floor(+c.stars[i]);if(v>=1)stars[i]=Math.min(3,v);}campaign={unlocked:Math.min(20,num(c.unlocked,1)),stars:stars,level:(campaign&&campaign.level)||null};}
-  var OKM=["Classic","Timed Rush","Zen Mode","AI Duel","Daily Challenge","Campaign","Reverse","Survival","Hot & Cold","Detective","Bomb"],OKD=["easy","medium","hard","expert","daily","run"];
+  var OKM=["Classic","Timed Rush","Zen Mode","AI Duel","Daily Challenge","Campaign","Reverse","Survival","Hot & Cold","Detective","Bomb","Code Breaker"],OKD=["easy","medium","hard","expert","daily","run"];
   scores=Array.isArray(data.scores)?data.scores.filter(function(x){return x&&typeof x.pts==="number"&&isFinite(x.pts)&&OKM.indexOf(x.mode)!==-1&&(OKD.indexOf(x.diff)!==-1||/^Level \d{1,2}$/.test(x.diff));}).map(function(x){return {mode:x.mode,diff:x.diff,guesses:num(x.guesses,0),pts:x.pts};}):[];
   var m=data.meta||{}; meta=newMeta(); if(typeof m.dailyDate==="string")meta.dailyDate=m.dailyDate; if(typeof m.rewardDate==="string")meta.rewardDate=m.rewardDate; meta.rewardDay=Math.min(7,num(m.rewardDay,0)); [1,2,3].forEach(function(w){if(m.chests&&m.chests[w])meta.chests[w]=true;}); meta.epoch=num(m.epoch,0);
 }
@@ -890,6 +900,7 @@ function cfg(){
   if(G.mode==="campaign"&&campaign.level){var c=levelConfig(campaign.level);return {min:c.min,max:c.max,tries:c.tries,label:"1 to "+c.max,base:80+campaign.level*25,coins:15+campaign.level*4,xp:15+campaign.level*3};}
   if(G.daily){return {min:1,max:200,tries:8,label:"1 to 200",base:260,coins:80,xp:60};}
   if(G.mode==="survival"){var r=G.survRound;var max=Math.min(1000,50+r*40);return {min:1,max:max,tries:need(max)+(r<4?1:0),label:"1 to "+max,base:90+r*25,coins:18+r*4,xp:18+r*3};}
+  if(G.mode==="code")return {min:1023,max:9876,tries:10,label:"4-digit code",base:200,coins:60,xp:45};
   if(G.mode==="detective")return {min:10,max:99,tries:3,label:"10 to 99",base:220,coins:60,xp:45};
   var d=DIFFS[G.diff];
   if(G.mode==="hotcold")return {min:d.min,max:d.max,tries:Math.round(need(d.max-d.min+1)*1.9)+2,label:d.label,base:d.base+80,coins:d.coins+15,xp:d.xp+15};
@@ -899,7 +910,7 @@ function cfg(){
   if(G.mode==="reverse")return {min:d.min,max:d.max,tries:999,label:d.label,base:d.base,coins:d.coins,xp:d.xp};
   return d;
 }
-function optimalSteps(){var d=cfg();return need(d.max-d.min+1);}
+function optimalSteps(){var d=cfg();if(G.mode==="code")return 6;return need(d.max-d.min+1);}
 function coachSuggestion(){ if(G.mode==="bomb")return G.low+bombTab().K[bombN()]-1; return Math.floor((G.low+G.high)/2); }
 function updateCoach(){
   var box=$("coachBox");
@@ -916,12 +927,13 @@ function newGame(){
   if(G.daily&&meta.dailyDate===today())G.daily=false;
   G.lastMode=G.mode; G.won=false; G.used={};
   document.querySelectorAll("#modeChips .chip-sel").forEach(function(b){b.classList.toggle("active",!G.daily&&b.getAttribute("data-mode")===G.mode)});
-  $("diffChips").style.display=(G.daily||G.mode==="campaign"||G.mode==="survival"||G.mode==="detective")?"none":"flex";
+  $("diffChips").style.display=(G.daily||G.mode==="campaign"||G.mode==="survival"||G.mode==="detective"||G.mode==="code")?"none":"flex";
   var d=cfg(); stopTimer();
   G.secret=Math.floor(Math.random()*(d.max-d.min+1))+d.min; G.rmin=d.min; G.rmax=d.max;
   G.triesTotal=d.tries; G.triesLeft=d.tries; G.guesses=[]; G.input=""; G.over=false; G.paused=false; G.low=d.min; G.high=d.max; G.timeLeft=60; G.aiLow=d.min; G.aiHigh=d.max; G.aiGuesses=0;
   G.revPhase="set"; G.revCount=0;
-  document.body.classList.toggle("nodir",G.mode==="hotcold"||G.mode==="detective");document.body.classList.toggle("nometer",G.mode==="detective"||G.mode==="bomb");
+  document.body.classList.toggle("nodir",G.mode==="hotcold"||G.mode==="detective"||G.mode==="code");document.body.classList.toggle("nometer",G.mode==="detective"||G.mode==="bomb"||G.mode==="code");
+  if(G.mode==="code")G.secret=cbSecret();
   G.clues=null;if(G.mode==="detective"){var dg=genDetective();G.secret=dg.secret;G.clues=dg.clues;}
   renderClues();
   if(G.mode==="survival"&&!G.survActive){ G.survActive=true; G.survRound=1; G.survLives=3; G.survScore=0; G.survCoins=0; G.survXp=0; d=cfg(); G.secret=Math.floor(Math.random()*(d.max-d.min+1))+d.min; G.rmin=d.min; G.rmax=d.max; G.triesTotal=d.tries; G.triesLeft=d.tries; G.low=d.min; G.high=d.max; }
@@ -929,13 +941,14 @@ function newGame(){
   $("survivalBar").className="survival-bar"+(G.mode==="survival"?" show":"");
   if(G.mode==="survival") updateSurvivalBar();
   $("reverseControls").className="reverse-controls"; $("reverseHint").style.display="none";
-  $("powersRow").style.display=(G.mode==="reverse"||G.mode==="hotcold"||G.mode==="detective"||G.mode==="bomb")?"none":"grid";
+  $("powersRow").style.display=(G.mode==="reverse"||G.mode==="hotcold"||G.mode==="detective"||G.mode==="bomb"||G.mode==="code")?"none":"grid";
   $("orbText").textContent="?"; $("orb").style.background=""; $("orb").className="orb"+(settings.anim?" pulse":"");
-  var titles={classic:"I'm thinking of a number…",timed:"I'm thinking of a number…",zen:"I'm thinking of a number…",duel:"Race the AI! Same secret number.",reverse:"Your turn — pick a secret number",survival:"Survival — Round "+G.survRound,hotcold:"Hot & Cold: no hints, only temperature",detective:"Detective: use the clues",bomb:"Do not pick the bomb!"};
+  var titles={classic:"I'm thinking of a number…",timed:"I'm thinking of a number…",zen:"I'm thinking of a number…",duel:"Race the AI! Same secret number.",reverse:"Your turn — pick a secret number",survival:"Survival — Round "+G.survRound,hotcold:"Hot & Cold: no hints, only temperature",detective:"Detective: use the clues",bomb:"Do not pick the bomb!",code:"Crack the 4-digit code"};
   $("heroTitle").textContent=G.mode==="campaign"?("Level "+campaign.level+" — find the number!"):(titles[G.mode]||titles.classic);
   $("heroSub").textContent=G.mode==="reverse"?"Type your secret below and lock it in. Then answer Higher / Lower honestly while the AI hunts.":G.mode==="survival"?("Clear the round to advance. You have "+G.survLives+" lives for the whole run."):G.mode==="zen"?"Unlimited tries — relax and practice.":(G.mode==="timed"?"60 seconds! Guess fast for bonus coins.":"Use hints & power-ups to find it fast.");
   $("rangeLabel").textContent=d.label;
   if(G.mode==="hotcold")$("heroSub").textContent="No higher or lower. You only learn how hot or cold you are, and whether you got warmer.";
+  if(G.mode==="code")$("heroSub").textContent="A secret code of 4 different digits. After each guess you get bulls and cows. You have 10 tries.";
   if(G.mode==="detective")$("heroSub").textContent="Find the number that fits every clue. You have 3 tries. A guess that breaks a clue costs nothing.";
   if(G.mode==="bomb"){$("heroSub").textContent="A bomb hides in the range. You and the AI take turns picking a number. Whoever picks the bomb loses.";$("fbMain").textContent="Pick a safe number";$("fbSub").textContent="Pick between "+G.low+" and "+G.high+".";}
   $("modeLabel").textContent=(MODES[G.mode]?MODES[G.mode].name:G.mode)+(G.mode==="campaign"?" "+campaign.level:"")+(G.mode==="survival"?" R"+G.survRound:"");
@@ -944,6 +957,7 @@ function newGame(){
   $("timerBar").className="timerbar"+(G.mode==="timed"?" show":""); $("timerText").className="timer-text"+(G.mode==="timed"?" show":""); $("timerNum").textContent="60s"; $("timerFill").style.width="100%";
   if(G.mode==="reverse"){ $("fbMain").textContent="Pick your secret number"; $("fbSub").textContent="Range "+d.label+". Lock it in — the AI will try to find it with binary search."; $("guessBtn").textContent="Lock Number →"; }
   else if(G.mode==="bomb"){ $("fbMain").textContent="Pick a safe number"; $("fbSub").textContent="Pick between "+G.low+" and "+G.high+". Do not pick the bomb!"; $("guessBtn").textContent="Pick →"; }
+  else if(G.mode==="code"){ $("fbMain").textContent="Guess the 4-digit code"; $("fbSub").textContent="All 4 digits are different. Bulls = right digit, right place. Cows = right digit, wrong place."; $("guessBtn").textContent="Guess →"; }
   else if(G.mode==="detective"){ $("fbMain").textContent="Read the clues"; $("fbSub").textContent="Range "+d.label+" • 3 tries. Breaking a clue is free."; $("guessBtn").textContent="Guess →"; }
   else if(G.mode==="hotcold"){ $("fbMain").textContent="Make your first guess"; $("fbSub").textContent=d.tries+" tries. You will only see hot or cold."; $("guessBtn").textContent="Guess →"; }
   else { $("fbMain").textContent="Make your first guess"; $("fbSub").textContent="Range "+d.label+" • "+(d.tries>=999?"Unlimited tries":d.tries+" tries")+". Closer = hotter."; $("guessBtn").textContent="Guess →"; }
@@ -962,6 +976,7 @@ function proxOf(g){var d=cfg();var dist=Math.abs(g-G.secret);var range=d.max-d.m
 function tempText(dist,range){var r=dist/range;if(r<.03)return "Burning hot — almost there";if(r<.08)return "Very hot — super close";if(r<.16)return "Warm — getting closer";if(r<.32)return "Cool — still a way to go";return "Ice cold — far away";}
 function renderHistory(){$("historyEmpty").style.display="none";$("chips").innerHTML=G.guesses.map(function(g){var cls,a;
   if(G.mode==="hotcold"){var t=hcTemp(g);cls=g===G.secret?"correct":(t==="Cool"||t==="Ice cold")?"low":"high";a=g===G.secret?"✓":t.toLowerCase().replace("burning ","").replace("very ","").replace("ice ","");}
+  else if(G.mode==="code"){var sc=cbScore(g);cls=g===G.secret?"correct":"";a=g===G.secret?"✓":sc[0]+"B "+sc[1]+"C";}
   else if(G.mode==="detective"){cls=g===G.secret?"correct":"";a=g===G.secret?"✓":"✗";}
   else if(G.mode==="bomb"&&g===G.secret){cls="high";a="boom";}
   else{cls=g===G.secret?"correct":(g>G.secret?"high":"low");a=g===G.secret?"✓":(g>G.secret?"↓ high":"↑ low");}
@@ -973,7 +988,7 @@ var QPOOL=[
  {id:"play3",t:"Play 3 games",n:3,r:30,f:function(e){return 1;}},
  {id:"fast",t:"Win in 5 guesses or fewer",n:1,r:50,f:function(e){return e.won&&e.used<=5?1:0;}},
  {id:"hard",t:"Win a Hard or Expert game",n:1,r:60,f:function(e){return e.won&&(e.diff==="hard"||e.diff==="expert")?1:0;}},
- {id:"twist",t:"Win a Hot & Cold, Detective or Bomb game",n:1,r:70,f:function(e){return e.won&&(e.mode==="hotcold"||e.mode==="detective"||e.mode==="bomb")?1:0;}},
+ {id:"twist",t:"Win a Hot & Cold, Detective, Bomb or Code game",n:1,r:70,f:function(e){return e.won&&(e.mode==="hotcold"||e.mode==="detective"||e.mode==="bomb"||e.mode==="code")?1:0;}},
  {id:"modes",t:"Win in 2 different modes",n:2,r:60,f:function(e,q){if(!e.won)return 0;q.m=q.m||[];if(q.m.indexOf(e.mode)<0){q.m.push(e.mode);return 1;}return 0;}}
 ];
 var QKEY="nq_quests",QS=null;
@@ -988,11 +1003,25 @@ function questEvent(e){try{questLoad();QS.list.forEach(function(q){var d=qDef(q.
 function questClaim(i){questLoad();var q=QS.list[i],d=qDef(q.id);if(q.c||q.p<d.n)return;q.c=true;player.coins+=d.r;questSave();updateHUD();persist();renderQuests();beep(880,.12,"triangle");buzz(60);toast("+"+d.r+" coins");}
 function renderQuests(){var b=$("questCard");if(!b)return;questLoad();var left=QS.list.filter(function(q){return !q.c;}).length;
   var em=MODES[evMode()].name,ds=dayStreak();
-  b.innerHTML='<div class="ev-banner"><b>Weekly event</b> Win in '+em+' for double coins</div><h4>Daily Quests <small>'+(left?left+" left today":"All done today")+'</small></h4>'+QS.list.map(function(q,i){var d=qDef(q.id),ok=q.p>=d.n;
+  b.innerHTML='<div class="ev-banner"><b>Weekly event</b> Win in '+em+' for double coins</div><button class="spin-btn" id="spinOpen"'+'>'+(spinReady()?"Daily Spin: free coins ready":"Daily Spin used. Back tomorrow")+'</button><h4>Daily Quests <small>'+(left?left+" left today":"All done today")+'</small></h4>'+QS.list.map(function(q,i){var d=qDef(q.id),ok=q.p>=d.n;
    return '<div class="q-row"><div class="q-info"><b>'+d.t+'</b><div class="q-bar"><i style="width:'+Math.round(q.p/d.n*100)+'%"></i></div></div><button class="q-btn'+(q.c?' done':'')+'" data-q="'+i+'"'+(ok&&!q.c?'':' disabled')+'>'+(q.c?'Claimed':ok?'Claim +'+d.r:q.p+'/'+d.n)+'</button></div>';}).join("")+'<div class="wk-cal"><div class="wd-row">'+weekRow()+'</div><small>'+(ds?ds+(ds===1?" day":" days")+" in a row":"Win a game today to start a streak")+'</small></div>';}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".q-btn");if(t&&t.dataset.q!==undefined)questClaim(+t.dataset.q);});
+/* ===== Part 23: Code Breaker and Daily Spin ===== */
+function cbValid(n){var s=String(n);return s.length===4&&new Set(s.split("")).size===4;}
+function cbSecret(){var a="0123456789".split(""),s="",i,k;for(i=0;i<4;i++){k=Math.floor(Math.random()*a.length);if(i===0&&a[k]==="0"){i--;continue;}s+=a.splice(k,1)[0];}return parseInt(s,10);}
+function cbScore(g){var a=String(g),b=String(G.secret),bu=0,co=0,i;for(i=0;i<4;i++){if(a[i]===b[i])bu++;else if(b.indexOf(a[i])>=0)co++;}return [bu,co];}
+function cbFeedback(val){var sc=cbScore(val);$("fbMain").textContent=sc[0]+(sc[0]===1?" bull":" bulls")+", "+sc[1]+(sc[1]===1?" cow":" cows");$("fbMain").className="fb-main "+(sc[0]>=3?"hot":sc[0]+sc[1]>=2?"warm":"cold");
+  $("fbSub").textContent=(sc[0]+sc[1]===0?"None of these digits are in the code. ":"")+G.triesLeft+" tries left";$("orb").style.background="hsl("+Math.round(210-(sc[0]*45+sc[1]*15))+",85%,52%)";shakeOrb();beep(300+sc[0]*120+sc[1]*40,.12);buzz(40);}
+var SPIN=[[10,30],[20,30],[30,20],[50,12],[100,6],[250,2]];
+function spinReady(){try{return localStorage.getItem("nq_spin")!==today();}catch(e){return true;}}
+function spinPick(){var r=Math.random()*100,i,acc=0;for(i=0;i<SPIN.length;i++){acc+=SPIN[i][1];if(r<acc)return SPIN[i][0];}return 10;}
+function spinOpen(){var o=$("spinOverlay"),n=$("spinNum"),b=$("spinGo");o.classList.add("show");n.textContent="?";b.disabled=!spinReady();b.textContent=spinReady()?"Spin":"Come back tomorrow";$("spinMsg").textContent=spinReady()?"One free spin every day.":"You already spun today.";}
+function spinGo(){if(!spinReady())return;var prize=spinPick(),n=$("spinNum"),b=$("spinGo"),t=0,iv;b.disabled=true;try{localStorage.setItem("nq_spin",today());}catch(e){}
+  iv=setInterval(function(){n.textContent=SPIN[Math.floor(Math.random()*SPIN.length)][0];beep(500+(t%5)*60,.05);if(++t>=(settings.anim?14:1)){clearInterval(iv);n.textContent=prize;player.coins+=prize;updateHUD();persist();$("spinMsg").textContent="+"+prize+" coins!";b.textContent="Come back tomorrow";winJingle();if(settings.confetti&&settings.anim&&prize>=50)launchConfetti();renderQuests();}},90);}
+$("spinGo").addEventListener("click",spinGo);$("spinClose").addEventListener("click",function(){$("spinOverlay").classList.remove("show");});
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#spinOpen"))spinOpen();});
 /* ===== Part 22: weekly event and streak calendar ===== */
-var EVM=["hotcold","detective","bomb","timed","duel","classic"];
+var EVM=["hotcold","detective","bomb","code","timed","duel","classic"];
 function evMode(){var k=weekKey().split("-"),d=Date.UTC(+k[0],+k[1]-1,+k[2])/864e5;return EVM[Math.floor(d/7)%EVM.length];}
 function dayLoad(){var s={};try{s=JSON.parse(localStorage.getItem("nq_days"))||{};}catch(e){}return s;}
 function dayMark(){var s=dayLoad(),t=today(),k,keep={};s[t]=(s[t]||0)+1;for(k=0;k<60;k++){var key=today(k);if(s[key])keep[key]=s[key];}try{localStorage.setItem("nq_days",JSON.stringify(keep));}catch(e){}}
@@ -1200,13 +1229,15 @@ function doGuess(){
   if(G.mode==="bomb"&&(val<G.low||val>G.high)){$("fbMain").textContent="Not safe to pick";$("fbMain").className="fb-main warm";$("fbSub").textContent="The bomb is somewhere in "+G.low+" to "+G.high+". Pick inside it.";shakeOrb();beep(180,.15,"sawtooth");buzz(80);return;}
   if(G.guesses.indexOf(val)!==-1){$("fbMain").textContent="Already tried "+val;$("fbSub").textContent="Save your tries — pick a new number.";beep(220,.1);return;}
   if(G.mode==="detective"&&G.clues){for(var ci=0;ci<G.clues.length;ci++){if(!G.clues[ci].f(val)){$("fbMain").textContent="That breaks clue "+(ci+1);$("fbMain").className="fb-main warm";$("fbSub").textContent=G.clues[ci].t+". Pick a number that fits every clue.";shakeOrb();beep(220,.1);return;}}}
+  if(G.mode==="code"&&!cbValid(val)){$("fbMain").textContent="Use 4 different digits";$("fbMain").className="fb-main warm";$("fbSub").textContent="No digit can repeat. For example 4271 is fine, 4221 is not.";shakeOrb();beep(220,.1);return;}
   if(G.daily){meta.dailyDate=today();persist();}
   G.guesses.push(val); if(G.triesTotal<999)G.triesLeft--; var p=proxOf(val); $("meterFill").style.width=Math.round(p.pct*100)+"%";
   if(val<G.secret)G.low=Math.max(G.low,val+1); if(val>G.secret)G.high=Math.min(G.high,val-1);
   updateRange(); renderHearts(); renderHistory(); setInput(""); updateCoach();
   if(val===G.secret){if(G.mode==="bomb")loseGame("BOOM! You picked the bomb");else winGame();return;}
   if(G.mode==="bomb"){bombAfter(val);return;}
-  if(G.mode==="hotcold")hcFeedback(val,p,d);
+  if(G.mode==="code")cbFeedback(val);
+  else if(G.mode==="hotcold")hcFeedback(val,p,d);
   else if(G.mode==="detective")dtFeedback();
   else{
   var high=val>G.secret; $("fbMain").textContent=high?"↓ Too high — try lower":"↑ Too low — try higher"; $("fbMain").className="fb-main "+(p.pct>.82?"hot":p.pct>.55?"warm":"cold");
@@ -1932,6 +1963,8 @@ var GKB=[
  {k:["update","version","new version"],a:"The app checks for updates by itself and shows an Update popup when a new version is ready.",u:"App khud updates check karti hai aur naya version aane par Update popup dikhati hai."},
  {k:["hot and cold","hot & cold","hot cold","warmer","colder","garam","thanda"],a:"Hot & Cold: no higher or lower hints. You only see how hot or cold your guess is, and whether it is warmer or colder than your last one. Guess far apart first, then close in.",u:"Hot & Cold mein higher/lower nahi milta. Sirf garam ya thanda milta hai aur ye ke pichle guess se garam hua ya thanda. Pehle door door guess karo, phir qareeb aao."},
  {k:["detective","clue","suraagh"],a:"Detective: find a number from 10 to 99 that fits every clue. You get 3 tries. A guess that breaks a clue shows which one and costs no try. Start with the clue that removes the most numbers.",u:"Detective mein 10 se 99 ka number dhoondna hai jo har clue par poora utre. 3 tries hain. Clue todne wala guess try nahi khata."},
+ {k:["code breaker","bulls","cows","bull and cow","4 digit","mastermind"],a:"Code Breaker: crack a secret code of 4 different digits in 10 tries. Bulls are right digits in the right place, cows are right digits in the wrong place. Use each answer to rule digits in or out.",u:"Code Breaker mein 4 alag digits ka secret code 10 tries mein todna hai. Bull yaani sahi digit sahi jagah, cow yaani sahi digit ghalat jagah. Har jawab se digits nikalte jao."},
+ {k:["spin","lucky","free coins"],a:"Daily Spin: one free spin every day on Home, in the Daily Quests card. It gives 10 to 250 coins.",u:"Daily Spin: Home par Daily Quests card mein roz ek free spin milta hai. 10 se 250 coins tak."},
  {k:["bomb","boom","bam"],a:"Bomb: a bomb hides in the range. You and the AI take turns picking safe numbers, and every safe pick shrinks the range. Whoever picks the bomb loses. The coach shows the best pick.",u:"Bomb mein range ke andar bomb chhupa hai. Aap aur AI bari bari safe number chunte ho, jo bomb chune wo haar jata hai. Coach behtareen pick batata hai."},
  {k:["mode","modes","game type"],a:"Modes: Classic, Timed Rush (60 seconds), Zen (practice), AI Duel (race the AI), Reverse (the AI hunts your number), Survival (3 lives), Hot & Cold (no higher/lower), Detective (clues), Bomb (do not pick the bomb), Daily Challenge (1-200, 8 tries) and Campaign (20 levels). Ask about any of them.",u:"Modes: Classic, Timed Rush (60 second), Zen (practice), AI Duel (AI se race), Reverse (AI aapka number dhoondta hai), Survival (3 lives), Hot & Cold, Detective, Bomb, Daily Challenge (1-200, 8 tries) aur Campaign (20 levels). Kisi ke baare mein poochho."},
  {f:"tip",k:["tip","tips","advice","trick","tricks","help me win","how to win","kaise jeet","jeetne","jeetna","salah"]},

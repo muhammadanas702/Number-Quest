@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.21.0 — Code Breaker and Daily Spin
+- New mode Code Breaker (Bulls and Cows): crack a secret code of 4 different digits in 10 tries. Bulls are right digit in the right place, cows are right digit in the wrong place.
+- Daily Spin: one free spin every day (10 to 250 coins), inside the Daily Quests card.
+- Code Breaker joins the weekly double-coins rotation and the twist-mode quest.
+
 ## 2.20.0 — weekly event and streak calendar
 - Each week one mode gives double coins (it changes every Monday). The banner on Home shows which one.
 - The Daily Quests card now has a 7-day calendar of the days you won, with a days-in-a-row count.
