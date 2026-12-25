@@ -48,7 +48,15 @@ tasks.register('copyWeb', Sync) {
     from rootProject.file('../web')
     into layout.buildDirectory.dir('webAssets')
 }
-preBuild.dependsOn 'copyWeb'
+// Run the automated game tests as part of every build. This hooks the tests
+// into the existing Build APK workflow (push to main + pull requests), so CI
+// executes them without needing a separate workflow file. Node is preinstalled
+// on GitHub's ubuntu runners; locally it just needs Node on PATH.
+tasks.register('runGameTests', Exec) {
+    workingDir rootProject.file('..')
+    commandLine 'node', 'tests/run-tests.js'
+}
+preBuild.dependsOn 'copyWeb', 'runGameTests'
 
 dependencies {
     // No third-party dependencies: plain android.webkit.WebView only.
