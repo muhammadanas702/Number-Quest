@@ -1,23 +1,32 @@
 # Number Quest — Advanced Guessing Game
 
-An advanced number-guessing game with 6 modes, a 20-level campaign across
-3 worlds, coins, XP, ranks, power-ups and achievements.
+An advanced number-guessing game with 10 play modes, a 20-level campaign
+across 3 worlds, online rooms for up to 6 friends, daily quests, a weekly
+leaderboard, a coin shop and an in-app Guide.
 
 **Version: 2.21.0**
 
+**Full project record (look, features, setup, status, what is left to do):
+[docs/PROJECT.md](docs/PROJECT.md)**
+
 ## Modes
 
-- **Classic** — guess the number with higher/lower hints
+- **Classic** — higher/lower hints (Easy, Medium, Hard, Expert)
 - **Timed Rush** — 60 seconds on the clock
+- **AI Duel** — race the AI
 - **Zen** — unlimited tries, relaxed play
-- **AI Duel** — play against the AI
 - **Reverse** — you pick the number, the AI hunts it
 - **Survival** — endless chain, 3 lives, growing ranges
+- **Hot & Cold** — no higher/lower, only hot or cold and warmer or colder
+- **Detective** — find the number that fits every clue, 3 tries
+- **Bomb** — take turns with the AI, whoever picks the bomb loses
+- **Code Breaker** — crack a 4-digit code with bulls and cows
+- **Daily Challenge** and a 20-level **Campaign**
+- **Online rooms** (2 to 6 players): Race, Think & Guess, Bomb
 
-Plus: **Ask the Guide** (chat with tips and how to play; common questions answer instantly, the AI streams answers for the rest), **Smart Coach** (shows the optimal midpoint guess and why),
-combo streaks (x1.5 at 3 wins, x2 at 6 wins), a **Novice-to-Legend**
-rank system, efficiency scoring vs optimal binary-search play,
-Daily Challenge, quests and 16 achievements.
+Plus: Daily Quests, Daily Spin, weekly double-coins event, 7-day win calendar,
+Weekly Leaderboard, Shop (themes and badge frames), share result, **Ask the Guide**
+chat, Smart Coach, combo streaks, a Novice-to-Legend rank system and 16 achievements.
 
 ## Play on the web
 
