@@ -6,8 +6,9 @@ leaderboard, a coin shop and an in-app Guide.
 
 **Version: 2.22.0**
 
-**Full project record (look, features, setup, status, what is left to do):
-[docs/PROJECT.md](docs/PROJECT.md)**
+**Complete project report (purpose, how it works, architecture, deployment,
+work done, what is left): [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md)**
+· Project record (look, features, status): [docs/PROJECT.md](docs/PROJECT.md)
 
 ## Modes
 
@@ -38,9 +39,10 @@ cd web
 python3 -m http.server 8000
 ```
 
-Progress can be backed up from inside the game with **Download Save File**
-and restored with **Restore Save File**. The game auto-saves on the device, not to a
-server.
+Progress auto-saves on the device and can be backed up from inside the game with
+**Download Save File** / **Restore Save File**. With a verified account, progress
+also syncs to the cloud (Firestore) and follows you across devices; online rooms
+and the weekly leaderboard need that account.
 
 ## Build the Android app
 
@@ -85,3 +87,15 @@ Package ID: `ai.muse.numberquest.twa` — Version **2.22.0** (versionCode 35)
 GitHub is the source of truth: code goes to GitHub first, version
 control lives on GitHub, and every deploy (web or APK) is built from
 the code already on GitHub. See `WORKFLOW.md` for the full rule.
+
+## Tests
+
+```bash
+node tests/run-tests.js
+```
+
+9 automated tests (modes, achievements, tutorial, Code Breaker scoring, version
+consistency, Guide Worker prompt, no committed secrets). See
+[docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md) for what they cover and the
+remaining owner actions (CI workflow file, Firestore rules publish, Cloudflare
+secret type, two-phone online test), also tracked as GitHub Issues.
