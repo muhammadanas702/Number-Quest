@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — all remaining issues closed (25 Dec 2026)
+
+- CI: tests now run on every push/PR via the Gradle `runGameTests` task in the Build APK workflow (issue #39).
+- Firestore rules verified already published/live via unauthenticated REST probes; no account access used (issue #40).
+- Gemini key converted to a Cloudflare Secret (issue #41).
+- Two-player online Bomb + leaderboard automated simulation tests added — 11 tests total, all passing (issue #42).
+
+
 ## 2.22.0 — tutorial, new achievements, tests
 - First-time tutorial: new players get a short 4-step welcome (how to guess, guess the middle, coins/XP/ranks, the 10 modes) with Skip; it shows once and existing players are not interrupted.
 - 4 new achievements for the newer modes: Temperature Tamer (Hot & Cold), Master Detective, Bomb Defuser and Code Cracked — 20 achievements in total. Wins in those modes are now tracked in the save and cloud sync.

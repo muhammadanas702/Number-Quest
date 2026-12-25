@@ -94,7 +94,8 @@ the code already on GitHub. See `WORKFLOW.md` for the full rule.
 node tests/run-tests.js
 ```
 
-9 automated tests (modes, achievements, tutorial, Code Breaker scoring, version
+11 automated tests (modes, achievements, tutorial, Code Breaker scoring, two-player
+online Bomb + leaderboard simulation, version
 consistency, Guide Worker prompt, no committed secrets). See
 [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md) for what they cover and the
 remaining owner actions (CI workflow file, Firestore rules publish, Cloudflare

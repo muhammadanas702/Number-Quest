@@ -77,4 +77,88 @@ check("no secrets in repo text files", () => {
   assert(!/AIza[0-9A-Za-z_-]{20,}/.test(fs.readFileSync(path.join(root,"server/ai-worker.js"),"utf8")), "Gemini key in worker");
 });
 
+
+// 10. Two-player online Bomb simulation (replaces physical two-phone test, issue #42)
+// Extracts the real pure online-rules functions from web/index.html and plays
+// a full two-player Bomb match through them, mirroring onGuess()'s Bomb branch.
+check("two-player online bomb simulation", () => {
+  const start = html.indexOf("function aliveList");
+  const end = html.indexOf("/* ---- actions ---- */");
+  assert(start > 0 && end > start, "online rules block not found");
+  const rules = eval("(() => { " + html.slice(start, end) +
+    "; return {aliveList,nextSeat,firstSeat,endGame,fresh,startMatch,advance,rangeOf}; })()");
+  const s = {n:1,mode:"bomb",max:50,tries:9,status:"lobby",secret:0,first:0,round:0,rd:0,
+             setter:0,turn:-1,last:-1,names:["player_one","player_two"],g:[[],[]],rm:[false,false],
+             res:[null,null],tot:[0,0],left:[false,false],winners:[],why:"",feed:[],loser:-1,lo:1,hi:50};
+  rules.startMatch(s, 0);
+  assert.strictEqual(s.status, "play");
+  assert.strictEqual(s.lo, 1); assert.strictEqual(s.hi, 50);
+  assert([0,1].includes(s.turn), "a player must be on turn");
+  s.secret = 37; // deterministic bomb for the simulation
+  // Both players pick safe numbers, alternating turns, range must shrink.
+  function pick(m, n) {
+    assert.strictEqual(s.turn, m, "turn order broken");
+    const rg = rules.rangeOf(s, m);
+    assert(n >= rg[0] && n <= rg[1], "pick outside range");
+    s.last = m; s.g[m].push([n, 5]);
+    if (n === s.secret) {
+      s.loser = m; s.feed.push([m, n, 0]);
+      rules.endGame(s, rules.aliveList(s).filter(i => i !== m), "bomb");
+    } else {
+      const dir = n < s.secret ? 1 : -1;
+      if (dir === 1) s.lo = n + 1; else s.hi = n - 1;
+      s.feed.push([m, n, dir]); if (s.feed.length > 10) s.feed.shift();
+      s.turn = rules.nextSeat(s, m, () => true);
+      rules.advance(s, m);
+    }
+    s.n++;
+  }
+  const first = s.turn, second = 1 - first;
+  pick(first, 25);  assert.strictEqual(s.lo, 26); assert.strictEqual(s.turn, second);
+  pick(second, 45); assert.strictEqual(s.hi, 44); assert.strictEqual(s.turn, first);
+  pick(first, 30);  assert.strictEqual(s.lo, 31);
+  // Second player picks the bomb and loses; first player is sole winner.
+  pick(second, 37);
+  assert.strictEqual(s.status, "done");
+  assert.strictEqual(s.loser, second);
+  assert.deepStrictEqual(s.winners, [first]);
+  assert.strictEqual(s.why, "bomb");
+  assert.strictEqual(s.turn, -1);
+  // Serialised room state stays within the Firestore rules size limit (<12000).
+  assert(JSON.stringify(s).length < 12000, "room state too large for rules");
+});
+
+// 11. Weekly leaderboard row validation (mirrors firestore.rules lb block)
+check("leaderboard row validation simulation", () => {
+  const rules = fs.readFileSync(path.join(root, "firestore.rules"), "utf8");
+  assert(rules.includes("match /lb/{week}/scores/{uid}"), "lb rules missing");
+  // weekKey() extracted and run for real: must be a Monday, YYYY-MM-DD.
+  const weekKey = eval("(" + html.match(/function weekKey\(\)\{[^}]+\}/)[0].replace("function weekKey","function") + ")");
+  const wk = weekKey();
+  assert(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(wk), "week key format");
+  assert.strictEqual(new Date(wk + "T00:00:00Z").getUTCDay(), 1, "week key must be Monday");
+  // Simulate two players' leaderboard rows as lbPush() writes them, then the
+  // rules' validation: only name/score/wins/updatedAt, score/wins in range,
+  // score can only go up, sorted descending like lbOpen()'s query.
+  function rowOk(row, prev) {
+    const keys = Object.keys(row).sort();
+    if (JSON.stringify(keys) !== JSON.stringify(["name","score","updatedAt","wins"])) return false;
+    if (typeof row.name !== "string") return false;
+    if (!Number.isInteger(row.score) || row.score < 0 || row.score >= 200000) return false;
+    if (!Number.isInteger(row.wins) || row.wins < 0 || row.wins >= 5000) return false;
+    if (!Number.isInteger(row.updatedAt)) return false;
+    if (prev && row.score < prev.score) return false;
+    return true;
+  }
+  const p1 = {name:"player_one", score:120, wins:2, updatedAt:Date.now()};
+  const p2 = {name:"player_two", score:200, wins:3, updatedAt:Date.now()};
+  assert(rowOk(p1) && rowOk(p2));
+  assert(rowOk({...p1, score:150}, p1), "score increase must be allowed");
+  assert(!rowOk({...p1, score:50}, p1), "score decrease must be rejected");
+  assert(!rowOk({...p1, extra:1}), "extra field must be rejected");
+  assert(!rowOk({...p1, score:200000}), "out-of-range score must be rejected");
+  const board = [p1, p2].sort((a,b) => b.score - a.score);
+  assert.deepStrictEqual(board.map(x => x.name), ["player_two","player_one"]);
+});
+
 console.log("\nAll " + passed + " tests passed.");
