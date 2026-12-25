@@ -523,7 +523,11 @@ button{touch-action:manipulation}
 .switch.on::after{left:3px;transform:translateX(22px)}
 .confetti{contain:strict}
 /* Comfortable touch targets (44px) where they were smaller */
-.chest,.daily button,.q-btn,.shop-item button,.coach button,.seg button,.link-btn,.ch-act{min-height:44px}
+.chest,.daily button,.q-btn,.shop-item button,.coach button,.seg button,.link-btn,.ch-act,.spin-btn{min-height:44px}
+/* Switch keeps its 56x34 look but gets a 44px-tall invisible hit area */
+.switch::before{content:"";position:absolute;inset:-6px -4px}
+/* Achievement reward pinned to card bottom so rows align */
+.ach .prize,.ach .got{margin-top:auto;padding-top:8px}
 .display-clear{width:44px;height:44px}
 .ch-back{flex-basis:44px;height:44px}
 .tab{min-height:48px}
@@ -544,6 +548,11 @@ button{touch-action:manipulation}
   .on-code{font-size:36px}
 }
 @media(max-width:340px){
+  .hud{gap:6px;padding:7px 8px}
+  .ava{width:36px;height:36px;font-size:15px}
+  .hud .name{font-size:13px}
+  .pill{padding:4px 7px 4px 4px;font-size:12px}
+  .pill .art{width:18px;height:18px}
   .modes{grid-template-columns:1fr 1fr}
   .modes .mode-card.m-code{grid-column:1/-1}
   .stat-grid{grid-template-columns:1fr 1fr}
@@ -565,7 +574,7 @@ button{touch-action:manipulation}
 /* Landscape phones: game becomes two columns and fits the short height
    instead of forcing a 500px-tall screen that clipped the keypad. */
 @media(orientation:landscape) and (max-height:560px){
-  .app{max-width:920px}
+  .app{max-width:780px}
   body.playing .app{padding:6px 12px calc(6px + var(--sab))}
   #screen-game.active{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
     grid-template-rows:auto minmax(0,1fr);column-gap:12px;gap:6px 12px;
@@ -797,7 +806,7 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{
       <div style="font-size:11px;font-weight:900;letter-spacing:.1em;opacity:.85">YOUR RANK</div>
       <div class="big" id="rankBig">Novice — Level 1</div>
       <p id="rankNext">Earn XP to reach Explorer. Win games, clear campaign levels and finish the Daily Challenge.</p>
-      <div class="track"><div class="fill" id="rankFill" style="width:0%"></div></div>
+      <div class="track"><div class="fill" id="rankFill" style="transform:scaleX(0)"></div></div>
       <p style="margin-top:8px;font-size:12px" id="rankXpText">0 / 100 XP to next level</p>
     </div>
     <div class="tabs" role="tablist">

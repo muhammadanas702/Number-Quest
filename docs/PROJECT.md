@@ -4,7 +4,7 @@ Companion to [PROJECT_REPORT.md](PROJECT_REPORT.md) (the complete report). This 
 what has been done, and what is still to do. Keep it updated with every release.
 
 - Repository: `muhammadanas702/Number-Quest`
-- Current version: **2.23.0** (Android versionCode 36)
+- Current version: **2.23.1** (Android versionCode 37)
 - Owner: Muhammad Anas (GitHub `muhammadanas702`)
 - Package ID: `ai.muse.numberquest.twa`
 
@@ -37,7 +37,8 @@ and an in-app Guide. It runs as one web page (`web/index.html`) and as an Androi
   navigation bar (Home, Map, Play, Awards, Settings) on every screen except the game
   and the Guide chat. Since v2.23.0: landscape phones get a two-column game screen,
   tablet portrait uses a wider column, large screens show the 10 modes as a 5x2 grid,
-  and every tappable control is at least 44 px.
+  and tappable controls are at least 44 px (landscape keypad keys are wide but
+  shorter, so the whole game fits the short height without clipping).
 - Motion (v2.23.0): one consistent language — 150 ms press feedback, ~280 ms staggered
   card entrances, coin/digit/chip micro-pops, sheets that slide both ways. Animations use
   transform/opacity only and are fully disabled by the in-app Animations switch and by

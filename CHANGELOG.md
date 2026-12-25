@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.23.1 — screenshot-check fixes (26 Dec 2026)
+
+Headless-Chrome screenshot check of v2.23.0 (portrait 390x844, small 360x740,
+tiny 320x640, landscape 844x390, tablet 768x1024; Home, game, Levels, Awards,
+Settings, Shop) found and fixed:
+
+- **Awards rank XP bar was invisible:** it still carried inline `width:0%`,
+  which overrode the v2.23.0 `transform: scaleX` bar rule. Now
+  `transform:scaleX(0)` like every other bar, with a regression guard in
+  `tests/run-tests.js`.
+- **Touch targets:** Daily Spin button raised to 44 px tall; Settings switches
+  keep their 56x34 look but gained an invisible 44 px-tall hit area.
+- **320 px HUD:** rank name no longer truncates ("Guest · Expl…") — tighter
+  avatar/pills/name at <=340 px.
+- **Landscape home:** content column capped at 780 px instead of stretching
+  full-width; the two-column game screen and fully visible keypad unchanged.
+- **Achievement cards:** reward pinned to the card bottom so rows align.
+- Verified: zero horizontal overflow and zero console errors at every
+  viewport above; landscape keypad fully visible (keys 125x30 px — wide but
+  shorter than 44 px so the game fits 390 px height without clipping).
+  No game rules or features changed.
+
 ## 2.23.0 — fast, responsive, animated, UI polish (26 Dec 2026)
 
 Owner request: "make it fast, responsive, add animations for more interactions, fix ui".

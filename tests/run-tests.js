@@ -178,6 +178,11 @@ check("responsive, motion and perf guards", () => {
   assert(html.includes("@keyframes riseIn"), "entrance animation missing");
   assert(html.includes("prefers-reduced-motion:reduce"), "reduced-motion support missing");
   assert(html.includes("body.no-anim"), "in-app animations-off support missing");
+  // Screenshot-check fixes (v2.23.1): no bar may carry an inline width (it
+  // overrides the scaleX width:100% rule and makes the bar invisible), and
+  // the Daily Spin button keeps a 44px touch target.
+  assert(!/class="fill"[^>]*style="width/.test(html), "inline-width bar would be invisible");
+  assert(html.includes(".spin-btn{min-height:44px}"), "spin button touch target missing");
 });
 
 console.log("\nAll " + passed + " tests passed.");
