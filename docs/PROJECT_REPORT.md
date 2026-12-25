@@ -5,7 +5,7 @@
 > inside it, how it works end to end, what work has been done and how it was verified,
 > what is deployed, what is still left, and exactly what to do next.
 >
-> Last updated: 26 December 2026 · Current version: **2.23.0** (Android versionCode 36)
+> Last updated: 26 December 2026 · Current version: **2.23.1** (Android versionCode 37)
 > Repository: `muhammadanas702/Number-Quest` · Owner: Muhammad Anas
 > Package ID: `ai.muse.numberquest.twa`
 > Companion documents: [README](../README.md) (short intro),
@@ -42,7 +42,7 @@ Cloudflare in one codebase.
 
 | Item | Status |
 |---|---|
-| Game version | **2.23.0** (Android versionCode 36) — speed/responsive/motion/UI pass; v2.22.0 was merged to `main` in PR #38 |
+| Game version | **2.23.1** (Android versionCode 37) — screenshot-check fixes on the v2.23.0 speed/responsive/motion/UI pass (PR #45) |
 | Web game | Complete in `web/index.html` (~2,262 lines: HTML + CSS + JS) |
 | Android app | WebView wrapper in `android/`, builds via GitHub Actions (`build-apk.yml`) |
 | AI Guide Worker | **Deployed and live**: `https://number-quest-ai.anasali2988.workers.dev/` |
@@ -371,6 +371,24 @@ change to game rules, modes, online/Firestore behaviour or the Guide:
   and score-only-goes-up, but a determined cheater could still inflate a score.
 - **Guide AI dependency:** unusual Guide questions need the Worker + Gemini;
   common questions work offline from the in-app knowledge base.
+
+
+### v2.23.1 — screenshot-check fixes (26 Dec 2026)
+
+Owner asked for the screenshot check to be done here instead of on his phone.
+Headless Chrome (Puppeteer) rendered the real UI with local fonts at
+390x844 (Home, game after a guess, Levels, Awards, Settings, Shop),
+360x740, 320x640, landscape 844x390 and tablet 768x1024, seeded as a
+returning player so no tutorial/reward overlay covered the UI.
+Result: zero horizontal overflow and zero console errors at every viewport;
+landscape two-column game with the full keypad visible. Fixes shipped:
+invisible Awards rank XP bar (inline `width:0%` vs scaleX bars — regression
+guard added to tests), Daily Spin button to 44 px, Settings switch hit area
+to 44 px tall, 320 px HUD rank-name truncation, landscape content capped at
+780 px, achievement reward pinned to card bottom. Landscape keypad keys are
+125x30 px by design so the game fits 390 px height without clipping.
+Version bumped consistently to 2.23.1 / versionCode 37 (build.gradle,
+README, CHANGELOG, PROJECT.md, this report, web manifest).
 
 ## 11. Remaining tasks — all closed 25 Dec 2026
 
