@@ -4,7 +4,7 @@ The single place that records what Number Quest is, how it looks, how it is buil
 what has been done, and what is still to do. Keep it updated with every release.
 
 - Repository: `muhammadanas702/Number-Quest`
-- Current version: **2.21.0** (Android versionCode 34)
+- Current version: **2.22.0** (Android versionCode 35)
 - Owner: Muhammad Anas (GitHub `muhammadanas702`)
 - Package ID: `ai.muse.numberquest.twa`
 
@@ -66,7 +66,7 @@ Online rooms (2 to 6 players, 5-letter code, verified email needed): **Race**,
   Strategist 8, Mastermind 12, Legend 18.
 - Win-streak combo: x1.5 at 3 wins, x2 at 6 wins.
 - Power-ups (coins): Parity 15, Narrow 30, +1 Try 40, Reveal 60.
-- 16 achievements.
+- 20 achievements (including Hot & Cold, Detective, Bomb and Code Breaker wins).
 - 3 Daily Quests (change every day, claim coins).
 - Daily Spin: one free spin a day, 10 to 250 coins.
 - Weekly event: one mode pays double coins, changes every Monday.
@@ -98,7 +98,7 @@ Online rooms (2 to 6 players, 5-letter code, verified email needed): **Race**,
   Firebase login and streams a Gemini answer. 40 questions per player per day.
 - The Gemini key lives only as the Worker secret `GEMINI_KEY`. It is never in the app or
   in this repo. Setup steps are in `server/README.md`.
-- The Worker prompt does not know the newest modes yet; the in-app knowledge base does.
+- The Worker prompt knows all modes (updated in 2.22), as does the in-app knowledge base.
 
 ## 7. Code map
 
@@ -158,6 +158,7 @@ optimal play), Detective clue generator, Code Breaker scorer.
 | 2.19 | Bomb online, small-screen polish |
 | 2.20 | Weekly event, streak calendar |
 | 2.21 | Code Breaker mode, Daily Spin |
+| 2.22 | First-time tutorial, achievements for the new modes, Guide Worker prompt updated, automated tests in CI |
 
 Full detail is in `CHANGELOG.md`.
 
@@ -173,15 +174,14 @@ Owner actions
       Risky on `main`; only with a safe method.
 
 Ideas, in the order we suggest
-1. First-time "How to play" tutorial for new players (research says the first minute
-   decides retention).
-2. Update the Worker prompt with the newer modes (Hot & Cold, Detective, Bomb, Code Breaker).
-3. Daily Challenge ranking (a separate board next to the weekly one).
-4. Avatars and more shop items; collectibles.
-5. Achievements for the new modes.
-6. Sound pack or background music with an on/off switch.
-7. Code Breaker online room mode.
-8. Real-device testing pass on low-end Android phones.
+1. Daily Challenge ranking (a separate board next to the weekly one).
+2. Avatars and more shop items; collectibles.
+3. Sound pack or background music with an on/off switch.
+4. Code Breaker online room mode.
+5. Real-device testing pass on low-end Android phones.
+
+Done in 2.22: first-time "How to play" tutorial, Worker prompt updated with the
+newer modes, achievements for the new modes, automated tests in CI.
 
 ## 12. Known limits
 

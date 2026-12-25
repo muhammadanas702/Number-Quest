@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.22.0 — tutorial, new achievements, tests
+- First-time tutorial: new players get a short 4-step welcome (how to guess, guess the middle, coins/XP/ranks, the 10 modes) with Skip; it shows once and existing players are not interrupted.
+- 4 new achievements for the newer modes: Temperature Tamer (Hot & Cold), Master Detective, Bomb Defuser and Code Cracked — 20 achievements in total. Wins in those modes are now tracked in the save and cloud sync.
+- How to Play now also explains Hot & Cold, Detective, Bomb and Code Breaker.
+- Guide server prompt updated with all modes (Hot & Cold, Detective, Bomb, Code Breaker, online Bomb) plus quests, spin, weekly event, leaderboard and shop. Re-paste `server/ai-worker.js` into your Cloudflare Worker.
+- Automated tests (`tests/run-tests.js`) now run in GitHub Actions on every push and pull request.
+
 ## 2.21.0 — Code Breaker and Daily Spin
 - New mode Code Breaker (Bulls and Cows): crack a secret code of 4 different digits in 10 tries. Bulls are right digit in the right place, cows are right digit in the wrong place.
 - Daily Spin: one free spin every day (10 to 250 coins), inside the Daily Quests card.
