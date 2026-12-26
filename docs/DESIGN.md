@@ -90,3 +90,5 @@ in it. Never blame the player; say what to do next.
 
 ## Campaign map (v2.27.0)
 Adventure-path layout: hero card (progress ring, stars, Continue), per-world themed panels with banner and chest, zigzag node path with SVG road (dashed base + coloured progress), boss nodes at the end of each world, auto-scroll to the current level.
+
+v2.28.0: per-world scenery layer (`.lv-deco`), stat chips, cleared-world gold border, locked-world gate chip, locked node shake + toast, spinning ring on current node.

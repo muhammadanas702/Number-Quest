@@ -734,6 +734,37 @@ body.no-anim #ambient{display:none}body.no-anim .title::after,body.no-anim .play
 body.no-anim .lvn,body.no-anim .lvn-bub,body.no-anim .lv-banner .art,body.no-anim .chest.ready{animation:none}
 @media(prefers-reduced-motion:reduce){.lvn,.lvn-bub,.lv-banner .art,.chest.ready{animation:none!important}}
 @media(max-width:340px){.lv-go{padding:0 12px;font-size:13px}.lv-hero{gap:10px}}
+/* ===== v2.28.0 Campaign map: scenery and life ===== */
+.lv-world{overflow:hidden}
+.lv-world.w1{background:linear-gradient(180deg,#d9f7e3,#f0fff5 60%,#c9f0d4)}
+.lv-world.w2{background:linear-gradient(180deg,#ffe6cf,#fff4e8 60%,#ffd9b8)}
+.lv-world.w3{background:linear-gradient(180deg,#e6dcff,#f6f2ff 60%,#d3c4ff)}
+.lv-world.cleared{box-shadow:0 5px 0 #d99a00,0 0 0 3px #fcd34d,0 12px 24px rgba(43,35,80,.1)}
+.lv-deco{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lv-deco i{position:absolute;border-radius:50%;background:var(--c1);opacity:.55;animation:decoFloat 7s ease-in-out infinite}
+.lv-world.w2 .lv-deco i{background:#fb923c;border-radius:50% 50% 50% 0;rotate:-45deg}
+.lv-world.w3 .lv-deco i{background:#fff;border-radius:2px;box-shadow:0 0 8px #c4b5fd;rotate:45deg}
+.lv-world.w1 .lv-deco i:nth-child(odd){border-radius:50% 0 50% 0}
+@keyframes decoFloat{0%,100%{translate:0 0;opacity:.35}50%{translate:0 -14px;opacity:.7}}
+.lv-path::before{content:"";position:absolute;left:-12px;right:-12px;bottom:-6px;height:70px;background:radial-gradient(60% 100% at 20% 100%,var(--c1) 0 60%,transparent 61%),radial-gradient(70% 100% at 80% 100%,var(--c2) 0 55%,transparent 56%);opacity:.22;pointer-events:none}
+.lv-svg,.lvn{z-index:1}
+.lv-gate{position:absolute;top:6px;right:6px;z-index:3;display:flex;align-items:center;gap:6px;background:rgba(43,35,80,.78);color:#fff;font:700 12px var(--font-body);padding:6px 12px;border-radius:99px;white-space:nowrap;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.lv-gate svg{fill:currentColor}
+.lv-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-4px 0 14px;padding:2px 2px 4px}
+.lv-chips::-webkit-scrollbar{display:none}
+.lv-chips span{flex:none;display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:99px;padding:6px 12px 6px 8px;font:700 12.5px var(--font-body);color:var(--ink);box-shadow:0 3px 0 rgba(43,35,80,.1)}
+.lvn.current::before{content:"";position:absolute;inset:-11px;border-radius:50%;border:3px dashed #fff;box-shadow:0 0 0 2px rgba(247,125,28,.35);animation:spin 9s linear infinite;pointer-events:none}
+.lvn.done::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:nodeShine 4.5s ease-in-out infinite;animation-delay:calc(var(--d)*6);pointer-events:none}
+@keyframes nodeShine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.lvn.nope{animation:shake .4s}
+.lvn-st{animation:starsIn .5s var(--ease-pop) backwards;animation-delay:calc(var(--d) + .25s)}
+@keyframes starsIn{from{opacity:0;transform:translateX(-50%) scale(.3)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+.lv-banner{position:relative;z-index:2;overflow:hidden}
+.lv-world.cleared .lv-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.4) 50%,transparent 70%);transform:translateX(-120%);animation:nodeShine 4s ease-in-out infinite;pointer-events:none}
+.lv-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.18) 50%,transparent 65%);transform:translateX(-120%);animation:nodeShine 5s ease-in-out infinite;pointer-events:none}
+body.no-anim .lv-deco i,body.no-anim .lvn::before,body.no-anim .lvn::after,body.no-anim .lv-banner::after,body.no-anim .lv-hero::before,body.no-anim .lvn-st{animation:none}
+@media(prefers-reduced-motion:reduce){.lv-deco i,.lvn::before,.lvn::after,.lv-banner::after,.lv-hero::before,.lvn-st{animation:none!important}}
+@media(max-width:340px){.lv-banner b{font-size:14.5px;white-space:nowrap}.lv-banner small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lv-banner .art{width:32px;height:32px}}
 </style>
 </head>
 <body>
@@ -1230,18 +1261,23 @@ function renderLevels(){
   for(k=1;k<=20;k++){totalStars+=campaign.stars[k]||0;if(campaign.stars[k])doneCount++;}
   var cc=levelConfig(cur);
   html+='<div class="lv-hero"><div class="lv-ring" style="--p:'+Math.round(doneCount/20*100)+'"><b>'+doneCount+'</b><small>of 20</small></div><div class="lv-hero-t"><small>'+(doneCount>=20?"Campaign complete":"Next up")+'</small><b>Level '+cur+'</b><span>Guess 1 to '+cc.max+' in '+cc.tries+' tries</span><em>★ '+totalStars+' / 60 stars</em></div><button class="btn btn-amber lv-go" id="lvGo">'+(doneCount>=20?"Replay":"Continue")+'</button></div>';
+  var perfect=0,nextW=null;for(k=1;k<=20;k++)if((campaign.stars[k]||0)>=3)perfect++;
+  [1,2,3].forEach(function(wn){if(nextW)return;var ww=worlds[wn-1],left=0;for(k=ww.from;k<=ww.to;k++)if(!campaign.stars[k])left++;if(left>0)nextW={n:wn,left:left};});
+  html+='<div class="lv-chips"><span><svg width="16" height="16" aria-hidden="true"><use href="#a-trophy"/></svg>'+perfect+' perfect</span><span><svg width="16" height="16" aria-hidden="true"><use href="#a-flame"/></svg>'+(campaign.unlocked>=20?"All unlocked":(20-Math.min(20,campaign.unlocked))+" to unlock")+'</span>'+(nextW?'<span><svg width="16" height="16" aria-hidden="true"><use href="#a-gift"/></svg>Chest '+nextW.n+': '+nextW.left+' to go</span>':'')+'</div>';
   worlds.forEach(function(w){
     var got=0,all=true,n=w.to-w.from+1,H=TOP*2+STEP*(n-1);
     for(k=w.from;k<=w.to;k++){got+=campaign.stars[k]||0;if(!campaign.stars[k])all=false;}
     var open=!!meta.chests[w.n],wLock=w.from>campaign.unlocked,pts=[],reach=[];
     for(k=0;k<n;k++){var pt=[XS[k%4],TOP+STEP*k];pts.push(pt);if(w.from+k<=Math.min(campaign.unlocked,w.to))reach.push(pt);}
     function curve(a){var d="";a.forEach(function(q,x){if(!x)d="M"+q[0]+","+q[1];else{var pr=a[x-1],my=(pr[1]+q[1])/2;d+=" C"+pr[0]+","+my+" "+q[0]+","+my+" "+q[0]+","+q[1];}});return d;}
-    html+='<div class="lv-world'+(wLock?" far":"")+'" style="--c1:'+w.c1+';--c2:'+w.c2+'"><div class="lv-banner"><svg class="art" width="40" height="40" aria-hidden="true"><use href="#'+w.icon+'"/></svg><div><b>World '+w.n+' · '+w.label+'</b><small>1 to '+levelConfig(w.to).max+' · ★ '+got+' / '+(n*3)+'</small></div><button class="chest'+(all&&!open?" ready":"")+'" data-chest="'+w.n+'" '+(open?"disabled":"")+'><svg width="22" height="22" aria-hidden="true"><use href="#a-gift"/></svg>'+(open?"Claimed":CHESTS[w.n])+'</button></div>';
-    html+='<div class="lv-path" style="height:'+H+'px"><svg class="lv-svg" viewBox="0 0 100 '+H+'" preserveAspectRatio="none" aria-hidden="true"><path class="lv-base" d="'+curve(pts)+'"/>'+(reach.length>1?'<path class="lv-prog" d="'+curve(reach)+'"/>':'')+'</svg>';
+    var deco="",dp=[[8,6,14],[84,14,10],[18,30,8],[90,40,16],[10,54,10],[80,68,12],[14,82,16],[88,92,9]];
+    dp.forEach(function(q,x){deco+='<i style="left:'+q[0]+'%;top:'+q[1]+'%;width:'+q[2]+'px;height:'+q[2]+'px;animation-delay:-'+(x*0.7).toFixed(1)+'s"></i>';});
+    html+='<div class="lv-world w'+w.n+(wLock?" far":"")+(all?" cleared":"")+'" style="--c1:'+w.c1+';--c2:'+w.c2+'"><div class="lv-banner"><svg class="art" width="40" height="40" aria-hidden="true"><use href="#'+w.icon+'"/></svg><div><b>World '+w.n+' · '+w.label+'</b><small>'+(all?"Cleared · ":"")+'1 to '+levelConfig(w.to).max+' · ★ '+got+' / '+(n*3)+'</small></div><button class="chest'+(all&&!open?" ready":"")+'" data-chest="'+w.n+'" '+(open?"disabled":"")+'><svg width="22" height="22" aria-hidden="true"><use href="#a-gift"/></svg>'+(open?"Claimed":CHESTS[w.n])+'</button></div>';
+    html+='<div class="lv-path" style="height:'+H+'px"><div class="lv-deco" aria-hidden="true">'+deco+'</div>'+(wLock?'<div class="lv-gate"><svg width="16" height="16" aria-hidden="true"><use href="#a-lock"/></svg>Clear level '+(w.from-1)+'</div>':'')+'<svg class="lv-svg" viewBox="0 0 100 '+H+'" preserveAspectRatio="none" aria-hidden="true"><path class="lv-base" d="'+curve(pts)+'"/>'+(reach.length>1?'<path class="lv-prog" d="'+curve(reach)+'"/>':'')+'</svg>';
     for(var l=w.from;l<=w.to;l++){
       var idx=l-w.from,locked=l>campaign.unlocked,st=campaign.stars[l]||0,boss=(l===w.to),isCur=(l===cur&&!st);
       var stars=locked?"":(st?"★".repeat(st)+'<u>'+"★".repeat(3-st)+'</u>':'<u>★★★</u>');
-      html+='<button class="lvn'+(locked?" locked":"")+(st?" done":"")+(isCur?" current":"")+(boss?" boss":"")+'" data-level="'+l+'" style="left:'+pts[idx][0]+'%;top:'+(pts[idx][1]-(boss?37:31))+'px;--d:'+(idx*0.06).toFixed(2)+'s" aria-label="Level '+l+', 1 to '+levelConfig(l).max+(locked?", locked":"")+'" '+(locked?"disabled":"")+'>'+
+      html+='<button class="lvn'+(locked?" locked":"")+(st?" done":"")+(isCur?" current":"")+(boss?" boss":"")+'" data-level="'+l+'" style="left:'+pts[idx][0]+'%;top:'+(pts[idx][1]-(boss?37:31))+'px;--d:'+(idx*0.06).toFixed(2)+'s" aria-label="Level '+l+', 1 to '+levelConfig(l).max+(locked?", locked":"")+'">'+
         (isCur?'<i class="lvn-bub">PLAY</i>':'')+(boss?'<i class="lvn-tag">BOSS</i>':'')+
         (locked?'<svg width="22" height="22" aria-hidden="true"><use href="#a-lock"/></svg><small>'+l+'</small>':'<b>'+l+'</b><small>1-'+levelConfig(l).max+'</small>')+
         (locked?'':'<span class="lvn-st">'+stars+'</span>')+'</button>';
@@ -1250,7 +1286,7 @@ function renderLevels(){
   });
   $("levelWrap").innerHTML=html;
   document.querySelectorAll(".chest").forEach(function(c){c.addEventListener("click",function(){claimChest(+c.getAttribute("data-chest"),c.classList.contains("ready"));});}); $("levelProgress").textContent=cur+" / 20 unlocked";
-  document.querySelectorAll(".lvn").forEach(function(c){c.addEventListener("click",function(){startCampaign(parseInt(c.getAttribute("data-level"),10));});});
+  document.querySelectorAll(".lvn").forEach(function(c){c.addEventListener("click",function(){var lv=parseInt(c.getAttribute("data-level"),10);if(lv>campaign.unlocked){c.classList.remove("nope");void c.offsetWidth;c.classList.add("nope");toast("Clear level "+(lv-1)+" first");beep(180,.12,"square");return;}startCampaign(lv);});});
   $("lvGo").addEventListener("click",function(){startCampaign(cur);});
 }
 function centerCurrent(){var c=document.querySelector(".lvn.current")||document.querySelector(".lvn.done:last-of-type");if(c&&c.scrollIntoView)c.scrollIntoView({block:"center",behavior:settings.anim?"smooth":"auto"});}
