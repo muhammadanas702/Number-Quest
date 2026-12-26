@@ -765,6 +765,7 @@ body.no-anim .lvn,body.no-anim .lvn-bub,body.no-anim .lv-banner .art,body.no-ani
 body.no-anim .lv-deco i,body.no-anim .lvn::before,body.no-anim .lvn::after,body.no-anim .lv-banner::after,body.no-anim .lv-hero::before,body.no-anim .lvn-st{animation:none}
 @media(prefers-reduced-motion:reduce){.lv-deco i,.lvn::before,.lvn::after,.lv-banner::after,.lv-hero::before,.lvn-st{animation:none!important}}
 @media(max-width:340px){.lv-banner b{font-size:14.5px;white-space:nowrap}.lv-banner small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lv-banner .art{width:32px;height:32px}}
+.restore-btn{background:linear-gradient(180deg,#d9f7e3,#b7f0c8);color:#166534;font-weight:800;margin-bottom:8px;animation:riseIn .35s var(--ease) backwards}.restore-btn[hidden]{display:none}#resetCampaignBtn.armed{background:#fee2e2;color:#b91c1c;font-weight:800}
 </style>
 </head>
 <body>
@@ -960,6 +961,7 @@ body.no-anim .lv-deco i,body.no-anim .lvn::before,body.no-anim .lvn::after,body.
   <section class="screen" id="screen-levels">
     <div class="sec-head" style="margin-top:2px"><h2><svg class="art" width="28" height="28" aria-hidden="true"><use href="#a-map"/></svg> Campaign</h2><span id="levelProgress">1 / 20 unlocked</span></div>
     <div id="levelWrap"></div>
+    <button class="list-btn restore-btn" id="restoreCampaignBtn" hidden><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> <b id="restoreTxt">Restore previous progress</b></span><span>›</span></button>
     <button class="list-btn" id="resetCampaignBtn"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> Reset campaign</span><span>›</span></button>
   </section>
 
@@ -1288,6 +1290,7 @@ function renderLevels(){
   document.querySelectorAll(".chest").forEach(function(c){c.addEventListener("click",function(){claimChest(+c.getAttribute("data-chest"),c.classList.contains("ready"));});}); $("levelProgress").textContent=cur+" / 20 unlocked";
   document.querySelectorAll(".lvn").forEach(function(c){c.addEventListener("click",function(){var lv=parseInt(c.getAttribute("data-level"),10);if(lv>campaign.unlocked){c.classList.remove("nope");void c.offsetWidth;c.classList.add("nope");toast("Clear level "+(lv-1)+" first");beep(180,.12,"square");return;}startCampaign(lv);});});
   $("lvGo").addEventListener("click",function(){startCampaign(cur);});
+  renderRestore();
 }
 function centerCurrent(){var c=document.querySelector(".lvn.current")||document.querySelector(".lvn.done:last-of-type");if(c&&c.scrollIntoView)c.scrollIntoView({block:"center",behavior:settings.anim?"smooth":"auto"});}
 function renderStats(){ $("stScore").textContent=player.score; $("stCoins").textContent=player.coins; $("stWinRate").textContent=player.played?Math.round(player.won/player.played*100)+"%":"—"; $("stWinDetail").textContent=player.played?(player.won+" wins from "+player.played+" games"):"No games yet"; $("stBestStreak").textContent=player.bestStreak; $("stAvg").textContent=player.won>player.revWins?(player.totalWinGuesses/Math.max(1,player.won-player.revWins)).toFixed(1):"—"; $("stSurvival").textContent=player.bestSurvival||0;
@@ -1820,7 +1823,27 @@ function showInfo(title,html){$("infoTitle").textContent=title;$("infoBody").inn
 $("infoCloseBtn").addEventListener("click",function(){$("infoOverlay").classList.remove("show");});
 $("howBtn").addEventListener("click",function(){showInfo("How to Play",'<div class="how-step"><div class="n">1</div><div><b>Classic / Timed / Zen / Duel</b><p>Guess the secret number. ↑ go higher, ↓ go lower. Timed gives you 60s, Duel races the AI, Zen is unlimited practice.</p></div></div><div class="how-step"><div class="n">2</div><div><b>Reverse</b><p>You pick a secret number, the AI hunts it. Answer Higher/Lower honestly. More AI guesses = more points for you.</p></div></div><div class="how-step"><div class="n">3</div><div><b>Survival</b><p>Clear rounds back-to-back with only 3 lives for the whole run. Ranges grow every round.</p></div></div><div class="how-step"><div class="n">4</div><div><b>Combos, Coach &amp; Power-ups</b><p>Win streaks build a ×1.5 / ×2 combo bonus. Smart Coach shows the optimal guess. Coins buy Parity, Narrow, +1 Try and Reveal hints.</p></div></div><div class="how-step"><div class="n">5</div><div><b>Hot &amp; Cold / Detective / Bomb</b><p>Hot &amp; Cold gives no higher/lower, only warmer or colder. Detective gives clues about a 2-digit secret — 3 tries. In Bomb you and the AI take turns picking safe numbers; whoever picks the bomb loses.</p></div></div><div class="how-step"><div class="n">6</div><div><b>Code Breaker</b><p>Crack a code of 4 different digits in 10 tries. A bull is the right digit in the right place, a cow is the right digit in the wrong place.</p></div></div>');});
 $("strategyBtn").addEventListener("click",function(){showInfo("Pro Strategy Guide",'<div class="tip"><b>Binary search:</b> Always guess the middle. 1–100 falls in at most 7 guesses, 1–1000 in 10.</div><div class="tip"><b>Use the Coach:</b> It always shows the true midpoint — follow it until the pattern clicks, then play solo.</div><div class="tip"><b>Reverse trick:</b> The top number of the range takes this AI the longest. Centre numbers fall fastest.</div><div class="tip"><b>Survival:</b> Never waste a guess — one sloppy round can cost a life. Use Narrow before Reveal (cheaper first).</div><div class="tip"><b>Protect the streak:</b> At 3+ wins your combo pays ×1.5, at 6+ it pays ×2. Play Zen to warm up before risking it.</div>');});
-$("resetCampaignBtn").addEventListener("click",function(){campaign={unlocked:1,stars:{},level:null};renderLevels();renderHome();if(acct){forceNext=true;cloudSync();}toast("Campaign reset — Level 1 unlocked");});
+/* Campaign reset needs a second tap, and the old progress is kept so it can be restored */
+var CAMP_UNDO="nq_camp_undo",resetArm=null;
+function undoRead(){try{var u=JSON.parse(localStorage.getItem(CAMP_UNDO)||"null");if(!u||!(u.unlocked>=1))return null;var st={},n=0;for(var i=1;i<=20;i++){var v=u.stars&&Math.floor(+u.stars[i]);if(v>=1){st[i]=Math.min(3,v);n+=st[i];}}return {unlocked:Math.min(20,Math.floor(u.unlocked)),stars:st,n:n};}catch(e){return null;}}
+function renderRestore(){var u=undoRead(),b=$("restoreCampaignBtn");if(!b)return;b.hidden=!u;if(u)$("restoreTxt").textContent="Restore Level "+u.unlocked+" · "+u.n+" stars";}
+$("resetCampaignBtn").addEventListener("click",function(){
+  var b=this,t=b.querySelector("span");
+  if(!resetArm){resetArm=setTimeout(function(){resetArm=null;t.lastChild.textContent=" Reset campaign";b.classList.remove("armed");},3500);t.lastChild.textContent=" Tap again to confirm";b.classList.add("armed");return;}
+  clearTimeout(resetArm);resetArm=null;t.lastChild.textContent=" Reset campaign";b.classList.remove("armed");
+  var any=campaign.unlocked>1;for(var k in campaign.stars)if(campaign.stars[k])any=true;
+  if(any){try{localStorage.setItem(CAMP_UNDO,JSON.stringify({unlocked:campaign.unlocked,stars:campaign.stars,t:Date.now()}));}catch(e){}}
+  campaign={unlocked:1,stars:{},level:null};renderLevels();renderHome();persist();if(acct){forceNext=true;cloudSync();}
+  toast(any?"Campaign reset. Tap Restore to undo":"Campaign reset");
+});
+$("restoreCampaignBtn").addEventListener("click",function(){
+  var u=undoRead();if(!u)return;
+  var st={};for(var i=1;i<=20;i++){var a=u.stars[i]||0,c=campaign.stars[i]||0;if(Math.max(a,c))st[i]=Math.max(a,c);}
+  campaign={unlocked:Math.max(u.unlocked,campaign.unlocked),stars:st,level:null};
+  try{localStorage.removeItem(CAMP_UNDO);}catch(e){}
+  renderLevels();renderHome();persist();if(acct){forceNext=true;cloudSync();}
+  toast("Progress restored: Level "+campaign.unlocked);beep(660,.12,"triangle");
+});
 $("resetAllBtn").addEventListener("click",function(){player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,bestSurvival:0,unlocked:{}};scores=[];campaign={unlocked:1,stars:{},level:null};meta=newMeta();G.mode="classic";G.daily=false;G.survActive=false;G.over=true;updateHUD();renderHome();newGame();toast("All progress reset");showScreen("home");if(acct){forceNext=true;clearTimeout(syncTimer);cloudSync();}});
 document.addEventListener("keydown",function(e){if(!$("screen-game").classList.contains("active")||document.querySelector(".overlay.show"))return;if(e.key==="Enter")e.preventDefault();if(e.key>="0"&&e.key<="9")addKey(e.key);else if(e.key==="Backspace")addKey("back");else if(e.key==="Enter")doGuess();else if(e.key==="Escape")setInput("");});
 /* Install */
