@@ -5,7 +5,7 @@
 > inside it, how it works end to end, what work has been done and how it was verified,
 > what is deployed, what is still left, and exactly what to do next.
 >
-> Last updated: 26 December 2026 · Current version: **2.32.0** (Android versionCode 49)
+> Last updated: 27 December 2026 · Current version: **2.33.0** (Android versionCode 50)
 > Repository: `muhammadanas702/Number-Quest` · Owner: Muhammad Anas
 > Package ID: `ai.muse.numberquest.twa`
 > Companion documents: [README](../README.md) (short intro),
@@ -19,7 +19,7 @@
 
 **Number Quest** is an advanced number-guessing game. The core idea is simple —
 find a secret number from higher/lower hints — but the project grew it into a full
-casual game: 10 play modes, a 20-level campaign, online rooms for up to 6 friends,
+casual game: 11 play modes, a 20-level campaign, online rooms for up to 6 friends,
 daily quests and spin, a weekly leaderboard, a coin shop, ranks and achievements,
 and an in-app AI Guide that answers questions about the game.
 
@@ -42,17 +42,17 @@ Cloudflare in one codebase.
 
 | Item | Status |
 |---|---|
-| Game version | **2.32.0** (Android versionCode 49) — screenshot-check fixes on the v2.23.0 speed/responsive/motion/UI pass (PR #45) |
-| Web game | Complete in `web/index.html` (~2,262 lines: HTML + CSS + JS) |
+| Game version | **2.33.0** (Android versionCode 50) — Sky Islands |
+| Web game | Open `web/index.html` with `sky.css`, `sky-run.js` and the bundled assets alongside it |
 | Android app | WebView wrapper in `android/`, builds via GitHub Actions (`build-apk.yml`) |
 | AI Guide Worker | **Deployed and live**: `https://number-quest-ai.anasali2988.workers.dev/` |
 | Firestore rules | **Published and verified live** 25 Dec 2026 by unauthenticated REST probes (see §11.2); repo file remains source of truth |
-| Automated tests | `tests/run-tests.js` — **12 tests, all passing**; run in CI on every push/PR via the Gradle `runGameTests` task in the Build APK workflow (see §11.1) |
-| Open work | **None** — issues #39–#42 all closed 25 Dec 2026 (see §11) |
+| Automated tests | `tests/run-tests.js` — **18 tests**; run in CI on every push/PR via the Gradle `runGameTests` task in the Build APK workflow (see §11.1) |
+| Release status | Owner review and merge for 2.33.0. Earlier issues #39–#42 closed 25 Dec 2026 (see §11) |
 
 ## 3. Features and modes
 
-### 3.1 Play modes (10 + Daily + Campaign)
+### 3.1 Play modes (11 + Daily + Campaign)
 
 | Mode | What it is |
 |---|---|
@@ -66,6 +66,7 @@ Cloudflare in one codebase.
 | Detective | Secret 10–99 with 3–6 clues, 3 tries; a guess breaking a clue costs nothing |
 | Bomb | Take turns with the AI picking safe numbers; whoever picks the bomb loses |
 | Code Breaker | Crack a 4-digit code (different digits) in 10 tries, bulls-and-cows feedback |
+| Sky Run | Find stars in 45 seconds on 3×3, 4×4 and 5×5 boards. Three taps or fewer builds the chain up to ×4 |
 | Daily Challenge | Range 1–200, 8 tries, once a day |
 | Campaign | 20 levels across 3 worlds, ranges up to 2000, stars per level |
 
@@ -85,7 +86,7 @@ fewest total guesses wins), Bomb (turn-based safe picks, bomb picker loses).
 - Weekly Leaderboard: top 20 by points earned this week (needs account + username).
 - Shop: 4 themes (Sunset, Forest, Grape, Midnight) and 4 badge frames
   (Fire, Ice, Rainbow, Royal), bought with coins.
-- Smart Coach (optional best-guess hint), share-result button, first-time tutorial
+- Smart Coach (optional best-guess hint), share-result button, optional Quick tour
   for new players, How to Play for every mode.
 - Look ("Candy Pop"): bright gradient, white rounded cards, chunky 3D buttons,
   bundled Fredoka + Poppins fonts (no internet needed), custom SVG icons, no emojis
@@ -97,7 +98,7 @@ fewest total guesses wins), Bomb (turn-based safe picks, bomb picker loses).
                         ┌────────────────────────────────────────────┐
                         │              Player's device               │
                         │                                            │
-   Web browser ───────► │  web/index.html  (the whole game)          │
+   Web browser ───────► │  web/index.html  + sky.css + sky-run.js    │
                         │        ▲                                   │
    Android app ───────► │  android/ WebView wrapper (bundles web/)   │
                         └───────┬──────────────────┬─────────────────┘
@@ -116,7 +117,7 @@ fewest total guesses wins), Bomb (turn-based safe picks, bomb picker loses).
                                             (key only in Cloudflare)
 ```
 
-- **Web game (`web/index.html`)** — everything: UI, all modes, progression,
+- **Web game (`web/`)** — screens, game logic, progression,
   accounts/cloud/online clients, Guide chat. Plain HTML/CSS/JS, no dependencies.
   `web/assets/` holds fonts, icons/logo and `manifest.webmanifest` (PWA metadata,
   versioned with each release).
@@ -142,10 +143,9 @@ fewest total guesses wins), Bomb (turn-based safe picks, bomb picker loses).
 
 ## 5. How it works end to end
 
-1. **First open:** a new player (no games played) sees a 4-step tutorial
-   (how to guess, guess the middle, coins/XP/ranks, the modes) with Skip/Next.
-   It shows once (`meta.tutorial` flag in the save); existing players are not
-   interrupted.
+1. **First open.** Players can jump straight into the campaign or select a mode.
+   Settings → How to Play → Quick tour opens the five illustrated steps.
+   Home → Rewards opens the daily gift.
 2. **Playing a game:** pick a mode on Home → `newGame()` sets the range/tries from
    `cfg()` → each guess goes through `doGuess()`, updates the range bar/history and
    hints → `winGame()` / `loseGame()` award points, coins and XP, update streaks,
@@ -180,7 +180,9 @@ fewest total guesses wins), Bomb (turn-based safe picks, bomb picker loses).
 
 | Path | What it is |
 |---|---|
-| `web/index.html` | The whole game: HTML, CSS and JS in one file (~2,262 lines). Key parts: `MODES`, `cfg()`, `newGame()`, `doGuess()`, `winGame()`, `loseGame()`, online rooms module, Guide module, quests, shop, leaderboard, Bomb AI, Detective clue generator, Code Breaker scorer, tutorial overlay |
+| `web/index.html` | Main page and core logic. Key parts: `MODES`, `cfg()`, `newGame()`, `doGuess()`, `winGame()`, `loseGame()`, online rooms module, Guide module, quests, shop, leaderboard, Bomb AI, Detective clue generator, Code Breaker scorer, tutorial overlay |
+| `web/sky.css` and `web/assets/sky/` | Responsive Sky Islands styling, two scenes, title and four sprite sheets |
+| `web/sky-run.js` | Independent board rules, timer, input and rewards |
 | `web/assets/manifest.webmanifest` | PWA manifest; description carries the version, bumped every release |
 | `web/assets/fonts/` | Bundled Fredoka/Poppins font licences (`OFL-*.txt`) and font files |
 | `android/app/build.gradle` | Android config: package ID, SDK levels, `versionCode`/`versionName`, signing from command-line properties (never stored), `copyWeb` task bundling `web/` |
@@ -255,19 +257,19 @@ Run everything with one command (Node.js, no dependencies):
 node tests/run-tests.js
 ```
 
-The 12 tests cover:
+The 18 tests cover the following areas.
 
 1. The inline game script parses as valid JavaScript.
 2. All 10 modes + Daily Challenge + Campaign exist.
 3. Exactly 20 achievements with unique IDs; new-mode win flags are set on win
    and restored from the save.
-4. First-time tutorial overlay/buttons and the seen-once flag exist.
+4. Quick tour button, tutorial controls and completion flag exist.
 5. Code Breaker scoring logic, extracted and run for real (valid/invalid codes,
    bulls/cows cases).
 6. `need()` binary-search maths quoted by the Guide (50→6, 100→7, 1000→10).
 7. Version consistency across `build.gradle`, README, CHANGELOG,
    `docs/PROJECT.md` and the web manifest.
-8. Guide Worker syntax and prompt coverage of all modes/features.
+8. Guide Worker syntax and original mode coverage. Sky Run help runs locally.
 9. No secrets committed (private-key shapes, Gemini key shape in the Worker).
 10. Two-player online Bomb simulation: the real online-rules functions play a
     full two-player match (turn order, shrinking range, bomb loser, room-state
@@ -278,9 +280,27 @@ The 12 tests cover:
     `.style.width`), coalesced saves with pagehide flush, landscape/small-phone/
     tablet layouts present, entrance animations honour reduced motion and the
     in-app Animations switch.
+13. Sky Run board sizes and inclusive endpoints.
+14. Higher and lower hints for all 50 possible star locations across three board sizes.
+15. Rejection of invalid, eliminated and repeated guesses.
+16. Multiplier growth, reset, score and reward limits.
+17. Import of old saves and best-score merging in both directions.
+18. Local WebP art and entry points for the stylesheet, game, controls and Guide.
 
-Latest run (26 Dec 2026): **all 12 passed.** There is no headless-browser visual
-test in this suite; UI changes should also be eyeballed on a real phone.
+### Sky Islands verification (27 Dec 2026)
+
+The 2.33.0 browser pass covered desktop and phone-sized layouts down to
+320×568. It exercised a full Sky Run with pause, resume and rewards, a
+personal best after reload, campaign play and resume, the range control,
+claiming a quest from a win and returning to Next Level, and the offline Guide.
+The board timer uses a monotonic deadline and pauses on a hidden document.
+Sky Run awards three coins and four XP per star, capped at 60 coins and 80 XP.
+Only the best score is retained for this mode. It has no effect on the weekly
+board or win streak. The three-way save merge keeps the higher personal best.
+
+The browser checks used simulated phone dimensions. A physical Android install
+and live multiplayer session were outside this pass. Firestore rules and the
+Cloudflare Worker are unchanged. Android needs a new build with the bundled web assets.
 
 ## 9. Work completed in v2.22.0 — what was done and how
 

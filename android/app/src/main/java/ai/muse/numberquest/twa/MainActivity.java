@@ -54,12 +54,12 @@ public class MainActivity extends Activity {
                     WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             getWindow().setAttributes(lp);
         }
-        getWindow().getDecorView().setBackgroundColor(0xFF7FD8FF);
+        getWindow().getDecorView().setBackgroundColor(0xFF111854);
         hideSystemBars();
 
         webView = new WebView(this);
         setContentView(webView);
-        webView.setBackgroundColor(0xFF7FD8FF);
+        webView.setBackgroundColor(0xFF111854);
         webView.setOnApplyWindowInsetsListener((v, insets) -> {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 DisplayCutout cut = insets.getDisplayCutout();

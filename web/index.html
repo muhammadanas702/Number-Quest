@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Number Quest Advanced — 10 modes including Hot & Cold, Detective, Bomb and Code Breaker, Smart Coach, combo streaks, 20-level campaign and ranks.">
-<meta name="theme-color" content="#7fd8ff">
+<meta name="description" content="Number Quest — Sky Run and 10 modes including Hot & Cold, Detective, Bomb and Code Breaker, Smart Coach, combo streaks, 20-level campaign and ranks.">
+<meta name="theme-color" content="#111854">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,7 +15,7 @@
 <link rel="manifest" href="assets/manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
-<title>Number Quest — Advanced</title>
+<title>Number Quest — Sky Islands</title>
 <style>
 @font-face{font-family:"Fredoka";font-weight:600;font-display:swap;src:url(assets/fonts/fredoka-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Fredoka";font-weight:700;font-display:swap;src:url(assets/fonts/fredoka-latin-700-normal.woff2) format("woff2")}
@@ -565,7 +565,7 @@ button{touch-action:manipulation}
   .level-cell{flex-basis:12.5%}
   .bottom-nav{max-width:560px}
 }
-/* Large screens: 10 modes as a clean 5x2 grid (Code Breaker no longer spans) */
+/* Large screens */
 @media(min-width:860px){
   #screen-home.active{max-width:860px}
   .modes{grid-template-columns:repeat(5,1fr);max-height:none}
@@ -614,37 +614,10 @@ button{touch-action:manipulation}
 }
 body.no-anim *,body.no-anim *::before,body.no-anim *::after{
   animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-/* ===== v2.25.0 Home layout: grouped, compact, interactive ===== */
-#screen-home.active{display:flex;flex-direction:column;gap:10px}
-#screen-home.active>*{margin-top:0;margin-bottom:0}
-.hl{font:700 12px var(--font-display);letter-spacing:.09em;text-transform:uppercase;color:rgba(30,30,70,.62);margin:6px 4px -2px}
-.today{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.t-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:100px;padding:8px 6px;border:0;border-radius:20px;background:#fff;color:var(--ink);text-align:center;box-shadow:0 5px 0 rgba(43,35,80,.14),0 10px 20px rgba(43,35,80,.08);transition:transform .12s,box-shadow .12s}
-.t-tile:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(43,35,80,.14)}
-.t-tile b{font:700 14px var(--font-display);margin-top:2px}.t-tile small{font:600 11.5px var(--font-body);color:var(--muted);line-height:1.25;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.t-daily button{margin-top:4px;border:0;border-radius:999px;padding:6px 16px;min-height:32px;font:800 12px var(--font-body);color:#fff;background:linear-gradient(#ff7b93,#f0335a);box-shadow:0 3px 0 #b81e40}
-.t-spin{background:linear-gradient(180deg,#f3e8ff,#ddd0ff)}.t-quest{background:linear-gradient(180deg,#e0f7ff,#c5ecff)}.t-daily{background:linear-gradient(180deg,#fff7d6,#ffe9a3)}
-.t-spin.used{filter:saturate(.45);opacity:.85}
-.t-dot{position:absolute;top:8px;right:10px;width:11px;height:11px;border-radius:50%;background:#ef4444;border:2px solid #fff;animation:dotPulse 1.4s infinite}
+/* Home notifications */
+.t-dot{position:absolute;border-radius:50%;border:2px solid white;animation:dotPulse 1.4s infinite}
 @keyframes dotPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
-.ev-strip{display:flex;align-items:center;gap:8px;width:100%;border:0;border-radius:16px;padding:9px 12px;background:linear-gradient(90deg,#fde68a,#fbbf24);color:#5a3200;text-align:left;box-shadow:0 4px 0 #b45309;font-size:12.5px;font-weight:700;transition:transform .12s,box-shadow .12s}
-.ev-strip:active{transform:translateY(3px);box-shadow:0 1px 0 #b45309}
-.ev-strip b{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:11px;background:rgba(255,255,255,.55);border-radius:8px;padding:3px 7px}.ev-strip span{flex:1;min-width:0}.ev-strip i{font-style:normal;font-weight:900}
-.mtabs{display:flex;gap:4px;padding:4px;border-radius:16px;background:rgba(255,255,255,.6)}
-.mtabs button{flex:1;border:0;border-radius:12px;padding:10px 6px;min-height:44px;background:transparent;font:700 14px var(--font-display);color:var(--ink2);transition:background .15s,box-shadow .15s,color .15s}
-.mtabs button em{font-style:normal;font-size:11px;background:rgba(43,35,80,.1);border-radius:99px;padding:1px 7px;margin-left:4px}
-.mtabs button.on{background:#fff;color:var(--ink);box-shadow:0 3px 0 rgba(43,35,80,.14)}
-#screen-home .modes{flex:none;grid-auto-rows:minmax(100px,auto);max-height:none;min-height:0}
-#screen-home .modes[hidden]{display:none}
-#screen-home .modes-b{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(104px,auto)}
-#screen-home .modes .mode-card.m-code{grid-column:auto!important;min-height:0!important}
-.modes.swap .mode-card{animation:cardIn .32s cubic-bezier(.2,1.2,.4,1) both}.modes.swap .mode-card:nth-child(2){animation-delay:.04s}.modes.swap .mode-card:nth-child(3){animation-delay:.08s}.modes.swap .mode-card:nth-child(4){animation-delay:.12s}.modes.swap .mode-card:nth-child(5){animation-delay:.16s}.modes.swap .mode-card:nth-child(6){animation-delay:.2s}
-@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
-.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.qt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;padding:10px 4px;border:0;border-radius:18px;color:#fff;font:700 12px var(--font-display);box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s,box-shadow .12s}
-.qt:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
-.qt span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.qt-online{background:linear-gradient(180deg,#5cb4ff,#2a6fe0)}.qt-lb{background:linear-gradient(180deg,#fbbf24,#d97706)}.qt-shop{background:linear-gradient(180deg,#34d399,#059669)}.qt-guide{background:linear-gradient(180deg,#a78bfa,#6d28d9)}
+#screen-home .modes .mode-card.m-code{grid-column:auto;min-height:0!important}
 #questHost .quest-card{margin:0;box-shadow:none;border:0;padding:0}
 @media(max-width:340px){.t-tile b{font-size:12.5px}.qt{font-size:11px}.mtabs button{font-size:12.5px}}
 .res-quest{display:block;width:100%;margin:0 0 8px;padding:10px 12px;border:0;border-radius:14px;background:var(--surface2);color:var(--ink2);font:700 12.5px var(--font-body);text-align:center;transition:transform .12s}
@@ -659,25 +632,12 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{
 @keyframes drift{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:.8}50%{transform:translate3d(var(--sw),-55vh,0)}90%{opacity:.6}100%{transform:translate3d(0,-120vh,0);opacity:0}}
 #ambient b{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;opacity:0;animation:twinkle 3.2s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.95;transform:scale(1.5)}}
-/* Logo: gentle wave + shine sweep */
-.title span,.title em{animation:logoWave 3.2s ease-in-out infinite}.title em{animation-delay:.35s}
-@keyframes logoWave{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.title{position:relative;overflow:hidden}.title::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:shine 5s ease-in-out infinite 1.2s}
-@keyframes shine{0%{left:-40%}28%,100%{left:140%}}
+@keyframes shine{0%,65%{transform:translateX(0) skewX(-20deg)}94%,100%{transform:translateX(700%) skewX(-20deg)}}
 /* PLAY: shimmer sweep + nudging arrow */
 .play-big::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:22%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite .6s;pointer-events:none}
 .play-big b .icn{animation:nudge 1.4s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
-/* Mode icons bob, each on its own beat */
-.mode-card .art{animation:bob 3.4s ease-in-out infinite}
-.mode-card:nth-child(2n) .art{animation-delay:-.8s}.mode-card:nth-child(3n) .art{animation-delay:-1.6s}.mode-card:nth-child(5n) .art{animation-delay:-2.4s}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-3deg)}}
-.mode-card:active .art{animation:none;transform:scale(1.15) rotate(-6deg);transition:transform .15s var(--ease-pop)}
-/* Spin tile calls for attention when ready */
-.t-spin:not(.used) .art{animation:wiggle 4s ease-in-out infinite}
-@keyframes wiggle{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-14deg) scale(1.1)}80%{transform:rotate(12deg) scale(1.1)}86%{transform:rotate(-8deg)}92%{transform:rotate(5deg)}}
-.t-quest .art,.t-daily .art{animation:bob 3.8s ease-in-out infinite}
-.ev-strip{position:relative;overflow:hidden}.ev-strip::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:18%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:shine 4.4s ease-in-out infinite 2s;pointer-events:none}
 /* Orb: ripple ring on every guess, burst on win */
 .orb{position:relative}.orb::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid rgba(255,255,255,.9);opacity:0;pointer-events:none}
 .orb.ripple::before{animation:ripple .65s ease-out}
@@ -967,8 +927,10 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
 @media(max-width:340px){.on-ticket .on-code span{width:40px;height:54px}.on-modes-strip b{font-size:12px}.cb-slots i{min-height:46px;font-size:20px}}
 .on-input .fld::placeholder{font-size:15px;font-weight:700;color:#9aa1b8}.on-input .fld::-webkit-outer-spin-button,.on-input .fld::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.on-input .fld{-moz-appearance:textfield}
 </style>
+<link rel="stylesheet" href="sky.css">
+<link rel="preload" as="image" href="assets/sky/title.webp">
 </head>
-<body>
+<body data-screen="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></symbol>
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14"/><path d="M15 6v14"/></symbol>
@@ -1036,48 +998,84 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
 <symbol id="a-zap" viewBox="0 0 48 48"><path d="M29 3 9 27h13l-4 18 21-26H26z" fill="#ffd23f" stroke="#f29f05" stroke-width="2.5" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
+<div class="sky" aria-hidden="true"></div>
 <div class="app">
-  <!-- HUD -->
-  <div class="hud">
-    <div class="ava" id="avaLvl">1</div>
-    <div class="hud-mid">
-      <div class="name" id="rankBadge">Novice</div>
-      <div class="xp-track"><div class="xp-fill" id="xpFill" style="transform:scaleX(0)"></div><span class="xp-text" id="xpText">0/100</span></div>
-    </div>
-    <div class="pill" title="Win streak"><svg class="art " width="22" height="22" aria-hidden="true"><use href="#a-flame"/></svg><span id="streakVal">0</span></div>
-    <div class="pill"><svg class="art " width="22" height="22" aria-hidden="true"><use href="#a-coin"/></svg><span id="coinVal">250</span></div>
-  </div>
+  <header class="hud">
+    <button id="profileBtn" title="Player profile">
+      <span class="ava" id="avaLvl">1</span>
+      <span class="hud-mid">
+        <span class="name" id="rankBadge">Guest · Novice</span>
+        <span class="xp-track"><span class="xp-fill" id="xpFill"></span><span class="xp-text" id="xpText">0/100</span></span>
+      </span>
+    </button>
+    <span class="pill" title="Win streak"><svg class="art" aria-hidden="true"><use href="#a-flame"/></svg><span id="streakVal">0</span></span>
+    <button class="pill" id="coinsBtn" title="Coin shop"><svg class="art" aria-hidden="true"><use href="#a-coin"/></svg><span id="coinVal">250</span></button>
+    <button class="round" id="lbHome" aria-label="Weekly leaderboard" title="Weekly leaderboard"><i class="sprite trophy"></i></button>
+    <button class="round" id="hudSound" aria-label="Sound" title="Sound"><svg class="icn" aria-hidden="true"><use href="#i-volume"/></svg></button>
+    <button class="round" id="settingsHome" aria-label="Settings" title="Settings"><svg class="art" width="30" height="30" aria-hidden="true"><use href="#a-gear"/></svg></button>
+  </header>
 
-  <!-- HOME -->
   <section class="screen active" id="screen-home">
-    <div class="title" aria-label="Number Quest"><span>NUMBER</span><em>QUEST</em></div>
-    <button class="play-big" id="playBig"><b><svg class="icn icn-lg" aria-hidden="true"><use href="#i-play"/></svg>PLAY</b><small id="playSub">Level 1 · World 1</small><i id="campFill"></i></button>
-    <div class="hl">Today</div>
-    <div class="today">
-      <div class="t-tile t-daily" id="dailyTile"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-gift"/></svg><b>Daily</b><small id="dailyText"></small><button id="dailyBtn">GO</button></div>
-      <button class="t-tile t-spin" id="spinOpen"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-coin"/></svg><b>Daily Spin</b><small id="spinSub">Free coins</small><i class="t-dot" id="spinDot"></i></button>
-      <button class="t-tile t-quest" id="questOpen"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-target"/></svg><b>Quests</b><small id="questSub">3 today</small><i class="t-dot" id="questDot"></i></button>
+    <h1 class="wordmark"><img src="assets/sky/title.webp" alt="Number Quest" fetchpriority="high"></h1>
+    <button class="play-big" id="playBig">
+      <b><svg class="icn" aria-hidden="true"><use href="#i-play"/></svg><span id="playLabel">PLAY</span></b>
+      <small id="playSub">Level 1 · World 1</small><i id="campFill"></i>
+    </button>
+    <div class="bounties">
+      <button id="dailyBtn"><i class="sprite calendar"></i><b>Daily<span> Challenge</span></b><small id="dailyText"></small></button>
+      <button id="spinOpen"><i class="sprite wheel"></i><b>Daily Spin</b><small id="spinSub"></small><i class="t-dot" id="spinDot"></i></button>
+      <button id="questOpen"><i class="sprite scroll"></i><b>Quests</b><small id="questSub"></small><i class="t-dot" id="questDot"></i></button>
+      <button id="giftOpen"><i class="sprite gift"></i><b>Rewards</b><small id="giftSub"></small><i class="t-dot" id="giftDot"></i></button>
     </div>
-    <button class="ev-strip" id="evStrip"><b>Weekly event</b><span id="evText">Double coins</span><i>Play ›</i></button>
-    <div class="hl">Game modes</div>
-    <div class="mtabs" id="modeTabs"><button class="on" data-tab="a">Classic <em>6</em></button><button data-tab="b">Brain twists <em>4</em></button></div>
-    <div class="modes" id="modesA"><button class="mode-card m-classic" data-goto="game" data-mode="classic"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-target"/></svg><h3>Classic</h3></button><button class="mode-card m-timed" data-goto="game" data-mode="timed"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-clock"/></svg><h3>Rush</h3></button><button class="mode-card m-duel" data-goto="game" data-mode="duel"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-bot"/></svg><h3>AI Duel</h3></button><button class="mode-card m-zen" data-goto="game" data-mode="zen"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-leaf"/></svg><h3>Zen</h3></button><button class="mode-card m-reverse" data-goto="game" data-mode="reverse"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-swap"/></svg><h3>Reverse</h3></button><button class="mode-card m-survival" data-goto="game" data-mode="survival"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-heart"/></svg><h3>Survival</h3></button></div>
-    <div class="modes modes-b" id="modesB" hidden><button class="mode-card m-hotcold" data-goto="game" data-mode="hotcold"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-flame"/></svg><h3>Hot &amp; Cold</h3></button><button class="mode-card m-detective" data-goto="game" data-mode="detective"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-eye"/></svg><h3>Detective</h3></button><button class="mode-card m-bomb" data-goto="game" data-mode="bomb"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-zap"/></svg><h3>Bomb</h3></button><button class="mode-card m-code" data-goto="game" data-mode="code"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-lock"/></svg><h3>Code Breaker</h3></button></div>
-    <div class="hl">More</div>
-    <div class="quick">
-      <button class="qt qt-online" id="onlineBtn"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-online"/></svg><span>Online</span></button>
-      <button class="qt qt-lb" id="lbHome"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-trophy"/></svg><span>Leaderboard</span></button>
-      <button class="qt qt-shop" id="shopHome"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-gift"/></svg><span>Shop</span></button>
-      <button class="qt qt-guide" id="guideHome"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-bot"/></svg><span>Guide</span></button>
+    <div class="deck">
+      <div id="modeTabs">
+        <button aria-label="Previous game modes" class="deck-arrow"></button>
+        <h2 id="deckName" aria-live="polite">Game Modes</h2>
+        <button aria-label="More game modes" class="deck-arrow"></button>
+      </div>
+      <div class="modes" id="modesA">
+        <button class="mode-card m-classic" data-goto="game" data-mode="classic"><i class="sprite"></i><h3>Classic</h3></button>
+        <button class="mode-card m-timed" data-goto="game" data-mode="timed"><i class="sprite"></i><h3>Timed Rush</h3></button>
+        <button class="mode-card m-duel" data-goto="game" data-mode="duel"><i class="sprite"></i><h3>AI Duel</h3></button>
+        <button class="mode-card m-zen" data-goto="game" data-mode="zen"><i class="sprite"></i><h3>Zen</h3></button>
+        <button class="mode-card m-reverse" data-goto="game" data-mode="reverse"><i class="sprite"></i><h3>Reverse</h3></button>
+        <button class="mode-card m-survival" data-goto="game" data-mode="survival"><i class="sprite"></i><h3>Survival</h3></button>
+      </div>
+      <div class="modes modes-b" id="modesB" hidden>
+        <button class="mode-card m-hotcold" data-goto="game" data-mode="hotcold"><i class="sprite"></i><h3>Hot &amp; Cold</h3></button>
+        <button class="mode-card m-detective" data-goto="game" data-mode="detective"><i class="sprite"></i><h3>Detective</h3></button>
+        <button class="mode-card m-bomb" data-goto="game" data-mode="bomb"><i class="sprite"></i><h3>Bomb</h3></button>
+        <button class="mode-card m-code" data-goto="game" data-mode="code"><i class="sprite"></i><h3>Code Breaker</h3></button>
+      </div>
+      <button id="evStrip" title="Play this week’s featured mode"><svg class="art" width="20" height="20" aria-hidden="true"><use href="#a-coin"/></svg><span id="evText"></span><span aria-hidden="true">›</span></button>
     </div>
+  </section>
 
+  <section class="screen" id="screen-sky" aria-label="Sky Run">
+    <div class="g-bar">
+      <button class="icon-btn" id="skyHome" aria-label="Home"><svg class="icn"><use href="#i-home"/></svg></button>
+      <h2>Sky Run</h2>
+      <button class="icon-btn" id="skyPause" aria-label="Pause" disabled><svg class="icn"><use href="#i-pause"/></svg></button>
+    </div>
+    <div class="run-panel">
+      <div class="run-stats"><div>Score<b id="skyScore">0</b></div><div>Time<b id="skyTime">45s</b></div><div>Chain<b id="skyChain">×1</b></div></div>
+      <div class="sky-clock"><i id="skyBar"></i></div>
+      <div class="sky-signal" aria-live="polite"><i class="sprite comet"></i><div><h3 id="skyCall"></h3><p id="skyNote"></p></div></div>
+      <div id="skyBoard"></div>
+      <div id="skyPrompt">
+        <i class="sprite comet"></i><h2 id="skyHeadline"></h2>
+        <p id="skyDetail"></p><strong id="skyBest"></strong>
+        <button class="btn btn-teal" id="skyStart">Start run</button>
+        <button class="btn btn-outline" id="skyExit">Back home</button>
+      </div>
+    </div>
   </section>
 
   <!-- ONLINE -->
   <section class="screen" id="screen-chat">
     <div class="ch-head"><button class="ch-back" id="chBack" aria-label="Back">‹</button><div><h2>Ask the Guide</h2><small>Tips and how to play. English or Roman Urdu.</small></div></div>
     <div class="ch-log" id="chLog"></div>
-    <div class="ch-chips" id="chChips"><button data-q="Give me a tip">Tips</button><button data-q="How to play">How to play</button><button data-q="Best strategy">Strategy</button><button data-q="Power-ups">Power-ups</button><button data-q="Game modes">Modes</button><button data-q="How do ranks work">Ranks</button><button data-q="Online rooms">Online</button><button data-q="My stats">My stats</button></div>
+    <div class="ch-chips" id="chChips"><button data-q="Sky Run">Sky Run</button><button data-q="Give me a tip">Tips</button><button data-q="How to play">How to play</button><button data-q="Best strategy">Strategy</button><button data-q="Power-ups">Power-ups</button><button data-q="Game modes">Modes</button><button data-q="How do ranks work">Ranks</button><button data-q="Online rooms">Online</button><button data-q="My stats">My stats</button></div>
     <div class="ch-bar"><input class="fld" id="chIn" maxlength="200" autocomplete="off" placeholder="Ask a question"><button class="btn btn-teal" id="chSend">Send</button></div>
   </section>
   <section class="screen" id="screen-online">
@@ -1123,7 +1121,7 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
       <div class="stage">
         <div class="timer-text" id="timerText"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-clock"/></svg> <span id="timerNum">60s</span></div><div class="timerbar" id="timerBar"><div class="timer-fill" id="timerFill" style="transform:scaleX(1)"></div></div>
         <div class="stage-main">
-          <div class="orb pulse" id="orb"><span id="orbText">?</span></div>
+          <div class="orb pulse" id="orb"><i class="sprite crystal" aria-hidden="true"></i><span id="orbText">?</span></div>
           <div class="stage-text" aria-live="polite"><h2 id="heroTitle">I'm thinking of a number…</h2><p id="heroSub"></p><div class="fb-main" id="fbMain">Make your first guess</div><div class="fb-sub" id="fbSub"></div></div>
         </div>
         <div class="meta-row">
@@ -1135,7 +1133,8 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
         <div class="combo-badge" id="comboBadge"></div>
       </div>
       <div class="survival-bar" id="survivalBar"><span id="survRound">Round 1</span><span id="survLives">♥♥♥ Lives</span><span id="survScore">Score 0</span></div>
-      <div><div class="meter-track" title="Proximity: cold to hot"><div class="meter-fill" id="meterFill"></div></div><div class="range-track"><div class="range-fill" id="rangeFill"></div><div id="dots"></div></div><div class="range-nums"><span id="lowNum">1</span><span>Possible range</span><span id="highNum">50</span></div></div>
+      <div class="scope"><div class="meter-track" title="Proximity: cold to hot"><div class="meter-fill" id="meterFill"></div></div><div class="range-track"><div class="range-fill" id="rangeFill"></div><div id="dots"></div></div><div class="range-nums"><span id="lowNum">1</span><span id="rangeCaption">Tap the range to aim</span><span id="highNum">50</span></div>
+        <input type="range" id="rangePick" aria-label="Slide to choose a guess" step="1" min="1" max="50"></div>
       <div class="history-line"><div id="historyEmpty" class="empty">No guesses yet</div><div class="chips" id="chips"></div><span id="historyCount">0 guesses</span></div>
       <div class="clue-box" id="clueBox"></div>
       <div id="aiLog"></div>
@@ -1202,6 +1201,7 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
       <div class="stat-card sc-red"><svg class="art" width="30" height="30" aria-hidden="true"><use href="#a-flame"/></svg><div><label>Best Streak</label><strong id="stBestStreak">0</strong></div></div>
       <div class="stat-card sc-blue"><svg class="art" width="30" height="30" aria-hidden="true"><use href="#a-target"/></svg><div><label>Avg. Guesses</label><strong id="stAvg">—</strong></div></div>
       <div class="stat-card sc-purple"><svg class="art" width="30" height="30" aria-hidden="true"><use href="#a-zap"/></svg><div><label>Survival</label><strong id="stSurvival">0</strong></div></div>
+      <div class="stat-card sc-blue"><i class="sprite comet" style="font-size:32px"></i><div><label>Sky Run best</label><strong id="stSky">0</strong></div></div>
       <div class="stat-card sc-teal"><svg class="art" width="30" height="30" aria-hidden="true"><use href="#a-map"/></svg><div><label>Campaign</label><strong id="stStars">0 / 60</strong></div></div>
     </div></div>
     <div class="tab-page" id="tab-top"><div class="lb" id="leaderboard"></div><button class="list-btn" id="awWeekly"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> Weekly leaderboard</span><span>›</span></button></div>
@@ -1221,7 +1221,7 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
     <div class="set-card set-prefs">
       <div class="set-row" data-sw="swSound"><span class="tile-ic" style="--t:#2a9df4"><svg class="icn" aria-hidden="true"><use href="#i-volume"/></svg></span><div><b>Sound</b><p>Tap sounds and win jingles</p></div><button class="switch on" id="swSound" aria-label="Toggle sound"></button></div>
       <div class="set-row" data-sw="swVibrate"><span class="tile-ic" style="--t:#7432d9"><svg class="icn" aria-hidden="true"><use href="#i-phone"/></svg></span><div><b>Vibration</b><p>Buzz on wrong guesses and wins</p></div><button class="switch on" id="swVibrate" aria-label="Toggle vibration"></button></div>
-      <div class="set-row" data-sw="swAnim"><span class="tile-ic" style="--t:#f59e0b"><svg class="icn" aria-hidden="true"><use href="#i-sparkle"/></svg></span><div><b>Animations &amp; Confetti</b><p>Bubbles, bursts and celebrations</p></div><button class="switch on" id="swAnim" aria-label="Toggle animations"></button></div>
+      <div class="set-row" data-sw="swAnim"><span class="tile-ic" style="--t:#f59e0b"><svg class="icn" aria-hidden="true"><use href="#i-sparkle"/></svg></span><div><b>Animations &amp; Confetti</b><p>Stars, bursts and celebrations</p></div><button class="switch on" id="swAnim" aria-label="Toggle animations"></button></div>
       <div class="set-row" data-sw="swCoach"><span class="tile-ic" style="--t:#16a34a"><svg class="icn" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Smart Coach</b><p>Hints about your next best guess</p></div><button class="switch on" id="swCoach" aria-label="Toggle coach"></button></div>
     </div>
 
@@ -1244,13 +1244,19 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
     <div class="sec-head"><h2>Danger zone</h2></div>
     <button class="list-btn restore-btn" id="restoreAllBtn" hidden><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> <b id="restoreAllTxt">Undo reset</b></span><span>›</span></button>
     <button class="list-btn danger-btn" id="resetAllBtn"><span class="lbl"><span class="tile-ic" style="--t:#dc2626"><svg class="icn" aria-hidden="true"><use href="#i-trash"/></svg></span><span><b>Reset All Progress</b><small>Needs a second tap. You can undo it.</small></span></span><span>›</span></button>
-    <p class="footer-note" id="footNote">Number Quest v2.32.0</p>
+    <p class="footer-note" id="footNote">Number Quest v2.33.0</p>
   </section>
 </div>
 
 <div id="ambient" aria-hidden="true"></div>
-<nav class="bottom-nav">
-  <button class="nav-btn active" data-nav="home"><span class="ni"><svg class="art " width="30" height="30" aria-hidden="true"><use href="#a-home"/></svg></span>Home</button><button class="nav-btn" data-nav="levels"><span class="ni"><svg class="art " width="30" height="30" aria-hidden="true"><use href="#a-map"/></svg></span>Map</button><button class="nav-btn play" data-nav="game"><span class="ni"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-play"/></svg></span>Play</button><button class="nav-btn" data-nav="stats"><span class="ni"><svg class="art " width="30" height="30" aria-hidden="true"><use href="#a-trophy"/></svg></span>Awards</button><button class="nav-btn" data-nav="settings"><span class="ni"><svg class="art " width="30" height="30" aria-hidden="true"><use href="#a-gear"/></svg></span>Settings</button>
+<nav class="bottom-nav" aria-label="Main">
+  <button class="nav-btn active" data-nav="home"><i class="sprite home"></i>Home</button>
+  <button class="nav-btn" data-nav="levels"><i class="sprite map"></i>Map</button>
+  <button class="nav-btn" data-nav="online" id="onlineBtn"><i class="sprite globe"></i>Online</button>
+  <button class="nav-btn" data-nav="sky" id="skyBtn"><i class="sprite comet"></i>Sky Run</button>
+  <button class="nav-btn" data-nav="stats"><i class="sprite medal"></i>Awards</button>
+  <button class="nav-btn" id="shopHome"><i class="sprite store"></i>Shop</button>
+  <button class="nav-btn" id="guideHome"><i class="sprite book"></i>Guide</button>
 </nav>
 
 <div class="overlay" id="resultOverlay"><div class="sheet">
@@ -1277,13 +1283,13 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
   <button class="btn btn-outline" id="shopClose">Close</button>
 </div></div>
 <div class="overlay" id="spinOverlay"><div class="sheet">
-  <h2>Daily Spin</h2><p class="sub" id="spinMsg"></p>
+  <i class="sprite wheel"></i><h2>Daily Spin</h2><p class="sub" id="spinMsg"></p>
   <div class="spin-num" id="spinNum">?</div>
   <button class="btn btn-amber" id="spinGo">Spin</button>
   <button class="btn btn-outline" id="spinClose">Close</button>
 </div></div>
 <div class="overlay" id="questOverlay"><div class="sheet">
-  <h2>Daily Quests</h2><div id="questHost"><div class="quest-card" id="questCard"></div></div>
+  <i class="sprite scroll"></i><h2>Daily Quests</h2><div id="questHost"><div class="quest-card" id="questCard"></div></div>
   <button class="btn btn-outline" id="questClose">Close</button>
 </div></div>
 <div class="overlay" id="pauseOverlay"><div class="sheet">
@@ -1302,22 +1308,23 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
 
 <div class="overlay" id="infoOverlay"><div class="sheet">
   <h2 id="infoTitle">How to Play</h2><div id="infoBody"></div>
+  <button class="btn btn-amber" id="tourBtn">Quick tour</button>
   <button class="btn btn-teal" id="infoCloseBtn">Got it <svg class="icn icn-sm" aria-hidden="true"><use href="#i-check"/></svg></button>
 </div></div>
 
 <div class="overlay" id="modeOverlay"><div class="sheet">
   <h2>Choose your game</h2>
   <div class="game-top" id="modeChips">
-      <button class="chip-sel m-classic active" data-mode="classic"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-target"/></svg>Classic</button>
-      <button class="chip-sel m-timed" data-mode="timed"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-clock"/></svg>Timed</button>
-      <button class="chip-sel m-zen" data-mode="zen"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-leaf"/></svg>Zen</button>
-      <button class="chip-sel m-duel" data-mode="duel"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-bot"/></svg>Duel</button>
-      <button class="chip-sel m-reverse" data-mode="reverse"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-swap"/></svg>Reverse</button>
-      <button class="chip-sel m-survival" data-mode="survival"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-heart"/></svg>Survival</button>
-      <button class="chip-sel m-hotcold" data-mode="hotcold"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-flame"/></svg>Hot &amp; Cold</button>
-      <button class="chip-sel m-detective" data-mode="detective"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-eye"/></svg>Detective</button>
-      <button class="chip-sel m-bomb" data-mode="bomb"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-zap"/></svg>Bomb</button>
-      <button class="chip-sel m-code" data-mode="code"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-lock"/></svg>Code</button>
+      <button class="chip-sel m-classic active" data-mode="classic"><i class="sprite"></i>Classic</button>
+      <button class="chip-sel m-timed" data-mode="timed"><i class="sprite"></i>Timed</button>
+      <button class="chip-sel m-zen" data-mode="zen"><i class="sprite"></i>Zen</button>
+      <button class="chip-sel m-duel" data-mode="duel"><i class="sprite"></i>Duel</button>
+      <button class="chip-sel m-reverse" data-mode="reverse"><i class="sprite"></i>Reverse</button>
+      <button class="chip-sel m-survival" data-mode="survival"><i class="sprite"></i>Survival</button>
+      <button class="chip-sel m-hotcold" data-mode="hotcold"><i class="sprite"></i>Hot &amp; Cold</button>
+      <button class="chip-sel m-detective" data-mode="detective"><i class="sprite"></i>Detective</button>
+      <button class="chip-sel m-bomb" data-mode="bomb"><i class="sprite"></i>Bomb</button>
+      <button class="chip-sel m-code" data-mode="code"><i class="sprite"></i>Code</button>
     </div>
     <div class="game-top" id="diffChips">
       <button class="chip-sel active" data-diff="easy"><b>Easy</b><small>1–50</small></button>
@@ -1329,9 +1336,10 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
 </div></div>
 
 <div class="overlay" id="rewardOverlay"><div class="sheet">
-  <h2>Daily Reward</h2><p class="sub">Come back every day for bigger prizes</p>
+  <i class="sprite chest"></i><h2>Daily Reward</h2><p class="sub">Come back every day for bigger prizes</p>
   <div class="days" id="rewardDays"></div>
   <button class="btn btn-teal" id="rewardBtn">Claim</button>
+  <button class="btn btn-outline" id="giftClose">Close</button>
 </div></div>
 
 <div class="overlay" id="updateOverlay"><div class="sheet">
@@ -1364,7 +1372,7 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
 </div></div>
 
 <div class="overlay" id="tutOverlay"><div class="sheet">
-  <div class="sheet-badge"><svg class="icn icn-xl" aria-hidden="true"><use href="#i-target"/></svg></div>
+  <i id="tourArt" class="sprite crystal"></i>
   <h2 id="tutTitle">Welcome to Number Quest!</h2><p class="sub" id="tutText"></p>
   <div id="tutDots" style="text-align:center;font-size:18px;letter-spacing:6px;margin:6px 0 14px"></div>
   <button class="btn btn-teal" id="tutNextBtn">Next</button>
@@ -1409,7 +1417,7 @@ var ACHS=[
   {id:"bomb",icon:"zap",name:"Bomb Defuser",desc:"Win a Bomb game against the AI",coins:100,test:function(p){return !!p.bombWin}},
   {id:"code",icon:"lock",name:"Code Cracked",desc:"Crack the Code Breaker code",coins:100,test:function(p){return !!p.codeWin}}
 ];
-var player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,hotcoldWin:false,detectiveWin:false,bombWin:false,codeWin:false,bestSurvival:0,unlocked:{}};
+var player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,hotcoldWin:false,detectiveWin:false,bombWin:false,codeWin:false,bestSurvival:0,bestSky:0,unlocked:{}};
 var settings={sound:true,vibrate:true,anim:true,confetti:true,coach:true};
 var campaign={unlocked:1,stars:{},level:null};
 var scores=[];
@@ -1435,7 +1443,7 @@ function num(v,min){v=Math.floor(+v);return isFinite(v)&&v>min?v:min;}
 function applySave(data){
   if(!data||data.app!=="number-quest"||!data.player)throw new Error("bad");
   var p=data.player;
-  player={coins:num(p.coins,0),xp:num(p.xp,0),level:num(p.level,1),score:num(p.score,0),played:num(p.played,0),won:num(p.won,0),revWins:num(p.revWins,0),streak:num(p.streak,0),bestStreak:num(p.bestStreak,0),fastest:(p.fastest==null?null:num(p.fastest,1)),totalWinGuesses:num(p.totalWinGuesses,0),expertWin:!!p.expertWin,timedWin:!!p.timedWin,duelWin:!!p.duelWin,reverseWin:!!p.reverseWin,perfectWin:!!p.perfectWin,hotcoldWin:!!p.hotcoldWin,detectiveWin:!!p.detectiveWin,bombWin:!!p.bombWin,codeWin:!!p.codeWin,bestSurvival:num(p.bestSurvival,0),unlocked:(p.unlocked&&typeof p.unlocked==="object")?p.unlocked:{}};
+  player={coins:num(p.coins,0),xp:num(p.xp,0),level:num(p.level,1),score:num(p.score,0),played:num(p.played,0),won:num(p.won,0),revWins:num(p.revWins,0),streak:num(p.streak,0),bestStreak:num(p.bestStreak,0),fastest:(p.fastest==null?null:num(p.fastest,1)),totalWinGuesses:num(p.totalWinGuesses,0),expertWin:!!p.expertWin,timedWin:!!p.timedWin,duelWin:!!p.duelWin,reverseWin:!!p.reverseWin,perfectWin:!!p.perfectWin,hotcoldWin:!!p.hotcoldWin,detectiveWin:!!p.detectiveWin,bombWin:!!p.bombWin,codeWin:!!p.codeWin,bestSurvival:num(p.bestSurvival,0),bestSky:num(p.bestSky,0),unlocked:(p.unlocked&&typeof p.unlocked==="object")?p.unlocked:{}};
   var st=data.settings; if(st)settings={sound:st.sound!==false,vibrate:st.vibrate!==false,anim:st.anim!==false,confetti:st.confetti!==false,coach:st.coach!==false};
   var c=data.campaign; if(c){var stars={};for(var i=1;i<=20;i++){var v=c.stars&&Math.floor(+c.stars[i]);if(v>=1)stars[i]=Math.min(3,v);}campaign={unlocked:Math.min(20,num(c.unlocked,1)),stars:stars,level:(campaign&&campaign.level)||null};}
   var OKM=["Classic","Timed Rush","Zen Mode","AI Duel","Daily Challenge","Campaign","Reverse","Survival","Hot & Cold","Detective","Bomb","Code Breaker"],OKD=["easy","medium","hard","expert","daily","run"];
@@ -1444,8 +1452,16 @@ function applySave(data){
 }
 function addScore(e){scores.push(e);scores.sort(function(a,b){return b.pts-a.pts});scores.length=Math.min(scores.length,20);}
 function later(fn,ms){G.pending=setTimeout(fn,ms);}
-function showResult(ms){later(function(){var st=$("resStars");if(st&&st.querySelector("span"))st.textContent=st.textContent;starsPop();$("resultOverlay").classList.add("show");},ms);}
-function renderDaily(){var done=meta.dailyDate===today();$("dailyBtn").textContent=done?"DONE":"GO";$("dailyBtn").classList.toggle("done",done);$("dailyText").textContent=done?"Come back tomorrow":"Win +80 coins";}
+function showResult(ms){later(function(){$("resEmoji").classList.toggle("victory",!!$("resEmoji").querySelector('use[href="#i-trophy"]'));
+  var st=$("resStars");if(st&&st.querySelector("span"))st.textContent=st.textContent;starsPop();$("resultOverlay").classList.add("show");},ms);}
+function renderDaily(){
+  var done=meta.dailyDate===today(), claimed=meta.rewardDate===today();
+  $("dailyBtn").classList.toggle("done",done);
+  $("dailyText").textContent=done?"Complete":"Win 80 coins";
+  $("giftDot").hidden=claimed;
+  $("giftOpen").classList.toggle("claimed",claimed);
+  $("giftSub").textContent=claimed?"Claimed":"Claim "+REWARDS[rewardDayNow()-1]+" coins";
+}
 function $(id){return document.getElementById(id)}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
 function beep(f,d,type){if(!settings.sound)return;try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(.12,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+(d||.12));o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+(d||.12));}catch(e){}}
@@ -1462,7 +1478,10 @@ function showScreen(name){
   if(cur&&cur.id==="screen-"+name)return; /* already here: no re-render, no scroll jump */
   screenEls.forEach(function(s){s.classList.remove("active")});
   $("screen-"+name).classList.add("active");
-  document.body.classList.toggle("playing",name==="game");
+  document.body.classList.toggle("playing",name==="game"||name==="sky");
+  document.body.dataset.screen=name;
+  if(name==="sky")skyRun.open();
+  else if(cur&&cur.id==="screen-sky")skyRun.leave();
   navEls.forEach(function(b){b.classList.toggle("active",b.getAttribute("data-nav")===name)});
   window.scrollTo(0,0); /* instant: smooth-scrolling a fresh screen only feels slow */
   if(name==="stats")renderStats(); if(name==="levels")renderLevels(); if(name==="home")renderHome();
@@ -1479,7 +1498,11 @@ function updateHUD(){ if(typeof applyEquip==="function")applyEquip();
   hudSet("rankBadge",(acct&&acct.username?acct.username:"Guest")+" · "+rankFor(player.level).name);
   hudSet("avaLvl",player.level); updateComboBadge(); persist(); }
 function updateComboBadge(){ var m=comboMult(); var b=$("comboBadge"); if(m>1&&!G.over){ b.textContent="COMBO ×"+m+" — "+player.streak+" win streak bonus"; b.classList.add("show"); } else b.classList.remove("show"); }
-function renderHome(){ renderQuests(); var n=campaign.unlocked, done=Object.keys(campaign.stars).length; $("playSub").textContent=done>=20?"All 20 levels cleared!":"Level "+n+" · World "+worldOf(n); setBar($("campFill"),done/20); renderDaily(); persist(); }
+function renderHome(){ renderQuests(); var n=campaign.unlocked, done=Object.keys(campaign.stars).length;
+  var resume=G.lastMode&&!G.over&&(G.guesses.length||G.input||Object.keys(G.used||{}).length||G.triesLeft>cfg().tries||G.revPhase==="guess"||G.survRound>1&&G.survActive||G.mode==="timed"&&G.timeLeft<60);
+  $("playBig").classList.toggle("resume",!!resume);
+  $("playLabel").textContent=resume?"RESUME":"PLAY";
+  $("playSub").textContent=resume?$("modeLabel").textContent:done>=20?"All 20 levels cleared!":"Level "+n+" · World "+worldOf(n); setBar($("campFill"),done/20); renderDaily(); persist(); }
 function levelConfig(n){var max=[30,40,50,60,75,90,100,120,150,180,200,250,300,400,500,600,750,1000,1500,2000][n-1];var tries=Math.max(need(max),max<=100?8:(max<=300?9:10));return {min:1,max:max,tries:tries};}
 function worldOf(n){ return n<=7?1:(n<=14?2:3); }
 var CHESTS={1:150,2:300,3:500};
@@ -1525,7 +1548,7 @@ function renderLevels(){
   renderRestore();
 }
 function centerCurrent(){var c=document.querySelector(".lvn.current")||document.querySelector(".lvn.done:last-of-type");if(c&&c.scrollIntoView)c.scrollIntoView({block:"center",behavior:settings.anim?"smooth":"auto"});}
-function renderStats(){ $("stScore").textContent=player.score; $("stCoins").textContent=player.coins; var wr=player.played?Math.round(player.won/player.played*100):0; $("stWinRate").textContent=player.played?wr+"%":"—"; $("stRing").style.setProperty("--p",wr); $("stWinDetail").textContent=player.played?(player.won+" wins from "+player.played+" games"):"No games yet"; $("stBestStreak").textContent=player.bestStreak; $("stAvg").textContent=player.won>player.revWins?(player.totalWinGuesses/Math.max(1,player.won-player.revWins)).toFixed(1):"—"; $("stSurvival").textContent=player.bestSurvival||0;
+function renderStats(){ $("stSky").textContent=player.bestSky||0; $("stScore").textContent=player.score; $("stCoins").textContent=player.coins; var wr=player.played?Math.round(player.won/player.played*100):0; $("stWinRate").textContent=player.played?wr+"%":"—"; $("stRing").style.setProperty("--p",wr); $("stWinDetail").textContent=player.played?(player.won+" wins from "+player.played+" games"):"No games yet"; $("stBestStreak").textContent=player.bestStreak; $("stAvg").textContent=player.won>player.revWins?(player.totalWinGuesses/Math.max(1,player.won-player.revWins)).toFixed(1):"—"; $("stSurvival").textContent=player.bestSurvival||0;
   var cs=0,ck;for(ck=1;ck<=20;ck++)cs+=campaign.stars[ck]||0; $("stStars").textContent=cs+" / 60";
   var rk=rankFor(player.level), nx=nextRank(player.level); $("rankBig").textContent=rk.name; $("rkLvl").textContent=player.level;
   $("rankNext").textContent=nx?("Next rank: "+nx.name+" at Level "+nx.min):"Top rank reached. You are a Legend.";
@@ -1605,10 +1628,10 @@ function optimalSteps(){var d=cfg();if(G.mode==="code")return 6;return need(d.ma
 function coachSuggestion(){ if(G.mode==="bomb")return G.low+bombTab().K[bombN()]-1; return Math.floor((G.low+G.high)/2); }
 function updateCoach(){
   var box=$("coachBox");
-  if(!settings.coach||G.over||G.mode==="reverse"||G.mode==="zen"||G.mode==="hotcold"||G.mode==="detective"){box.classList.remove("show");return;}
+  if(!settings.coach||G.over||G.mode==="code"||G.mode==="reverse"||G.mode==="zen"||G.mode==="hotcold"||G.mode==="detective"){box.classList.remove("show");return;}
   if(G.mode==="bomb"){var bn=bombN();$("coachText").textContent="Coach: pick "+coachSuggestion()+". Best odds ("+Math.round(bombTab().W[bn]*100)+"% to win from here).";box.classList.add("show");return;}
   var s=coachSuggestion(); var left=G.high-G.low+1;
-  $("coachText").textContent="Coach: try "+s+" — it halves the "+left+" numbers left.";
+  $("coachText").textContent=left===1?"Only "+s+" is left. You’ve got this!":"Try "+s+" to split the "+left+" remaining numbers.";
   box.classList.add("show");
 }
 function newGame(){
@@ -1617,11 +1640,12 @@ function newGame(){
   if(!G.over&&G.guesses.length&&G.lastMode!=="reverse"&&G.lastMode!=="zen"){player.played++;player.streak=0;updateHUD();}
   if(G.daily&&meta.dailyDate===today())G.daily=false;
   G.lastMode=G.mode; G.won=false; G.used={};
+  resetPowers();
   document.querySelectorAll("#modeChips .chip-sel").forEach(function(b){b.classList.toggle("active",!G.daily&&b.getAttribute("data-mode")===G.mode)});
   $("diffChips").style.display=(G.daily||G.mode==="campaign"||G.mode==="survival"||G.mode==="detective"||G.mode==="code")?"none":"flex";
   var d=cfg(); stopTimer();
   G.secret=Math.floor(Math.random()*(d.max-d.min+1))+d.min; G.rmin=d.min; G.rmax=d.max;
-  G.triesTotal=d.tries; G.triesLeft=d.tries; G.guesses=[]; G.input=""; G.over=false; G.paused=false; G.low=d.min; G.high=d.max; G.timeLeft=60; G.aiLow=d.min; G.aiHigh=d.max; G.aiGuesses=0;
+  G.triesTotal=d.tries; G.triesLeft=d.tries; G.guesses=[]; G.input=""; $("orb").dataset.state="mystery"; G.over=false; G.paused=false; G.low=d.min; G.high=d.max; G.timeLeft=60; G.aiLow=d.min; G.aiHigh=d.max; G.aiGuesses=0;
   G.revPhase="set"; G.revCount=0;
   document.body.classList.toggle("nodir",G.mode==="hotcold"||G.mode==="detective"||G.mode==="code");document.body.classList.toggle("nometer",G.mode==="detective"||G.mode==="bomb"||G.mode==="code");
   if(G.mode==="code")G.secret=cbSecret();
@@ -1658,10 +1682,31 @@ function newGame(){
   updateDisplay(); renderHearts(); updateRange(); updateCoach(); updateComboBadge(); startTimer();
 }
 function updateSurvivalBar(){ $("survRound").textContent="Round "+G.survRound; $("survLives").textContent="♥".repeat(G.survLives)+" Lives: "+G.survLives; $("survScore").textContent="Score "+G.survScore; }
-function renderHearts(){ if(G.mode==="reverse"){ $("heartsLabel").textContent="AI hunts you"; return; } if(G.triesTotal>=999){$("heartsLabel").textContent="∞ tries";return;} var s=""; for(var i=0;i<Math.min(G.triesTotal,10);i++) s+='<svg class="'+(i<G.triesLeft?"heart-on":"heart-off")+'" aria-hidden="true"><use href="#i-heart"/></svg>'; $("heartsLabel").innerHTML=s+(G.triesTotal>10?" ×"+G.triesLeft:""); }
-function updateRange(){var d=cfg();var total=Math.max(1,d.max-d.min);var left=(G.low-d.min)/total;var w=Math.max(.03,(G.high-G.low)/total);$("rangeFill").style.transform="translateX("+(left*100)+"%) scaleX("+w+")";$("lowNum").textContent=G.low;$("highNum").textContent=G.high;renderDots();}
+function renderHearts(){
+  $("heartsLabel").setAttribute("aria-label",G.mode==="reverse"?"The AI is guessing":G.triesTotal>=999?"Unlimited tries":G.triesLeft+" tries left");
+   if(G.mode==="reverse"){ $("heartsLabel").textContent="AI hunts you"; return; } if(G.triesTotal>=999){$("heartsLabel").textContent="∞ tries";return;} var s=""; for(var i=0;i<Math.min(G.triesTotal,10);i++) s+='<svg class="'+(i<G.triesLeft?"heart-on":"heart-off")+'" aria-hidden="true"><use href="#i-heart"/></svg>'; $("heartsLabel").innerHTML=s+(G.triesTotal>10?" ×"+G.triesLeft:""); }
+function updateRange(){
+  var d=cfg(), picker=$("rangePick");
+  $("rangeFill").parentElement.classList.remove("aiming");
+  picker.disabled=["hotcold","code","detective","reverse"].includes(G.mode);
+  $("rangeCaption").textContent=picker.disabled?"Possible range":"Tap the range to aim";
+  if(!picker.disabled){
+    picker.min=d.min; picker.max=d.max;
+    picker.value=Math.floor((G.low+G.high)/2);
+  }
+  var total=d.max-d.min+1, left=(G.low-d.min)/total, w=(G.high-G.low+1)/total;
+  $("rangeFill").style.transform="translateX("+(left*100)+"%) scaleX("+w+")";$("lowNum").textContent=G.low;$("highNum").textContent=G.high;renderDots();}
 function updateDisplay(){var has=G.input.length>0;$("displayValue").style.display=has?"block":"none";$("displayPh").style.display=has?"none":"block";$("displayValue").textContent=G.input;$("displayBox").classList.toggle("has",has);$("guessBtn").disabled=!has||G.over||(G.mode==="reverse"&&G.revPhase!=="set");}
-function setInput(v){G.input=v;updateDisplay();}
+$("rangePick").addEventListener("input",function(){
+  if(!G.paused&&!G.over)setInput(String(Math.max(G.low,Math.min(G.high,+this.value))));
+});
+$("rangePick").addEventListener("click",function(){if(!G.paused&&!G.over&&!this.disabled)setInput(String(Math.max(G.low,Math.min(G.high,+this.value))));});
+function setInput(v){
+  if(v&&!$("rangePick").disabled)$("rangePick").value=v;
+  var d=cfg(), value=Number(v), valid=!!v&&value>=G.low&&value<=G.high&&!$("rangePick").disabled;
+  $("rangeFill").parentElement.classList.toggle("aiming",valid);
+  if(valid)$("rangeFill").parentElement.style.setProperty("--aim",(100*(value-d.min+.5)/(d.max-d.min+1))+"%");
+  G.input=v;updateDisplay();}
 function addKey(k){if(G.over||G.paused)return;var d=cfg();if(k==="clear"){setInput("");return;}if(k==="back"){setInput(G.input.slice(0,-1));return;}if(G.input.length>=String(d.max).length)return;if(G.input==="0")G.input="";setInput(G.input+k);beep(520,.05);
   if(settings.anim){var dv=$("displayValue");dv.classList.remove("digit-pop");void dv.offsetWidth;dv.classList.add("digit-pop");}}
 function proxOf(g){var d=cfg();var dist=Math.abs(g-G.secret);var range=d.max-d.min;return {dist:dist,pct:Math.max(.04,Math.min(1,1-dist/range))};}
@@ -1703,7 +1748,7 @@ function renderQuests(){var b=$("questCard");if(!b)return;questLoad();var left=Q
     if(claim){rq.style.display="block";rq.textContent="A quest is ready. Tap to claim your coins";rq.className="res-quest ready";}
     else if(nx){rq.style.display="block";rq.textContent="Quest: "+nx[0].t+" ("+nx[1].p+"/"+nx[0].n+")";rq.className="res-quest";}
     else rq.style.display="none";}
-  var et=$("evText");if(et)et.textContent="Double coins in "+em;}
+  var et=$("evText");if(et)et.textContent="This week · 2× coins in "+em;}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".q-btn");if(t&&t.dataset.q!==undefined)questClaim(+t.dataset.q);});
 (function(){var _ss=showScreen;showScreen=function(n){var r=_ss.apply(this,arguments);if(n==="levels"){renderLevels();setTimeout(centerCurrent,380);}return r;};})();
 /* ===== v2.26.0 wow layer ===== */
@@ -1719,21 +1764,32 @@ function cbFeedback(val){var sc=cbScore(val);$("fbMain").textContent=sc[0]+(sc[0
 var SPIN=[[10,30],[20,30],[30,20],[50,12],[100,6],[250,2]];
 function spinReady(){try{return localStorage.getItem("nq_spin")!==today();}catch(e){return true;}}
 function spinPick(){var r=Math.random()*100,i,acc=0;for(i=0;i<SPIN.length;i++){acc+=SPIN[i][1];if(r<acc)return SPIN[i][0];}return 10;}
-function spinOpen(){var o=$("spinOverlay"),n=$("spinNum"),b=$("spinGo");o.classList.add("show");n.textContent="?";b.disabled=!spinReady();b.textContent=spinReady()?"Spin":"Come back tomorrow";$("spinMsg").textContent=spinReady()?"One free spin every day.":"You already spun today.";}
-function spinGo(){if(!spinReady())return;var prize=spinPick(),n=$("spinNum"),b=$("spinGo"),t=0,iv;b.disabled=true;try{localStorage.setItem("nq_spin",today());}catch(e){}
+function spinOpen(){$("spinOverlay").classList.remove("rolling");var o=$("spinOverlay"),n=$("spinNum"),b=$("spinGo");o.classList.add("show");n.textContent="?";b.disabled=!spinReady();b.textContent=spinReady()?"Spin":"Come back tomorrow";$("spinMsg").textContent=spinReady()?"One free spin every day.":"You already spun today.";}
+function spinGo(){if(!spinReady())return;
+  $("spinOverlay").classList.add("rolling");var prize=spinPick(),n=$("spinNum"),b=$("spinGo"),t=0,iv;b.disabled=true;try{localStorage.setItem("nq_spin",today());}catch(e){}
   iv=setInterval(function(){n.textContent=SPIN[Math.floor(Math.random()*SPIN.length)][0];beep(500+(t%5)*60,.05);if(++t>=(settings.anim?14:1)){clearInterval(iv);n.textContent=prize;player.coins+=prize;updateHUD();persist();$("spinMsg").textContent="+"+prize+" coins!";b.textContent="Come back tomorrow";winJingle();if(settings.confetti&&settings.anim&&prize>=50)launchConfetti();renderQuests();}},90);}
 $("spinGo").addEventListener("click",spinGo);$("spinClose").addEventListener("click",function(){$("spinOverlay").classList.remove("show");});
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#spinOpen"))spinOpen();});
-/* ===== v2.25.0 Home layout ===== */
+/* Switch between the two mode pages. */
 (function(){
-  var tabs=$("modeTabs"),A=$("modesA"),B=$("modesB");
-  function showTab(t){var a=t==="a";A.hidden=!a;B.hidden=a;[].forEach.call(tabs.children,function(x){x.classList.toggle("on",x.dataset.tab===t);});var g=a?A:B;g.classList.remove("swap");void g.offsetWidth;g.classList.add("swap");try{sessionStorage.setItem("nq_tab",t);}catch(e){}beep(420,.05);}
-  tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(b)showTab(b.dataset.tab);});
-  try{if(sessionStorage.getItem("nq_tab")==="b")showTab("b");}catch(e){}
+  var tabs=$("modeTabs"),A=$("modesA"),B=$("modesB"),finger;
+  function flip(){
+    A.hidden=!A.hidden; B.hidden=!A.hidden;
+    $("deckName").textContent=A.hidden?"Brain Twists":"Game Modes";
+    beep(490,.06);
+  }
+  tabs.addEventListener("click",function(e){if(e.target.closest("button"))flip();});
+  var deck=tabs.parentElement;
+  deck.addEventListener("touchstart",function(e){finger=e.touches[0];},{passive:true});
+  deck.addEventListener("touchend",function(e){
+    var end=e.changedTouches[0];
+    if(finger && Math.abs(end.clientX-finger.clientX)>55 && Math.abs(end.clientY-finger.clientY)<35)flip();
+    finger=null;
+  },{passive:true});
   $("questOpen").addEventListener("click",function(){renderQuests();$("questOverlay").classList.add("show");});
-  $("resQuest").addEventListener("click",function(){$("resultOverlay").classList.remove("show");renderQuests();$("questOverlay").classList.add("show");});
+  $("resQuest").addEventListener("click",function(){renderQuests();$("questOverlay").classList.add("show");});
   $("questClose").addEventListener("click",function(){$("questOverlay").classList.remove("show");});
-  $("dailyTile").addEventListener("click",function(e){if(!e.target.closest("button"))$("dailyBtn").click();});
+
   $("evStrip").addEventListener("click",function(){var m=evMode(),c=document.querySelector('.mode-card[data-mode="'+m+'"]');if(c)c.click();});
 })();
 
@@ -1795,7 +1851,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 $("shopHome").addEventListener("click",function(){renderShop();$("shopOverlay").classList.add("show");});$("shopClose").addEventListener("click",function(){$("shopOverlay").classList.remove("show");});
 applyEquip();
 /* ===== Part 16: juice ===== */
-function renderDots(){var el=$("dots");if(!el)return;if(G.mode==="hotcold"||G.mode==="detective"||G.mode==="bomb"||G.mode==="reverse"||!G.guesses){el.innerHTML="";return;}
+function renderDots(){var el=$("dots");if(!el)return;if(G.mode==="hotcold"||G.mode==="detective"||G.mode==="bomb"||G.mode==="reverse"||G.mode==="code"||!G.guesses){el.innerHTML="";return;}
   var d=cfg(),t=Math.max(1,d.max-d.min);el.innerHTML=G.guesses.map(function(g){var pc=Math.max(0,Math.min(1,1-Math.abs(g-G.secret)/t));return '<i style="left:'+((g-d.min)/t*100)+'%;background:hsl('+Math.round(210-210*pc)+',85%,52%)"></i>';}).join("");}
 function flash(ok){if(!settings.anim)return;if(ok){var o=$("orb");o.classList.remove("burst");void o.offsetWidth;o.classList.add("burst");setTimeout(function(){o.classList.remove("burst");},2800);}var b=document.body;b.classList.remove("fl-ok","fl-bad");void b.offsetWidth;b.classList.add(ok?"fl-ok":"fl-bad");setTimeout(function(){b.classList.remove("fl-ok","fl-bad");},520);}
 function countUp(id,pre,n){var el=$(id);if(!settings.anim||n<=0){el.textContent=pre+n;return;}var t0=performance.now(),D=900;el.classList.remove("pop-num");(function f(t){var k=Math.min(1,(t-t0)/D);el.textContent=pre+Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);else{void el.offsetWidth;el.classList.add("pop-num");}})(t0);}
@@ -1886,7 +1942,7 @@ function reverseLock(){
 function reverseAiGuess(){
   if(G.low>G.high){ $("fbMain").textContent="That can't be right…"; $("fbSub").textContent="Your answers don't match any number in range — the hints contradicted each other. Round over."; loseReverse(true); return; }
   G.revGuess=Math.floor((G.low+G.high)/2); G.revCount++;
-  $("orbText").textContent=G.revGuess;
+  $("orb").dataset.state="answer";$("orbText").textContent=G.revGuess;
   $("fbMain").textContent="AI guesses: "+G.revGuess; $("fbMain").className="fb-main";
   $("fbSub").textContent="AI attempt #"+G.revCount+" • Possible range "+G.low+" – "+G.high+". Is your number Higher or Lower?";
   $("reverseControls").className="reverse-controls show"; $("reverseHint").style.display="block";
@@ -1943,13 +1999,16 @@ function loseReverse(contradiction){
   showResult(400);
 }
 function doGuess(){
-  if(G.mode==="reverse"&&G.revPhase==="set"){ reverseLock(); return; }
+  if(G.mode==="reverse"){if(!G.over&&!G.paused&&G.revPhase==="set")reverseLock(); return;}
   if(G.over||G.paused)return; var d=cfg(); var val=parseInt(G.input,10); if(isNaN(val))return;
   if(val<d.min||val>d.max){$("fbMain").textContent="Out of range!";$("fbMain").className="fb-main warm";$("fbSub").textContent="Pick between "+d.min+" and "+d.max+".";shakeOrb();beep(180,.15,"sawtooth");buzz(80);return;}
   if(G.mode==="bomb"&&(val<G.low||val>G.high)){$("fbMain").textContent="Not safe to pick";$("fbMain").className="fb-main warm";$("fbSub").textContent="The bomb is somewhere in "+G.low+" to "+G.high+". Pick inside it.";shakeOrb();beep(180,.15,"sawtooth");buzz(80);return;}
   if(G.guesses.indexOf(val)!==-1){$("fbMain").textContent="Already tried "+val;$("fbSub").textContent="Save your tries — pick a new number.";beep(220,.1);return;}
   if(G.mode==="detective"&&G.clues){for(var ci=0;ci<G.clues.length;ci++){if(!G.clues[ci].f(val)){$("fbMain").textContent="That breaks clue "+(ci+1);$("fbMain").className="fb-main warm";$("fbSub").textContent=G.clues[ci].t+". Pick a number that fits every clue.";shakeOrb();beep(220,.1);return;}}}
   if(G.mode==="code"&&!cbValid(val)){$("fbMain").textContent="Use 4 different digits";$("fbMain").className="fb-main warm";$("fbSub").textContent="No digit can repeat. For example 4271 is fine, 4221 is not.";shakeOrb();beep(220,.1);return;}
+  if(!$("rangePick").disabled&&(val<G.low||val>G.high)){
+    powerMsg("That’s ruled out","Try a number from "+G.low+" to "+G.high+".");setInput("");return;
+  }
   if(G.daily){meta.dailyDate=today();persist();}
   G.guesses.push(val); if(G.triesTotal<999)G.triesLeft--; var p=proxOf(val); setBar($("meterFill"),p.pct);
   if(val<G.secret)G.low=Math.max(G.low,val+1); if(val>G.secret)G.high=Math.min(G.high,val-1);
@@ -1960,7 +2019,9 @@ function doGuess(){
   else if(G.mode==="hotcold")hcFeedback(val,p,d);
   else if(G.mode==="detective")dtFeedback();
   else{
-  var high=val>G.secret; $("fbMain").textContent=high?"↓ Too high — try lower":"↑ Too low — try higher"; $("fbMain").className="fb-main "+(p.pct>.82?"hot":p.pct>.55?"warm":"cold");
+  var high=val>G.secret; $("orb").dataset.state=high?"lower":"higher";
+  $("orbText").textContent=high?"↓":"↑";
+  $("fbMain").textContent=high?"Go lower than "+val:"Go higher than "+val; $("fbMain").className="fb-main "+(p.pct>.82?"hot":p.pct>.55?"warm":"cold");
   $("fbSub").textContent=tempText(p.dist,d.max-d.min)+" • "+(G.triesTotal>=999?"∞ tries":G.triesLeft+" tries left")+" • Range now "+G.low+" – "+G.high+".";
   shakeOrb(); beep(high?300:380,.12); buzz(40);
   }
@@ -1997,7 +2058,7 @@ function winGame(){
   addScore({mode:daily?"Daily Challenge":MODES[G.mode].name,diff:daily?"daily":G.mode==="campaign"?("Level "+campaign.level):G.diff,guesses:used,pts:pts});
   addXP(xp); checkAch(); updateHUD(); renderHome();
   var eff=Math.min(100,Math.round(opt/Math.max(1,used)*100));
-  $("orbText").textContent=G.secret; $("orb").style.background="#16a34a"; $("orb").className="orb"+(settings.anim?" pop":"");
+  $("orb").dataset.state="answer";$("orbText").textContent=G.secret; $("orb").style.background="#16a34a"; $("orb").className="orb"+(settings.anim?" pop":"");
   $("fbMain").textContent="Correct! It was "+G.secret; $("fbMain").className="fb-main win"; $("fbSub").textContent="Solved in "+used+(used===1?" try":" tries")+" • +"+pts+" points";
   setBar($("meterFill"),1); $("coachBox").classList.remove("show");
   $("resEmoji").innerHTML='<svg class="icn icn-xl" aria-hidden="true"><use href="#i-trophy"/></svg>'; $("resTitle").textContent=G.mode==="duel"?"You beat the AI!":(used<=3?"Brilliant! Lightning fast!":"You got it!");
@@ -2008,6 +2069,7 @@ function winGame(){
   if(G.mode==="bomb"){$("fbMain").textContent="The AI had to pick the bomb!";$("resTitle").textContent="You outsmarted the AI!";$("resText").innerHTML="The bomb was <b>"+G.secret+"</b>. You made <b>"+used+" safe picks</b>"+(mult>1?" with a ×"+mult+" combo bonus":"")+".<br>Streak: "+player.streak+" • "+rankFor(player.level).name+" • Level "+player.level;$("resEff").textContent="Tip: with 3 numbers left, pick the middle one. It wins 2 times out of 3.";}
   if(G.mode==="detective"){$("resEff").textContent="Detective tip: pick the clue that removes the most numbers first.";}
   if(G.mode==="hotcold"){$("resEff").textContent="Hot & Cold tip: guess far apart at first, then use warmer/colder to close in.";}
+  if(G.mode==="code")$("resEff").textContent="Code cracked in "+used+" of 10 attempts.";
   $("resNextBtn").textContent=G.mode==="campaign"?(campaign.level<20?"Next Level":"Replay Level 20"):daily?"Play Classic":"Play Again";
   lbAdd(pts); buildShare(true,used); questEvent({won:true,used:used,mode:G.mode,diff:G.diff}); if(evOn)toast("Weekly event: double coins!"); winJingle(); flash(true); buzz([80,50,120,50,200]);
   if(settings.confetti&&settings.anim)launchConfetti();
@@ -2015,8 +2077,9 @@ function winGame(){
 }
 function newGameSurvivalRound(round,lives,score){
   G.survRound=round; G.survLives=lives; G.survScore=score; G.survActive=true;
+  resetPowers();
   var d=cfg(); stopTimer();
-  G.secret=Math.floor(Math.random()*(d.max-d.min+1))+d.min; G.rmin=d.min; G.rmax=d.max; G.triesTotal=d.tries; G.triesLeft=d.tries; G.guesses=[]; G.input=""; G.over=false; G.paused=false; G.used={}; G.low=d.min; G.high=d.max;
+  G.secret=Math.floor(Math.random()*(d.max-d.min+1))+d.min; G.rmin=d.min; G.rmax=d.max; G.triesTotal=d.tries; G.triesLeft=d.tries; G.guesses=[]; G.input=""; $("orb").dataset.state="mystery"; G.over=false; G.paused=false; G.used={}; G.low=d.min; G.high=d.max;
   $("orbText").textContent="?"; $("orb").style.background=""; $("orb").className="orb"+(settings.anim?" pulse":"");
   $("heroTitle").textContent="Survival — Round "+round; $("heroSub").textContent="Range grows every round. Lives left: "+lives+".";
   $("rangeLabel").textContent=d.label; $("modeLabel").textContent="Survival R"+round;
@@ -2037,7 +2100,7 @@ function survivalLoseRound(){
     player.played++; if(G.survRound-1>(player.bestSurvival||0)) player.bestSurvival=G.survRound-1;
     if(G.survScore>0)addScore({mode:"Survival",diff:"run",guesses:G.survRound-1,pts:G.survScore});
     checkAch(); renderHome(); updateHUD();
-    $("orbText").textContent=G.secret; $("orb").style.background="#dc2626"; $("orb").className="orb";
+    $("orb").dataset.state="answer";$("orbText").textContent=G.secret; $("orb").style.background="#dc2626"; $("orb").className="orb";
     $("resEmoji").innerHTML='<svg class="icn icn-xl" aria-hidden="true"><use href="#i-shield"/></svg>';
     $("resTitle").textContent="Survival Over — "+(G.survRound-1)+" rounds cleared";
     $("resText").innerHTML="Run score: <b>"+G.survScore+" pts</b>. The last number was <b>"+G.secret+"</b>.<br>Best run: "+(player.bestSurvival||0)+" rounds.";
@@ -2049,60 +2112,66 @@ function survivalLoseRound(){
   }
 }
 function loseGame(reason){if(G.over)return;G.over=true;stopTimer();player.played++;player.streak=0;checkAch();renderHome();updateHUD();
-  $("orbText").textContent=G.secret;$("orb").style.background="#dc2626";$("orb").className="orb";
+  $("orb").dataset.state="answer";$("orbText").textContent=G.secret;$("orb").style.background="#dc2626";$("orb").className="orb";
   $("fbMain").textContent=reason;$("fbMain").className="fb-main hot";$("fbSub").textContent="The number was "+G.secret+".";$("coachBox").classList.remove("show");
-  $("resEmoji").innerHTML='<svg class="icn icn-xl" aria-hidden="true"><use href="#i-flag"/></svg>';$("resTitle").textContent=reason;$("resText").innerHTML="The secret number was <b>"+G.secret+"</b>.<br>"+({hotcold:"Tip: use warmer/colder to close in.",detective:"Tip: check every clue before you guess.",bomb:"Tip: with 3 numbers left, pick the middle."}[G.mode]||"Tip: always guess the middle of the remaining range.");
+  $("resEmoji").innerHTML='<svg class="icn icn-xl" aria-hidden="true"><use href="#i-flag"/></svg>';$("resTitle").textContent=reason;$("resText").innerHTML="The secret number was <b>"+G.secret+"</b>.<br>"+({hotcold:"Tip: use warmer/colder to close in.",detective:"Tip: check every clue before you guess.",bomb:"Tip: with 3 numbers left, pick the middle.",code:"A bull is in the right spot. A cow needs to move."}[G.mode]||"Tip: always guess the middle of the remaining range.");
   $("resStars").textContent="☆☆☆";$("resEff").textContent="Optimal play solves "+cfg().label+" in ~"+optimalSteps()+" guesses. Turn on Smart Coach to learn the pattern.";$("resPoints").textContent="+0";$("resCoins").textContent="+0";$("resXp").textContent="+5";addXP(5);
+  if(["detective","code","bomb","hotcold"].includes(G.mode))$("resEff").textContent=G.guesses.length+" guesses this round";
   $("resNextBtn").textContent="Try Again";buildShare(false,G.guesses.length); questEvent({won:false,used:G.guesses.length,mode:G.mode,diff:G.diff}); flash(false);loseJingle();buzz([200,80,200]);
   showResult(400);
 }
 function launchConfetti(){if(!settings.anim)return;var box=$("confetti");box.innerHTML="";var colors=["#0d9488","#f59e0b","#ef4444","#3b82f6","#22c55e"];var frag=document.createDocumentFragment();for(var i=0;i<36;i++){var el=document.createElement("i");el.style.left=(Math.random()*100)+"%";el.style.background=colors[i%colors.length];el.style.animationDuration=(900+Math.random()*900)+"ms";el.style.animationDelay=(Math.random()*250)+"ms";frag.appendChild(el);}box.appendChild(frag);setTimeout(function(){box.innerHTML=""},2400);}
+function resetPowers(){
+  ["powParity","powNarrow","powReveal"].forEach(function(id){$(id).disabled=false;});
+}
 function spend(cost){if(player.coins<cost){toast("Not enough coins — win games to earn more!");beep(200,.12,"sawtooth");return false;}player.coins-=cost;updateHUD();return true;}
 function powerMsg(main,sub){$("fbMain").textContent=main;$("fbMain").className="fb-main warm";$("fbSub").textContent=sub;beep(740,.1);}
-$("powParity").addEventListener("click",function(){if(G.over||G.mode==="reverse")return;if(G.used.parity){toast("Parity already used this round");return;}if(!spend(15))return;G.used.parity=true;powerMsg("Parity Hint","The secret number is "+(G.secret%2===0?"EVEN":"ODD")+". Range: "+G.low+" – "+G.high+".");checkAch();});
-$("powNarrow").addEventListener("click",function(){if(G.over||G.mode==="reverse")return;if(G.used.narrow){toast("Narrow already used this round");return;}if(!spend(30))return;G.used.narrow=true;var d=cfg(),size=Math.ceil((G.high-G.low+1)/3),lo=G.low+Math.min(2,Math.floor((G.secret-G.low)/size))*size;G.low=lo;G.high=Math.min(G.high,lo+size-1);updateRange();updateCoach();powerMsg("Range Narrowed","The number is between "+G.low+" and "+G.high+".");});
+$("powParity").addEventListener("click",function(){if(G.over||G.mode==="reverse")return;if(G.used.parity){toast("Parity already used this round");return;}if(!spend(15))return;G.used.parity=true;$("powParity").disabled=true;powerMsg("Parity Hint","The secret number is "+(G.secret%2===0?"EVEN":"ODD")+". Range: "+G.low+" – "+G.high+".");checkAch();});
+$("powNarrow").addEventListener("click",function(){if(G.over||G.mode==="reverse")return;if(G.used.narrow){toast("Narrow already used this round");return;}if(!spend(30))return;G.used.narrow=true;$("powNarrow").disabled=true;var d=cfg(),size=Math.ceil((G.high-G.low+1)/3),lo=G.low+Math.min(2,Math.floor((G.secret-G.low)/size))*size;G.low=lo;G.high=Math.min(G.high,lo+size-1);updateRange();updateCoach();powerMsg("Range Narrowed","The number is between "+G.low+" and "+G.high+".");});
 $("powTry").addEventListener("click",function(){if(G.over||G.mode==="reverse")return;if(G.triesTotal>=999){toast("Unlimited tries already");return;}if(!spend(40))return;G.triesLeft++;G.triesTotal++;renderHearts();powerMsg("Extra Try Added","You now have "+G.triesLeft+" tries left.");});
-$("powReveal").addEventListener("click",function(){if(G.over||G.mode==="reverse")return;if(G.used.reveal){toast("Reveal already used this round");return;}if(!spend(60))return;G.used.reveal=true;var s=G.secret;var clues=[];if(s>=10)clues.push("it has "+String(s).length+" digits");var divs=[3,5,7].filter(function(n){return s%n===0});clues.push(divs.length?("divisible by "+divs.join(" & ")):"NOT divisible by 3, 5 or 7");powerMsg("Reveal Hint","Secret intel: "+clues.join(" • ")+".");});
-$("coachUseBtn").addEventListener("click",function(){ if(G.over)return; setInput(String(coachSuggestion())); beep(700,.07); toast("Coach pick filled in — hit Guess"); });
+$("powReveal").addEventListener("click",function(){if(G.over||G.mode==="reverse")return;if(G.used.reveal){toast("Reveal already used this round");return;}if(!spend(60))return;G.used.reveal=true;$("powReveal").disabled=true;var s=G.secret;var clues=[];if(s>=10)clues.push("it has "+String(s).length+" digits");var divs=[3,5,7].filter(function(n){return s%n===0});clues.push(divs.length?("divisible by "+divs.join(" & ")):"NOT divisible by 3, 5 or 7");powerMsg("Reveal Hint","Secret intel: "+clues.join(" • ")+".");});
+$("coachUseBtn").addEventListener("click",function(){ if(G.over)return; setInput(String(coachSuggestion())); beep(700,.07); });
 $("rcHigher").addEventListener("click",function(){reverseAnswer("higher");});
 $("rcLower").addEventListener("click",function(){reverseAnswer("lower");});
 $("rcCorrect").addEventListener("click",function(){reverseAnswer("correct");});
 function setMode(m){G.mode=m;G.daily=false;campaign.level=null;G.survActive=false;document.querySelectorAll("#modeChips .chip-sel").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-mode")===m)});newGame();}
-function startCampaign(lv){campaign.level=lv;G.mode="campaign";G.daily=false;G.survActive=false;showScreen("game");newGame();toast("Level "+lv+" — World "+worldOf(lv)+" • 1 to "+levelConfig(lv).max);}
+function startCampaign(lv){campaign.level=lv;G.mode="campaign";G.daily=false;G.survActive=false;showScreen("game");newGame();}
 document.querySelectorAll("#modeChips .chip-sel").forEach(function(b){b.addEventListener("click",function(){setMode(b.getAttribute("data-mode"));beep(600,.07);});});
 document.querySelectorAll("#diffChips .chip-sel").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll("#diffChips .chip-sel").forEach(function(x){x.classList.remove("active")});b.classList.add("active");G.diff=b.getAttribute("data-diff");G.daily=false;if(G.mode==="campaign"){G.mode="classic";campaign.level=null;}if(G.mode==="survival"){G.survActive=false;}newGame();beep(600,.07);});});
 document.querySelectorAll("[data-goto]").forEach(function(el){el.addEventListener("click",function(){var target=el.getAttribute("data-goto");var m=el.getAttribute("data-mode");showScreen(target);if(target==="game"&&m){setMode(m);}});});
-document.querySelectorAll(".nav-btn").forEach(function(b){b.addEventListener("click",function(){var n=b.getAttribute("data-nav");showScreen(n);if(n==="game"&&G.over)newGame();beep(540,.05);});});
+document.querySelectorAll(".nav-btn[data-nav]").forEach(function(b){b.addEventListener("click",function(){var n=b.getAttribute("data-nav");showScreen(n);beep(540,.05);});});
 $("dailyBtn").addEventListener("click",function(){if(meta.dailyDate===today()){toast("Daily Challenge already played today");return;}G.mode="classic";G.daily=true;campaign.level=null;G.survActive=false;showScreen("game");newGame();toast("Daily Challenge — good luck!");});
 $("padGrid").addEventListener("click",function(e){var b=e.target.closest("[data-key]");if(!b)return;addKey(b.getAttribute("data-key"));});
 $("clearBtn").addEventListener("click",function(){setInput("");});
 $("guessBtn").addEventListener("click",doGuess);
 $("restartBtn").addEventListener("click",function(){$("pauseOverlay").classList.remove("show");G.survActive=false;newGame();toast("New round started");});
 $("giveUpBtn").addEventListener("click",function(){$("pauseOverlay").classList.remove("show");G.paused=false;if(G.over)return;if(G.mode==="reverse"){var locked=G.revPhase==="guess";G.over=true;toast(locked?"Round ended — your secret was "+G.revSecret:"Round ended");newGame();}else if(G.mode==="survival"){G.survLives=1;survivalLoseRound();}else loseGame("You gave up");});
-$("pauseBtn").addEventListener("click",function(){if(G.over)return;G.paused=true;$("pauseOverlay").classList.add("show");});
+$("pauseBtn").addEventListener("click",function(){if(G.over||G.paused)return;G.paused=true;$("pauseOverlay").classList.add("show");});
 $("resumeBtn").addEventListener("click",function(){G.paused=false;$("pauseOverlay").classList.remove("show");});
 $("pauseHomeBtn").addEventListener("click",function(){$("pauseOverlay").classList.remove("show");stopTimer();if(G.guesses.length&&G.mode!=="zen"&&G.mode!=="reverse"){player.played++;player.streak=0;}G.over=true;G.paused=false;G.survActive=false;G.daily=false;updateHUD();showScreen("home");});
 $("soundBtn2").addEventListener("click",function(){settings.sound=!settings.sound;syncSettingsUI();toast(settings.sound?"Sound ON":"Sound OFF");if(settings.sound)beep(700,.08);});
 $("resNextBtn").addEventListener("click",function(){$("resultOverlay").classList.remove("show");if(G.mode==="campaign"&&G.won){startCampaign(Math.min(20,campaign.level+1));}else{G.survActive=false;newGame();}window.scrollTo(0,0);});
 $("resHomeBtn").addEventListener("click",function(){$("resultOverlay").classList.remove("show");G.survActive=false;showScreen("home");});
-$("gameHomeBtn").addEventListener("click",function(){showScreen("home");});
-$("modeBtn").addEventListener("click",function(){$("modeOverlay").classList.add("show");});
+$("gameHomeBtn").addEventListener("click",function(){if(!G.over&&!G.paused)showScreen("home");});
+$("modeBtn").addEventListener("click",function(){if(!G.over&&!G.paused)$("modeOverlay").classList.add("show");});
 $("modeCloseBtn").addEventListener("click",function(){$("modeOverlay").classList.remove("show");});
 document.querySelectorAll("#modeOverlay .chip-sel").forEach(function(b){b.addEventListener("click",function(){$("modeOverlay").classList.remove("show");});});
-$("playBig").addEventListener("click",function(){startCampaign(campaign.unlocked);beep(660,.08);});
+$("playBig").addEventListener("click",function(){if(this.classList.contains("resume"))showScreen("game");else startCampaign(campaign.unlocked);beep(660,.08);});
 /* Settings */
 function bindSwitch(id,key,after){$(id).addEventListener("click",function(){settings[key]=!settings[key];syncSettingsUI();if(after)after();});}
 function syncSettingsUI(){
   persist();
   $("swSound").classList.toggle("on",settings.sound); $("swVibrate").classList.toggle("on",settings.vibrate);
   $("swAnim").classList.toggle("on",settings.anim&&settings.confetti!==false); $("swCoach").classList.toggle("on",settings.coach);
+  $("hudSound").setAttribute("aria-pressed",String(settings.sound));
+  $("hudSound").querySelector("use").setAttribute("href",settings.sound?"#i-volume":"#i-volume-x");
   $("soundBtn2").innerHTML=settings.sound?'<svg class="icn icn-sm" aria-hidden="true"><use href="#i-volume"/></svg> Sound':'<svg class="icn icn-sm" aria-hidden="true"><use href="#i-volume-x"/></svg> Muted';
   document.body.classList.toggle("no-anim",!settings.anim); $("orb").classList.toggle("pulse",settings.anim&&!G.over); updateCoach();
 }
 bindSwitch("swSound","sound"); bindSwitch("swVibrate","vibrate",function(){if(settings.vibrate)buzz(60);});
 $("swAnim").addEventListener("click",function(){ var on=!(settings.anim&&settings.confetti); settings.anim=on; settings.confetti=on; syncSettingsUI(); });
 bindSwitch("swCoach","coach");
-function showInfo(title,html){$("infoTitle").textContent=title;$("infoBody").innerHTML=html;$("infoOverlay").classList.add("show");}
+function showInfo(title,html){$("tourBtn").hidden=title!=="How to Play";$("infoTitle").textContent=title;$("infoBody").innerHTML=html;$("infoOverlay").classList.add("show");}
 $("infoCloseBtn").addEventListener("click",function(){$("infoOverlay").classList.remove("show");});
 $("howBtn").addEventListener("click",function(){showInfo("How to Play",'<div class="how-step"><div class="n">1</div><div><b>Classic / Timed / Zen / Duel</b><p>Guess the secret number. ↑ go higher, ↓ go lower. Timed gives you 60s, Duel races the AI, Zen is unlimited practice.</p></div></div><div class="how-step"><div class="n">2</div><div><b>Reverse</b><p>You pick a secret number, the AI hunts it. Answer Higher/Lower honestly. More AI guesses = more points for you.</p></div></div><div class="how-step"><div class="n">3</div><div><b>Survival</b><p>Clear rounds back-to-back with only 3 lives for the whole run. Ranges grow every round.</p></div></div><div class="how-step"><div class="n">4</div><div><b>Combos, Coach &amp; Power-ups</b><p>Win streaks build a ×1.5 / ×2 combo bonus. Smart Coach shows the optimal guess. Coins buy Parity, Narrow, +1 Try and Reveal hints.</p></div></div><div class="how-step"><div class="n">5</div><div><b>Hot &amp; Cold / Detective / Bomb</b><p>Hot &amp; Cold gives no higher/lower, only warmer or colder. Detective gives clues about a 2-digit secret — 3 tries. In Bomb you and the AI take turns picking safe numbers; whoever picks the bomb loses.</p></div></div><div class="how-step"><div class="n">6</div><div><b>Code Breaker</b><p>Crack a code of 4 different digits in 10 tries. A bull is the right digit in the right place, a cow is the right digit in the wrong place.</p></div></div>');});
 $("strategyBtn").addEventListener("click",function(){showInfo("Pro Strategy Guide",'<div class="tip"><b>Binary search:</b> Always guess the middle. 1–100 falls in at most 7 guesses, 1–1000 in 10.</div><div class="tip"><b>Use the Coach:</b> It always shows the true midpoint — follow it until the pattern clicks, then play solo.</div><div class="tip"><b>Reverse trick:</b> The top number of the range takes this AI the longest. Centre numbers fall fastest.</div><div class="tip"><b>Survival:</b> Never waste a guess — one sloppy round can cost a life. Use Narrow before Reveal (cheaper first).</div><div class="tip"><b>Protect the streak:</b> At 3+ wins your combo pays ×1.5, at 6+ it pays ×2. Play Zen to warm up before risking it.</div>');});
@@ -2135,7 +2204,7 @@ $("resetAllBtn").addEventListener("click",function(){
   if(!allArm){allArm=setTimeout(function(){allArm=null;t.textContent="Reset All Progress";b.classList.remove("armed");},3500);t.textContent="Tap again to erase everything";b.classList.add("armed");buzz(40);return;}
   clearTimeout(allArm);allArm=null;t.textContent="Reset All Progress";b.classList.remove("armed");
   try{localStorage.setItem(ALL_UNDO,JSON.stringify({data:saveData(),t:Date.now()}));}catch(e){}
-  player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,bestSurvival:0,unlocked:{}};scores=[];campaign={unlocked:1,stars:{},level:null};meta=newMeta();G.mode="classic";G.daily=false;G.survActive=false;G.over=true;updateHUD();renderHome();newGame();toast("All progress reset");showScreen("home");if(acct){forceNext=true;clearTimeout(syncTimer);cloudSync();}renderAllUndo();toast("Everything reset. You can undo it in Settings");
+  player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,bestSurvival:0,bestSky:0,unlocked:{}};scores=[];campaign={unlocked:1,stars:{},level:null};meta=newMeta();G.mode="classic";G.daily=false;G.survActive=false;G.over=true;updateHUD();renderHome();newGame();toast("All progress reset");showScreen("home");if(acct){forceNext=true;clearTimeout(syncTimer);cloudSync();}renderAllUndo();toast("Everything reset. You can undo it in Settings");
 });
 $("restoreAllBtn").addEventListener("click",function(){
   var u=allUndoRead();if(!u)return;
@@ -2187,6 +2256,8 @@ window.nqBack=function(){
   var shown=document.querySelectorAll(".overlay.show"), o=shown[shown.length-1];
   if(o){ if(o.id==="pauseOverlay")$("resumeBtn").click(); else if(o.id==="resultOverlay")$("resHomeBtn").click(); else o.classList.remove("show"); return true; }
   if($("screen-online").classList.contains("active")&&room&&room.r.s.status==="play"&&Date.now()-leaveArm>3000){leaveArm=Date.now();toast("Press back again to leave the match");return true;}
+  if($("screen-sky").classList.contains("active")){skyRun.back();return true;}
+  if($("screen-game").classList.contains("active")){$("gameHomeBtn").click();return true;}
   if(!$("screen-home").classList.contains("active")){ showScreen("home"); return true; }
   return false;
 };
@@ -2202,19 +2273,20 @@ if(window.AndroidUpdate)$("updateCheckBtn").style.display="flex";
 var REWARDS=[20,30,40,50,60,80,150];
 function rewardDayNow(){return meta.rewardDate===today(1)?meta.rewardDay%7+1:1;}
 function offerReward(){
-  if(meta.rewardDate===today())return;
+  var claimed=meta.rewardDate===today();
   if(document.querySelector(".overlay.show"))return; /* one popup at a time */
-  var day=rewardDayNow();
+  var day=claimed?meta.rewardDay:rewardDayNow();
   $("rewardDays").innerHTML=REWARDS.map(function(c,i){return '<div class="day'+(i+1<day?" past":i+1===day?" now":"")+'"><small>Day '+(i+1)+'</small><svg width="28" height="28" aria-hidden="true"><use href="#a-'+(i===6?"gift":"coin")+'"/></svg><b>'+c+'</b></div>';}).join("");
-  $("rewardBtn").textContent="Claim "+REWARDS[day-1]+" coins";
+  $("rewardBtn").disabled=claimed;
+  $("rewardBtn").textContent=claimed?"Claimed today":"Claim "+REWARDS[day-1]+" coins";
   $("rewardOverlay").classList.add("show");
 }
 $("rewardBtn").addEventListener("click",function(){
   $("rewardOverlay").classList.remove("show"); if(meta.rewardDate===today())return;
   var day=rewardDayNow(); meta.rewardDay=day; meta.rewardDate=today(); player.coins+=REWARDS[day-1];
-  checkAch(); updateHUD(); persist(); beep(880,.15); if(settings.anim)launchConfetti();
+  checkAch(); updateHUD(); renderDaily(); persist(); beep(880,.15); if(settings.anim&&settings.confetti)launchConfetti();
 });
-document.addEventListener("visibilitychange",function(){if(!document.hidden&&$("screen-home").classList.contains("active")){renderDaily();offerReward();}});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&$("screen-home").classList.contains("active")){renderDaily();renderQuests();}});
 document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
   document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x===t)});
   document.querySelectorAll(".tab-page").forEach(function(x){x.classList.toggle("on",x.id==="tab-"+t.getAttribute("data-tab"))});
@@ -2275,7 +2347,7 @@ function mergeSaves(l,c,b){
   ["coins","score","played","won","revWins","totalWinGuesses"].forEach(function(f){p[f]=Math.max(0,cp[f]+lp[f]-bp[f]);});
   var T=Math.max(0,tx(cp)+tx(lp)-tx(bp)),lv=1;while(T>=lv*100){T-=lv*100;lv++;}p.level=lv;p.xp=T;
   p.streak=lp.streak!==bp.streak?lp.streak:cp.streak;
-  ["bestStreak","bestSurvival"].forEach(function(f){p[f]=Math.max(lp[f],cp[f]);});
+  ["bestStreak","bestSurvival","bestSky"].forEach(function(f){p[f]=Math.max(lp[f]||0,cp[f]||0);});
   ["expertWin","timedWin","duelWin","reverseWin","perfectWin","hotcoldWin","detectiveWin","bombWin","codeWin"].forEach(function(f){p[f]=!!(lp[f]||cp[f]);});
   p.fastest=lp.fastest==null?cp.fastest:(cp.fastest==null?lp.fastest:Math.min(lp.fastest,cp.fastest));
   p.unlocked=Object.assign({},cp.unlocked,lp.unlocked);
@@ -2361,7 +2433,7 @@ $("acctCard").addEventListener("click",function(e){
     });
   }
 });
-function freshLocal(){G.mode="classic";G.daily=false;player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,bestSurvival:0,unlocked:{}};scores=[];campaign={unlocked:1,stars:{},level:null};meta=newMeta();G.survActive=false;G.over=true;updateHUD();renderHome();renderLevels();renderAcct();newGame();}
+function freshLocal(){G.mode="classic";G.daily=false;player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,bestSurvival:0,bestSky:0,unlocked:{}};scores=[];campaign={unlocked:1,stars:{},level:null};meta=newMeta();G.survActive=false;G.over=true;updateHUD();renderHome();renderLevels();renderAcct();newGame();}
 /* Sign in / register / forgot / username sheet */
 var authMode="login",authBusy=false,UN=/^[a-z0-9_]{3,16}$/;
 function openAuth(m){authMode=m;$("authPass").value="";$("authPass").type="password";$("authOverlay").classList.add("show");drawAuth();}
@@ -2406,7 +2478,10 @@ $("authGo").addEventListener("click",authSubmit);
 $("authClose").addEventListener("click",function(){$("authOverlay").classList.remove("show");});
 $("authEye").addEventListener("click",function(){var p=$("authPass");p.type=p.type==="password"?"text":"password";});
 ["authEmail","authUser","authPass"].forEach(function(id){$(id).addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();authSubmit();}});});
-$("avaLvl").addEventListener("click",function(){showScreen("settings");});
+$("profileBtn").addEventListener("click",rkOpen);
+$("settingsHome").addEventListener("click",function(){showScreen("settings");});
+$("coinsBtn").addEventListener("click",function(){$("shopHome").click();});
+$("hudSound").addEventListener("click",function(){$("soundBtn2").click();});
 renderAcct();
 /* ===== Online rooms: 2 to 6 players, Race or Think & Guess, turn by turn ===== */
 var room=null,onTimer=null,onBusy=false,pollBusy=false,actSeq=0,onRewarded="",leaveArm=0,MAXP=6;
@@ -2693,7 +2768,7 @@ function onFinish(s,me){
   var show=showScreen;
   showScreen=function(n){if(n!=="online"&&room&&$("screen-online").classList.contains("active"))leaveRoom();show(n);if(n==="online")onRender();};
 })();
-$("onlineBtn").addEventListener("click",function(){showScreen("online");});
+
 $("onCreateBtn").addEventListener("click",function(){if(!acct)openAuth("login");else if(!acct.username)openAuth("pickname");else onCreate();});
 $("onJoinBtn").addEventListener("click",onJoin);
 $("onCode").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();onJoin();}});
@@ -2768,6 +2843,10 @@ function chStats(ru){
   return ru?("Aap Level "+player.level+" ("+rk+") par ho. "+p+" game khele, "+w+" jeete ("+pc+"%). Best streak "+player.bestStreak+", jeet mein average "+avg+" guesses, "+player.coins+" coins."+(p>=5&&pc<40?" Tip: Zen mein practice karo aur hamesha beech wala number guess karo.":"")):("You are Level "+player.level+" ("+rk+"). Played "+p+", won "+w+" ("+pc+"%). Best streak "+player.bestStreak+", average "+avg+" guesses per win, "+player.coins+" coins."+(p>=5&&pc<40?" Tip: practise in Zen and always guess the middle.":""));
 }
 function chLocal(q){
+  if(/sky ?run/i.test(q))return CH_RU.test(chNorm(q))
+    ?"Home pe winged star dabao. Har board par aik number ke neeche star hai. 3 ya kam taps mein dhoondo to multiplier barhta hai. Tumhare paas 45 seconds hain!"
+    :"Tap the shooting star on Home to play Sky Run. Each board hides a star under one number. Find it in 3 taps or fewer to grow your multiplier. You have 45 seconds!";
+
   var n=chNorm(q),ru=CH_RU.test(n),i,j,best=null,bs=0,s,e,m=n.match(/\d+/g);
   if(m&&/ (guess|try|tries|attempt|chance|kitne|kitni)/.test(n)&&!/ (level|world|coin|cost|price|second|day)/.test(n)){
     var big=Math.max.apply(null,m.map(Number));
@@ -2823,19 +2902,55 @@ $("chSend").addEventListener("click",function(){chAsk($("chIn").value);});
 $("chIn").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();chAsk($("chIn").value);}});
 Array.prototype.forEach.call(document.querySelectorAll("#chChips button"),function(b){b.addEventListener("click",function(){chAsk(b.getAttribute("data-q")||b.textContent);});});
 (function(){var sh=showScreen;showScreen=function(n){document.body.classList.toggle("chatting",n==="chat");sh(n);};})();
-/* First-time tutorial: shown once to new players, replayable from Settings > How to Play. */
+/* Optional tour in Settings > How to Play. */
 var TUT=[["Welcome to Number Quest!","I am thinking of a secret number. Guess it in as few tries as you can — after each guess I tell you to go higher or lower."],
 ["Guess the middle","The smartest first guess is always the middle of the range. It cuts the numbers left in half every time, so 1 to 100 falls in at most 7 guesses. The Smart Coach can show you the best guess."],
 ["Win coins, XP and ranks","Winning earns points, coins and XP. Spend coins on power-ups like Parity, Narrow and Reveal, and on themes in the Shop. Win streaks pay a combo bonus."],
-["10 modes to explore","Race the clock in Timed Rush, duel the AI, survive growing ranges, crack codes in Code Breaker, play the 20-level Campaign — or invite friends to an online room. Daily Quests and the Daily Spin give free coins every day."]];
+["Sky Run","Tap numbers to hunt for stars. A wrong guess rules out a whole group of tiles. Find the star in three taps or less to build a chain."],
+["More modes to explore","Race the clock in Timed Rush, duel the AI, survive growing ranges, crack codes in Code Breaker, play the 20-level Campaign — or invite friends to an online room. Daily Quests and the Daily Spin give free coins every day."]];
 var tutStep=0;
-function showTut(step){tutStep=step;$("tutTitle").textContent=TUT[step][0];$("tutText").textContent=TUT[step][1];$("tutDots").textContent=TUT.map(function(_,i){return i===step?"●":"○";}).join("");$("tutNextBtn").textContent=step===TUT.length-1?"Start playing":"Next";$("tutOverlay").classList.add("show");}
-function endTut(){$("tutOverlay").classList.remove("show");if(!meta.tutorial){meta.tutorial=true;persist();}setTimeout(offerReward,450);}
-$("tutNextBtn").addEventListener("click",function(){if(tutStep<TUT.length-1)showTut(tutStep+1);else endTut();});
+$("tourBtn").addEventListener("click",function(){$("infoOverlay").classList.remove("show");showTut(0);});
+function showTut(step){
+  $("tourArt").className="sprite "+["crystal","scroll","chest","comet","map"][step];
+  tutStep=step;$("tutTitle").textContent=TUT[step][0];$("tutText").textContent=TUT[step][1];$("tutDots").textContent=TUT.map(function(_,i){return i===step?"●":"○";}).join("");$("tutNextBtn").textContent=step===TUT.length-1?"Start playing":"Next";$("tutOverlay").classList.add("show");}
+function endTut(){$("tutOverlay").classList.remove("show");if(!meta.tutorial){meta.tutorial=true;persist();}}
+$("tutNextBtn").addEventListener("click",function(){if(tutStep<TUT.length-1)showTut(tutStep+1);else{endTut();showScreen("home");}});
 $("tutSkipBtn").addEventListener("click",endTut);
+// Keep keyboard focus inside the top sheet. Return it to the opener on close.
+(function(){
+  var current=null, opener=null, sheets=Array.from(document.querySelectorAll(".overlay"));
+  var watch=new MutationObserver(function(){
+    var active=sheets.filter(function(o){return o.classList.contains("show");}).pop();
+    if(current===active)return;
+    if(!current&&active)opener=document.activeElement;
+    document.querySelector(".app").inert=!!active;
+    document.querySelector(".bottom-nav").inert=!!active;
+    sheets.forEach(function(o){o.inert=!!active&&o!==active;});
+    current=active;
+    if(active&&!active.contains(document.activeElement)){
+      active.focus({preventScroll:true});
+    }else if(!active&&opener&&opener.isConnected)opener.focus({preventScroll:true});
+  });
+  sheets.forEach(function(o){
+    o.setAttribute("role","dialog");
+    o.setAttribute("aria-modal","true");
+    o.tabIndex=-1;
+    var h=o.querySelector("h2");
+    if(h){if(!h.id)h.id=o.id+"Title";o.setAttribute("aria-labelledby",h.id);}
+    watch.observe(o,{attributes:true,attributeFilter:["class"]});
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&current&&!e.defaultPrevented){
+      e.preventDefault(); window.nqBack();
+    }
+  });
+})();
 loadSaved(); updateHUD(); renderHome(); renderLevels(); syncSettingsUI(); newGame();
-if(!meta.tutorial&&(player.played||0)===0)showTut(0); else{ if(!meta.tutorial){meta.tutorial=true;persist();} offerReward(); }
+// Keep the first visit playable. The illustrated tour is available from Settings.
+$("giftOpen").addEventListener("click",offerReward);
+$("giftClose").addEventListener("click",function(){$("rewardOverlay").classList.remove("show");});
 if(acct)cloudSync();
 </script>
+<script src="sky-run.js"></script>
 </body>
 </html>

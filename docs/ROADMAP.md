@@ -1,6 +1,6 @@
 # Number Quest — Plan and Status
 
-Updated for version 2.21.0.
+Updated for version 2.33.0.
 
 ## Done (Parts 1 to 23)
 See `CHANGELOG.md` for every release. Highlights: core game and modes, Candy Pop design,
@@ -9,19 +9,23 @@ Race, Think & Guess, Bomb), the Guide chat, twist modes (Hot & Cold, Detective, 
 Code Breaker), game feel, daily quests, Daily Spin, weekly event, calendar, weekly
 leaderboard, shop, small-screen polish, this documentation.
 
-## Waiting on the owner
-- [ ] Publish `firestore.rules` in Firebase Console (leaderboard needs the `lb` block).
-- [ ] Deploy `server/ai-worker.js` on Cloudflare and keep secrets `GEMINI_KEY` and
-      `FIREBASE_PROJECT`.
-- [ ] Merge open pull requests in order and let CI publish the release.
-- [ ] Play-test online Bomb, the leaderboard and Code Breaker on real phones.
+## Parts 24 to 26 and subsequent updates
+
+The tutorial, Guide updates, additional achievements, Gradle checks and
+responsive game and menu updates are in place. See the project report for
+the work on issues #39–42.
+
+## Sky Islands (2.33.0)
+
+- Original scenes and illustrated controls, an optional Quick tour, a range
+  picker and in-session resume.
+- Sky Run with a growing board, chain scoring and a personal best.
+- Review and merge the PR to build a new Android release. The bundled web
+  files have changed. Firestore rules and the Worker remain unchanged.
 
 ## Next (suggested order)
 | # | Part | Why |
 |---|---|---|
-| 24 | First-time "How to play" tutorial and a Help page | First minute decides if a new player stays |
-| 25 | Update the Worker prompt with the newer modes | Guide AI should know every mode |
-| 26 | Achievements for the new modes (Hot & Cold, Detective, Bomb, Code Breaker) | Long-term goals |
 | 27 | Daily Challenge ranking (board for today) | Wordle-style daily competition |
 | 28 | Avatars and more shop items, collectibles | More to earn and show |
 | 29 | Code Breaker online room mode | Friends can duel on code breaking |

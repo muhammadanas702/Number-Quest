@@ -27,9 +27,9 @@ check("20 achievements, unique ids, new modes covered", () => {
   }
 });
 
-// 4. First-time tutorial present and shown once
+// 4. Optional tutorial available from How to Play
 check("tutorial present", () => {
-  for (const id of ["tutOverlay","tutNextBtn","tutSkipBtn"]) assert(html.includes('id="' + id + '"'), id);
+  for (const id of ["tourBtn","tutOverlay","tutNextBtn","tutSkipBtn"]) assert(html.includes('id="' + id + '"'), id);
   assert(html.includes("meta.tutorial"), "tutorial seen-flag missing");
 });
 
@@ -61,8 +61,8 @@ check("version consistency", () => {
     assert(fs.readFileSync(path.join(root, f), "utf8").includes(v), f + " not at " + v);
 });
 
-// 8. Guide Worker prompt knows every mode
-check("worker prompt covers all modes", () => {
+// 8. Check the deployed Guide Worker topics (Sky Run is handled locally)
+check("worker prompt covers original modes", () => {
   const w = fs.readFileSync(path.join(root, "server/ai-worker.js"), "utf8");
   new Function(w.replace("export default", "const _default =")); // syntax check
   for (const m of ["Hot & Cold","Detective","Bomb","Code Breaker","Daily Spin","Weekly Leaderboard","Shop"])
@@ -183,6 +183,99 @@ check("responsive, motion and perf guards", () => {
   // the Daily Spin button keeps a 44px touch target.
   assert(!/class="fill"[^>]*style="width/.test(html), "inline-width bar would be invisible");
   assert(html.includes(".spin-btn{min-height:44px}"), "spin button touch target missing");
+});
+
+// 13-16. Exercise the same board rules the WebView uses.
+const sky = require("../web/sky-run.js");
+check("Sky Run size changes and inclusive endpoints", () => {
+  assert.strictEqual(sky.duration, 45000);
+  const run = sky.start();
+  for (const [cleared,side] of [[0,3],[1,3],[2,4],[4,4],[5,5],[50,5]]) {
+    run.cleared = cleared;
+    sky.deal(run, () => 0);
+    assert.deepStrictEqual([run.side,run.secret,run.low,run.high],[side,1,1,side*side]);
+    sky.deal(run, () => 1-Number.EPSILON);
+    assert.strictEqual(run.secret,side*side);
+  }
+});
+check("Sky Run hints keep every possible star reachable", () => {
+  for (const [cleared,size] of [[0,9],[2,16],[5,25]]) {
+    for (let target=1; target<=size; target++) {
+      const run = sky.start();
+      run.cleared = cleared;
+      sky.deal(run, () => (target-.5)/size);
+      for (let i=0; i<5 && run.ready; i++) {
+        assert(run.low<=target && target<=run.high);
+        const n = Math.floor((run.low+run.high)/2);
+        const hint = sky.pick(run,n);
+        assert.strictEqual(hint,n===target?"hit":n<target?"higher":"lower");
+        if (hint==="higher") assert.strictEqual(run.low,n+1);
+        if (hint==="lower") assert.strictEqual(run.high,n-1);
+      }
+      assert.strictEqual(run.cleared,cleared+1);
+      assert(!run.ready);
+    }
+  }
+});
+check("Sky Run ignores invalid numbers, eliminated tiles and double taps", () => {
+  const run = sky.start();
+  sky.deal(run, () => .5);
+  sky.pick(run,4);
+  sky.pick(run,6);
+  for (const n of [0,1,4,6,9,10,4.5,"5",NaN]) assert.strictEqual(sky.pick(run,n),undefined);
+  assert.strictEqual(run.moves,2);
+  assert.strictEqual(sky.pick(run,5),"hit");
+  assert.strictEqual(sky.pick(run,5),undefined);
+  assert.deepStrictEqual([run.score,run.cleared,run.chain],[80,1,2]);
+});
+check("Sky Run multiplier, reset and reward caps", () => {
+  const run = sky.start();
+  assert.deepStrictEqual(sky.rewards(run),{coins:0,xp:0});
+  for (const points of [100,200,300,400,400]) {
+    sky.deal(run, () => 0);
+    sky.pick(run,1);
+    assert.strictEqual(run.lastGain,points);
+  }
+  sky.deal(run, () => 0);
+  for (const n of [4,3,2,1]) sky.pick(run,n);
+  assert.deepStrictEqual([run.chain,run.peak,run.lastGain,run.score],[1,4,70,1470]);
+  assert.deepStrictEqual(sky.rewards(run),{coins:18,xp:24});
+  assert.deepStrictEqual(sky.rewards({cleared:100}),{coins:60,xp:80});
+});
+
+// 17. Run the production import, canonicalisation and merge on an older save.
+check("old saves retain campaign progress and Sky Run records merge by maximum", () => {
+  const line = name => html.match(new RegExp("function "+name+"\\([^\\n]+"))[0];
+  const block = (a,b) => html.slice(html.indexOf("function "+a+"("),html.indexOf("function "+b+"("));
+  const {canon,mergeSaves} = new Function([
+    "var player,settings,campaign,scores,meta;",
+    line("newMeta"),line("today"),line("saveData"),block("num","addScore"),
+    block("canon","baseKey"),"return {canon,mergeSaves};"
+  ].join("\n"))();
+  const base = canon({app:"number-quest",version:2,player:{coins:300,level:2,xp:14,streak:7},
+    campaign:{unlocked:4,stars:{1:3,2:2,3:1}}});
+  assert.strictEqual(base.player.bestSky,0);
+  const local = canon(base), cloud = canon(base);
+  Object.assign(local.player,{bestSky:540,coins:318,xp:38});
+  cloud.player.bestSky = 370;
+  for (const result of [mergeSaves(local,cloud,base),mergeSaves(cloud,local,base)]) {
+    assert.deepStrictEqual(result.campaign,base.campaign);
+    assert.deepStrictEqual([result.player.bestSky,result.player.coins,result.player.xp,result.player.streak],[540,318,38,7]);
+  }
+});
+
+// 18. Android bundles the web folder as-is. A missing path would also break offline play.
+check("Sky Islands art, scripts, stylesheet and guide are wired locally", () => {
+  const css = fs.readFileSync(path.join(root,"web/sky.css"),"utf8");
+  const imagePaths = new Set([...((css+html).match(/assets\/sky\/[\w-]+\.webp/g)||[])]);
+  assert(imagePaths.size>=7);
+  for (const img of imagePaths) {
+    const bytes = fs.readFileSync(path.join(root,"web",img));
+    assert.strictEqual(bytes.toString("ascii",8,12),"WEBP",img);
+  }
+  for (const pattern of ['href="sky.css"','src="sky-run.js"','id="skyBtn"','id="screen-sky"','id="skyBoard"','data-q="Sky Run"','id="rangePick"'])
+    assert(html.includes(pattern),pattern);
+  assert(!fs.readFileSync(path.join(root,"web/sky-run.js"),"utf8").includes(".style.width"));
 });
 
 console.log("\nAll " + passed + " tests passed.");
