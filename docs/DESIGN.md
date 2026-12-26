@@ -43,10 +43,11 @@ SVG sprite in the page. Coloured set `a-*` for mode cards and cards on Home, lin
 `i-*` for small UI. No emojis in the interface. Original artwork only.
 
 ## 6. Screens
-- **Home:** top bar (level badge, XP bar, streak, coins), logo, big Play button, Daily
-  Challenge card, 3x3 mode grid plus a wide Code Breaker card, Play Online, Ask the
-  Guide, Weekly Leaderboard, Shop, Daily Quests card (weekly event banner, Daily Spin,
-  quests, 7-day calendar).
+- **Home (v2.25):** top bar (level badge, XP bar, streak, coins), logo, big Play button;
+  "Today" row of 3 tiles (Daily Challenge, Daily Spin, Quests, with red dots when ready);
+  weekly event strip (tap to play that mode); "Game modes" with two tabs, Classic (6) and
+  Brain twists (4); "More" row of 4 quick buttons (Online, Leaderboard, Shop, Guide).
+  About 850 px tall, so little scrolling. Quests open in a sheet.
 - **Game:** mode title and range label, hero text, orb with the feedback, temperature
   meter, range bar with guess dots, hearts for tries, feedback text, clue box
   (Detective), history chips, power-ups, keypad, Guess button. The bottom nav is hidden.

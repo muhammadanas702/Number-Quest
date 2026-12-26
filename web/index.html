@@ -614,6 +614,39 @@ button{touch-action:manipulation}
 }
 body.no-anim *,body.no-anim *::before,body.no-anim *::after{
   animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+/* ===== v2.25.0 Home layout: grouped, compact, interactive ===== */
+#screen-home.active{display:flex;flex-direction:column;gap:10px}
+#screen-home.active>*{margin-top:0;margin-bottom:0}
+.hl{font:700 12px var(--font-display);letter-spacing:.09em;text-transform:uppercase;color:rgba(30,30,70,.62);margin:6px 4px -2px}
+.today{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.t-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:100px;padding:8px 6px;border:0;border-radius:20px;background:#fff;color:var(--ink);text-align:center;box-shadow:0 5px 0 rgba(43,35,80,.14),0 10px 20px rgba(43,35,80,.08);transition:transform .12s,box-shadow .12s}
+.t-tile:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(43,35,80,.14)}
+.t-tile b{font:700 14px var(--font-display);margin-top:2px}.t-tile small{font:600 11.5px var(--font-body);color:var(--muted);line-height:1.25;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.t-daily button{margin-top:4px;border:0;border-radius:999px;padding:6px 16px;min-height:32px;font:800 12px var(--font-body);color:#fff;background:linear-gradient(#ff7b93,#f0335a);box-shadow:0 3px 0 #b81e40}
+.t-spin{background:linear-gradient(180deg,#f3e8ff,#ddd0ff)}.t-quest{background:linear-gradient(180deg,#e0f7ff,#c5ecff)}.t-daily{background:linear-gradient(180deg,#fff7d6,#ffe9a3)}
+.t-spin.used{filter:saturate(.45);opacity:.85}
+.t-dot{position:absolute;top:8px;right:10px;width:11px;height:11px;border-radius:50%;background:#ef4444;border:2px solid #fff;animation:dotPulse 1.4s infinite}
+@keyframes dotPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.ev-strip{display:flex;align-items:center;gap:8px;width:100%;border:0;border-radius:16px;padding:9px 12px;background:linear-gradient(90deg,#fde68a,#fbbf24);color:#5a3200;text-align:left;box-shadow:0 4px 0 #b45309;font-size:12.5px;font-weight:700;transition:transform .12s,box-shadow .12s}
+.ev-strip:active{transform:translateY(3px);box-shadow:0 1px 0 #b45309}
+.ev-strip b{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:11px;background:rgba(255,255,255,.55);border-radius:8px;padding:3px 7px}.ev-strip span{flex:1;min-width:0}.ev-strip i{font-style:normal;font-weight:900}
+.mtabs{display:flex;gap:4px;padding:4px;border-radius:16px;background:rgba(255,255,255,.6)}
+.mtabs button{flex:1;border:0;border-radius:12px;padding:10px 6px;min-height:44px;background:transparent;font:700 14px var(--font-display);color:var(--ink2);transition:background .15s,box-shadow .15s,color .15s}
+.mtabs button em{font-style:normal;font-size:11px;background:rgba(43,35,80,.1);border-radius:99px;padding:1px 7px;margin-left:4px}
+.mtabs button.on{background:#fff;color:var(--ink);box-shadow:0 3px 0 rgba(43,35,80,.14)}
+#screen-home .modes{flex:none;grid-auto-rows:minmax(100px,auto);max-height:none;min-height:0}
+#screen-home .modes[hidden]{display:none}
+#screen-home .modes-b{grid-template-columns:repeat(2,1fr);grid-auto-rows:minmax(104px,auto)}
+#screen-home .modes .mode-card.m-code{grid-column:auto!important;min-height:0!important}
+.modes.swap .mode-card{animation:cardIn .32s cubic-bezier(.2,1.2,.4,1) both}.modes.swap .mode-card:nth-child(2){animation-delay:.04s}.modes.swap .mode-card:nth-child(3){animation-delay:.08s}.modes.swap .mode-card:nth-child(4){animation-delay:.12s}.modes.swap .mode-card:nth-child(5){animation-delay:.16s}.modes.swap .mode-card:nth-child(6){animation-delay:.2s}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.qt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:84px;padding:10px 4px;border:0;border-radius:18px;color:#fff;font:700 12px var(--font-display);box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s,box-shadow .12s}
+.qt:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.22)}
+.qt span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qt-online{background:linear-gradient(180deg,#5cb4ff,#2a6fe0)}.qt-lb{background:linear-gradient(180deg,#fbbf24,#d97706)}.qt-shop{background:linear-gradient(180deg,#34d399,#059669)}.qt-guide{background:linear-gradient(180deg,#a78bfa,#6d28d9)}
+#questHost .quest-card{margin:0;box-shadow:none;border:0;padding:0}
+@media(max-width:340px){.t-tile b{font-size:12.5px}.qt{font-size:11px}.mtabs button{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -700,13 +733,25 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{
   <section class="screen active" id="screen-home">
     <div class="title" aria-label="Number Quest"><span>NUMBER</span><em>QUEST</em></div>
     <button class="play-big" id="playBig"><b><svg class="icn icn-lg" aria-hidden="true"><use href="#i-play"/></svg>PLAY</b><small id="playSub">Level 1 · World 1</small><i id="campFill"></i></button>
-    <div class="daily"><svg class="art " width="48" height="48" aria-hidden="true"><use href="#a-gift"/></svg><div><b>Daily Challenge</b><p id="dailyText"></p></div><button id="dailyBtn">GO</button></div>
-    <div class="modes"><button class="mode-card m-classic" data-goto="game" data-mode="classic"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-target"/></svg><h3>Classic</h3></button><button class="mode-card m-timed" data-goto="game" data-mode="timed"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-clock"/></svg><h3>Rush</h3></button><button class="mode-card m-duel" data-goto="game" data-mode="duel"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-bot"/></svg><h3>AI Duel</h3></button><button class="mode-card m-zen" data-goto="game" data-mode="zen"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-leaf"/></svg><h3>Zen</h3></button><button class="mode-card m-reverse" data-goto="game" data-mode="reverse"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-swap"/></svg><h3>Reverse</h3></button><button class="mode-card m-survival" data-goto="game" data-mode="survival"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-heart"/></svg><h3>Survival</h3></button><button class="mode-card m-hotcold" data-goto="game" data-mode="hotcold"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-flame"/></svg><h3>Hot &amp; Cold</h3></button><button class="mode-card m-detective" data-goto="game" data-mode="detective"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-eye"/></svg><h3>Detective</h3></button><button class="mode-card m-bomb" data-goto="game" data-mode="bomb"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-zap"/></svg><h3>Bomb</h3></button><button class="mode-card m-code" data-goto="game" data-mode="code"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-lock"/></svg><h3>Code Breaker</h3></button></div>
-    <button class="online-card" id="onlineBtn"><svg class="art" width="46" height="46" aria-hidden="true"><use href="#a-online"/></svg><span><b>Play Online</b><small>Play with up to 6 friends</small></span><i>›</i></button>
-    <button class="online-card guide-card" id="guideHome"><svg class="art" width="46" height="46" aria-hidden="true"><use href="#a-bot"/></svg><span><b>Ask the Guide</b><small>Tips and how to play, instant answers</small></span><i>›</i></button>
-    <button class="online-card lb-card" id="lbHome"><svg class="art" width="46" height="46" aria-hidden="true"><use href="#a-trophy"/></svg><span><b>Weekly Leaderboard</b><small>Top players this week</small></span><i>›</i></button>
-    <button class="online-card shop-card" id="shopHome"><svg class="art" width="46" height="46" aria-hidden="true"><use href="#a-gift"/></svg><span><b>Shop</b><small>Spend coins on themes and badge frames</small></span><i>›</i></button>
-    <div class="quest-card" id="questCard"></div>
+    <div class="hl">Today</div>
+    <div class="today">
+      <div class="t-tile t-daily" id="dailyTile"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-gift"/></svg><b>Daily</b><small id="dailyText"></small><button id="dailyBtn">GO</button></div>
+      <button class="t-tile t-spin" id="spinOpen"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-coin"/></svg><b>Daily Spin</b><small id="spinSub">Free coins</small><i class="t-dot" id="spinDot"></i></button>
+      <button class="t-tile t-quest" id="questOpen"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-target"/></svg><b>Quests</b><small id="questSub">3 today</small><i class="t-dot" id="questDot"></i></button>
+    </div>
+    <button class="ev-strip" id="evStrip"><b>Weekly event</b><span id="evText">Double coins</span><i>Play ›</i></button>
+    <div class="hl">Game modes</div>
+    <div class="mtabs" id="modeTabs"><button class="on" data-tab="a">Classic <em>6</em></button><button data-tab="b">Brain twists <em>4</em></button></div>
+    <div class="modes" id="modesA"><button class="mode-card m-classic" data-goto="game" data-mode="classic"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-target"/></svg><h3>Classic</h3></button><button class="mode-card m-timed" data-goto="game" data-mode="timed"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-clock"/></svg><h3>Rush</h3></button><button class="mode-card m-duel" data-goto="game" data-mode="duel"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-bot"/></svg><h3>AI Duel</h3></button><button class="mode-card m-zen" data-goto="game" data-mode="zen"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-leaf"/></svg><h3>Zen</h3></button><button class="mode-card m-reverse" data-goto="game" data-mode="reverse"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-swap"/></svg><h3>Reverse</h3></button><button class="mode-card m-survival" data-goto="game" data-mode="survival"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-heart"/></svg><h3>Survival</h3></button></div>
+    <div class="modes modes-b" id="modesB" hidden><button class="mode-card m-hotcold" data-goto="game" data-mode="hotcold"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-flame"/></svg><h3>Hot &amp; Cold</h3></button><button class="mode-card m-detective" data-goto="game" data-mode="detective"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-eye"/></svg><h3>Detective</h3></button><button class="mode-card m-bomb" data-goto="game" data-mode="bomb"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-zap"/></svg><h3>Bomb</h3></button><button class="mode-card m-code" data-goto="game" data-mode="code"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-lock"/></svg><h3>Code Breaker</h3></button></div>
+    <div class="hl">More</div>
+    <div class="quick">
+      <button class="qt qt-online" id="onlineBtn"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-online"/></svg><span>Online</span></button>
+      <button class="qt qt-lb" id="lbHome"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-trophy"/></svg><span>Leaderboard</span></button>
+      <button class="qt qt-shop" id="shopHome"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-gift"/></svg><span>Shop</span></button>
+      <button class="qt qt-guide" id="guideHome"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-bot"/></svg><span>Guide</span></button>
+    </div>
+
   </section>
 
   <!-- ONLINE -->
@@ -884,6 +929,10 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{
   <div class="spin-num" id="spinNum">?</div>
   <button class="btn btn-amber" id="spinGo">Spin</button>
   <button class="btn btn-outline" id="spinClose">Close</button>
+</div></div>
+<div class="overlay" id="questOverlay"><div class="sheet">
+  <h2>Daily Quests</h2><div id="questHost"><div class="quest-card" id="questCard"></div></div>
+  <button class="btn btn-outline" id="questClose">Close</button>
 </div></div>
 <div class="overlay" id="pauseOverlay"><div class="sheet">
   <div class="sheet-badge"><svg class="icn icn-xl" aria-hidden="true"><use href="#i-pause"/></svg></div><h2>Paused</h2><p class="sub">Take a breath — the number isn't going anywhere.</p>
@@ -1216,10 +1265,13 @@ function questSave(){try{localStorage.setItem(QKEY,JSON.stringify(QS));}catch(e)
 function qDef(id){for(var i=0;i<QPOOL.length;i++)if(QPOOL[i].id===id)return QPOOL[i];}
 function questEvent(e){try{questLoad();QS.list.forEach(function(q){var d=qDef(q.id);if(!d||q.p>=d.n)return;q.p=Math.min(d.n,q.p+d.f(e,q));});questSave();renderQuests();}catch(x){}}
 function questClaim(i){questLoad();var q=QS.list[i],d=qDef(q.id);if(q.c||q.p<d.n)return;q.c=true;player.coins+=d.r;questSave();updateHUD();persist();renderQuests();beep(880,.12,"triangle");buzz(60);toast("+"+d.r+" coins");}
-function renderQuests(){var b=$("questCard");if(!b)return;questLoad();var left=QS.list.filter(function(q){return !q.c;}).length;
+function renderQuests(){var b=$("questCard");if(!b)return;questLoad();var left=QS.list.filter(function(q){return !q.c;}).length,claim=QS.list.some(function(q){var d=qDef(q.id);return !q.c&&q.p>=d.n;});
   var em=MODES[evMode()].name,ds=dayStreak();
-  b.innerHTML='<div class="ev-banner"><b>Weekly event</b> Win in '+em+' for double coins</div><button class="spin-btn" id="spinOpen"'+'>'+(spinReady()?"Daily Spin: free coins ready":"Daily Spin used. Back tomorrow")+'</button><h4>Daily Quests <small>'+(left?left+" left today":"All done today")+'</small></h4>'+QS.list.map(function(q,i){var d=qDef(q.id),ok=q.p>=d.n;
-   return '<div class="q-row"><div class="q-info"><b>'+d.t+'</b><div class="q-bar"><i style="transform:scaleX('+(q.p/d.n)+')"></i></div></div><button class="q-btn'+(q.c?' done':'')+'" data-q="'+i+'"'+(ok&&!q.c?'':' disabled')+'>'+(q.c?'Claimed':ok?'Claim +'+d.r:q.p+'/'+d.n)+'</button></div>';}).join("")+'<div class="wk-cal"><div class="wd-row">'+weekRow()+'</div><small>'+(ds?ds+(ds===1?" day":" days")+" in a row":"Win a game today to start a streak")+'</small></div>';}
+  b.innerHTML='<h4>Today <small>'+(left?left+" left":"All done")+'</small></h4>'+QS.list.map(function(q,i){var d=qDef(q.id),ok=q.p>=d.n;
+   return '<div class="q-row"><div class="q-info"><b>'+d.t+'</b><div class="q-bar"><i style="transform:scaleX('+(q.p/d.n)+')"></i></div></div><button class="q-btn'+(q.c?' done':'')+'" data-q="'+i+'"'+(ok&&!q.c?'':' disabled')+'>'+(q.c?'Claimed':ok?'Claim +'+d.r:q.p+'/'+d.n)+'</button></div>';}).join("")+'<div class="wk-cal"><div class="wd-row">'+weekRow()+'</div><small>'+(ds?ds+(ds===1?" day":" days")+" in a row":"Win a game today to start a streak")+'</small></div>';
+  var qs=$("questSub");if(qs)qs.textContent=left?left+" left":"All done";var qd=$("questDot");if(qd)qd.style.display=claim?"block":"none";
+  var sr=spinReady(),ss=$("spinSub");if(ss)ss.textContent=sr?"Free coins":"Back tomorrow";var sd=$("spinDot");if(sd)sd.style.display=sr?"block":"none";var so=$("spinOpen");if(so)so.classList.toggle("used",!sr);
+  var et=$("evText");if(et)et.textContent="Double coins in "+em;}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".q-btn");if(t&&t.dataset.q!==undefined)questClaim(+t.dataset.q);});
 /* ===== Part 23: Code Breaker and Daily Spin ===== */
 function cbValid(n){var s=String(n);return s.length===4&&new Set(s.split("")).size===4;}
@@ -1235,6 +1287,18 @@ function spinGo(){if(!spinReady())return;var prize=spinPick(),n=$("spinNum"),b=$
   iv=setInterval(function(){n.textContent=SPIN[Math.floor(Math.random()*SPIN.length)][0];beep(500+(t%5)*60,.05);if(++t>=(settings.anim?14:1)){clearInterval(iv);n.textContent=prize;player.coins+=prize;updateHUD();persist();$("spinMsg").textContent="+"+prize+" coins!";b.textContent="Come back tomorrow";winJingle();if(settings.confetti&&settings.anim&&prize>=50)launchConfetti();renderQuests();}},90);}
 $("spinGo").addEventListener("click",spinGo);$("spinClose").addEventListener("click",function(){$("spinOverlay").classList.remove("show");});
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#spinOpen"))spinOpen();});
+/* ===== v2.25.0 Home layout ===== */
+(function(){
+  var tabs=$("modeTabs"),A=$("modesA"),B=$("modesB");
+  function showTab(t){var a=t==="a";A.hidden=!a;B.hidden=a;[].forEach.call(tabs.children,function(x){x.classList.toggle("on",x.dataset.tab===t);});var g=a?A:B;g.classList.remove("swap");void g.offsetWidth;g.classList.add("swap");try{sessionStorage.setItem("nq_tab",t);}catch(e){}beep(420,.05);}
+  tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(b)showTab(b.dataset.tab);});
+  try{if(sessionStorage.getItem("nq_tab")==="b")showTab("b");}catch(e){}
+  $("questOpen").addEventListener("click",function(){renderQuests();$("questOverlay").classList.add("show");});
+  $("questClose").addEventListener("click",function(){$("questOverlay").classList.remove("show");});
+  $("dailyTile").addEventListener("click",function(e){if(!e.target.closest("button"))$("dailyBtn").click();});
+  $("evStrip").addEventListener("click",function(){var m=evMode(),c=document.querySelector('.mode-card[data-mode="'+m+'"]');if(c)c.click();});
+})();
+
 /* ===== Part 22: weekly event and streak calendar ===== */
 var EVM=["hotcold","detective","bomb","code","timed","duel","classic"];
 function evMode(){var k=weekKey().split("-"),d=Date.UTC(+k[0],+k[1]-1,+k[2])/864e5;return EVM[Math.floor(d/7)%EVM.length];}

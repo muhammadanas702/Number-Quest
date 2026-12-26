@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.25.0 — cleaner, shorter Home (26 Dec 2026)
+- Home is now grouped into Today, Game modes and More, and is about 45% shorter (847 px instead of 1525 px), so almost everything is reachable without long scrolling.
+- Today row: Daily Challenge, Daily Spin and Quests as three tiles with red dots when something is ready. Quests open in a sheet.
+- Weekly event is a slim strip; tapping it starts that mode.
+- Modes are split into two tabs: Classic (6) and Brain twists (4), with a small slide-in animation.
+- The four big banners became one row of quick buttons: Online, Leaderboard, Shop, Guide.
+- Candy Pop colours, buttons and all game features are unchanged.
+
 ## 2.24.1 — Candy Pop look restored (26 Dec 2026)
 - The flat grey "clean interface" restyle from 2.24.0 is removed. The colourful Candy Pop look is back: sky-blue background, chunky 3D buttons, colour-coded mode cards, big orb. All 2.22 to 2.23.1 features, speed and layout fixes are kept.
 
