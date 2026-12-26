@@ -92,3 +92,5 @@ in it. Never blame the player; say what to do next.
 Adventure-path layout: hero card (progress ring, stars, Continue), per-world themed panels with banner and chest, zigzag node path with SVG road (dashed base + coloured progress), boss nodes at the end of each world, auto-scroll to the current level.
 
 v2.28.0: per-world scenery layer (`.lv-deco`), stat chips, cleared-world gold border, locked-world gate chip, locked node shake + toast, spinning ring on current node.
+
+v2.29.0 Awards page: rank badge with XP ring (`.rk-badge`), award summary + filters (`.aw-sum`, `.aw-filter`), ring-around-icon progress on `.ach`, colour-accent `.stat-card` with `.sc-ring`, medal rows `.lb-row.r1-r3`.

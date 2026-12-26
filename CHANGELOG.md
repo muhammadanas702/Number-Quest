@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.29.0 — Awards, Stats and Scores redesign (27 Dec 2026)
+- Rank card: big level badge with an XP ring, rank name, shimmering XP bar.
+- Awards: summary card (percent unlocked, coins earned from awards), filter chips (All / In progress / Unlocked), progress ring around each award icon, closest-to-done awards first, golden shimmering cards for unlocked ones.
+- Stats: colour-coded cards with icons, a win-rate ring, and a new Campaign stars card.
+- Scores: gold, silver and bronze medals, nicer empty state, and a Weekly leaderboard button.
+- All motion obeys Settings > Animations and reduced-motion.
+
 ## 2.28.1 — campaign reset is safe now (26 Dec 2026)
 - Reset campaign needs a second tap ("Tap again to confirm"); it cancels itself after a few seconds.
 - Before resetting, your progress is saved on the device. A green "Restore Level N · X stars" button appears on the Map; tapping it brings back your levels and stars (and keeps anything new you earned since).
