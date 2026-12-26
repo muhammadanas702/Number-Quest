@@ -1,13 +1,15 @@
 # Number Quest — Design Guide
 
 ## 1. Identity
-"Candy Pop": cheerful, bright and chunky, like a modern casual mobile game. Big readable
-numbers, soft rounded shapes, a little bounce on every action.
+Sky Islands pairs a moonlit castle with a bright logo, a luminous crystal and
+an illustrated star. Keep the important numbers on solid, high-contrast
+panels. Use the bundled portrait and landscape art to frame the controls.
 
 ## 2. Colour
 | Token | Value | Use |
 |---|---|---|
-| Page background | gradient `#7fd8ff` -> `#c9f1ff` -> `#fff3d6` | all screens |
+| Page background | `#111854` under the island art | all screens |
+| Game panels | `#26379e` to `#161c58` | guesses, tiles and hints |
 | `--surface` | `#fff` | cards, sheets |
 | `--surface2` | `#f3f0ff` | rows, inputs |
 | `--surface3` | `#e9f7ff` | soft panels |
@@ -39,17 +41,21 @@ Shop themes: Sunset, Forest, Grape, Midnight (only the page background changes).
 - Chips for guess history: small rounded pills, colour by result.
 
 ## 5. Icons
-SVG sprite in the page. Coloured set `a-*` for mode cards and cards on Home, line set
-`i-*` for small UI. No emojis in the interface. Original artwork only.
+Home uses WebP sheets in `web/assets/sky/`, each with three columns and two
+rows. The inline SVG sets `a-*` and `i-*` supply the smaller illustrations and
+line icons. Keep labels as text and give icon-only buttons accessible names.
 
 ## 6. Screens
-- **Home (v2.25):** top bar (level badge, XP bar, streak, coins), logo, big Play button;
-  "Today" row of 3 tiles (Daily Challenge, Daily Spin, Quests, with red dots when ready);
-  weekly event strip (tap to play that mode); "Game modes" with two tabs, Classic (6) and
-  Brain twists (4); "More" row of 4 quick buttons (Online, Leaderboard, Shop, Guide).
-  About 850 px tall, so little scrolling. Quests open in a sheet.
+- **Home.** The player bar sits above the logo and Play or Resume. Four
+  shortcuts open Daily, Daily Spin, Quests and Rewards. Swipe the cards
+  or use the arrows to switch between the two groups of modes.
+- **Dock.** Home, Map, Online, Sky Run, Awards, Shop and Guide. Settings
+  and the player's profile are available at the top.
+- **Sky Run.** A score, timer and chain sit above a board of numbered tiles.
+  A hint disables all ruled-out tiles. A hit reveals the star, then deals
+  the next board. The result shows points, rewards and the personal best.
 - **Game:** mode title and range label, hero text, orb with the feedback, temperature
-  meter, range bar with guess dots, hearts for tries, feedback text, clue box
+  meter, interactive range bar with guess dots, hearts for tries, feedback text, clue box
   (Detective), history chips, power-ups, keypad, Guess button. The bottom nav is hidden.
 - **Map:** 20 campaign levels in 3 worlds with stars.
 - **Awards:** stats, achievements, local ranking.

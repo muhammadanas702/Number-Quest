@@ -29,15 +29,27 @@ How the pieces fit together. Companion to `PROJECT.md` (overview) and `DESIGN.md
 
 ## 2. The web app (`web/index.html`)
 
-One file with three parts: HTML (screens and overlays), CSS, and one script. No build
-step, no framework, no dependencies.
+One static page loads local styles and scripts. The main page contains the
+original game, screens and overlays. `sky.css` adds the responsive scene and
+controls. The two backgrounds, logo and four icon sheets in `assets/sky/`
+are bundled with the game. No framework or build step is required.
 
-Screens (`#screen-*`): `home`, `game`, `levels` (campaign map), `stats` (Awards),
+Screens (`#screen-*`): `home`, `game`, `sky` (Sky Run), `levels` (campaign map), `stats` (Awards),
 `settings`, `online`, `chat` (Guide).
 Overlays (`#*Overlay`): `result`, `pause`, `mode`, `reward`, `auth`, `info`, `install`,
 `update`, `lb` (leaderboard), `shop`, `spin`.
 `showScreen(name)` switches screens. It has been wrapped to add behaviour: leaving an
 online room, and hiding the bottom nav in the Guide chat (`body.chatting`).
+
+### Sky Run
+
+`sky-run.js` loads after the main game helpers. Its pure `SkyRules` functions
+also run in the Node tests. The browser controller uses a separate round
+object and a monotonic deadline. Leaving cancels the animation frame.
+Hiding the document pauses an active run. The controller awards coins and XP
+once at timeout and records `player.bestSky`. Old saves default to zero and
+the three-way cloud merge takes the larger best. The core game state,
+weekly score and streak stay independent.
 
 ### Game state
 - `G`: the current round (mode, difficulty, secret, low, high, tries, guesses, input,

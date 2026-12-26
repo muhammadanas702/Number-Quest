@@ -4,7 +4,7 @@ Companion to [PROJECT_REPORT.md](PROJECT_REPORT.md) (the complete report). This 
 what has been done, and what is still to do. Keep it updated with every release.
 
 - Repository: `muhammadanas702/Number-Quest`
-- Current version: **2.32.0** (Android versionCode 49)
+- Current version: **2.33.0** (Android versionCode 50)
 - Owner: Muhammad Anas (GitHub `muhammadanas702`)
 - Package ID: `ai.muse.numberquest.twa`
 
@@ -15,19 +15,19 @@ Detailed documents: [ARCHITECTURE.md](ARCHITECTURE.md) (how it is built),
 
 ## 1. What the game is
 
-A number-guessing game that grew into a full casual game: 10 play modes, a 20-level
+A number-guessing game that grew into a full casual game: 11 play modes, a 20-level
 campaign, online rooms for up to 6 friends, daily quests, a weekly leaderboard, a shop,
 and an in-app Guide. It runs as one web page (`web/index.html`) and as an Android app
 (a WebView wrapper with the game bundled inside, so it works offline).
 
-## 2. Look and theme ("Candy Pop")
+## 2. Look and theme (Sky Islands)
 
-- Bright, playful, rounded. Sky-blue to cream gradient page background
-  (`#7fd8ff` to `#c9f1ff` to `#fff3d6`), white rounded cards, chunky 3D buttons with a
-  darker bottom edge.
+- Moonlit islands, a castle and luminous crystals frame the game. Portrait and
+  landscape scenes share a navy base. Home uses an illustrated logo, glossy
+  mode tiles and a green Play or Resume button.
 - Fonts (bundled, no internet needed): **Fredoka** for headings and big numbers,
   **Poppins** for body text. Licences are in `web/assets/fonts/`.
-- Icons: a custom SVG sprite. Coloured icons are named `a-*` (target, clock, bot, leaf,
+- Illustrated WebP sheets for Home and an SVG sprite for smaller icons. Coloured icons are named `a-*` (target, clock, bot, leaf,
   online, swap, heart, gift, coin, flame, home, map, trophy, gear, lock, parity, narrow,
   plus, eye, zap) and line icons `i-*`. Professional icons, no emojis in the UI.
 - Every mode has its own colour on its Home card and mode chip (`.m-<mode>`).
@@ -35,13 +35,10 @@ and an in-app Guide. It runs as one web page (`web/index.html`) and as an Androi
   danger, teal for progress.
 - Optional shop themes (bought with coins): Sunset, Forest, Grape, Midnight. Badge frames:
   Fire, Ice, Rainbow, Royal.
-- Layout rules we follow: no wasted empty space, everything scales from 320 px wide
-  phones up, the game screen fits without scrolling on phones up to 780 px tall, a bottom
-  navigation bar (Home, Map, Play, Awards, Settings) on every screen except the game
-  and the Guide chat. Since v2.23.0: landscape phones get a two-column game screen,
-  tablet portrait uses a wider column, large screens show the 10 modes as a 5x2 grid,
-  and tappable controls are at least 44 px (landscape keypad keys are wide but
-  shorter, so the whole game fits the short height without clipping).
+- The dock links Home, Map, Online, Sky Run, Awards, Shop and Guide.
+  The top bar opens Settings. Use the arrows or swipe to switch mode groups.
+  On short screens the game compacts the status and keypad. Wider screens
+  place the keypad beside the hints.
 - Motion (v2.23.0): one consistent language — 150 ms press feedback, ~280 ms staggered
   card entrances, coin/digit/chip micro-pops, sheets that slide both ways. Animations use
   transform/opacity only and are fully disabled by the in-app Animations switch and by
@@ -64,6 +61,7 @@ and an in-app Guide. It runs as one web page (`web/index.html`) and as an Androi
 | Detective | A secret from 10 to 99 and 3 to 6 clues. 3 tries. Breaking a clue costs nothing |
 | Bomb | Take turns with the AI picking safe numbers. Whoever picks the bomb loses. The AI plays the best move on Hard |
 | Code Breaker | Crack 4 different digits in 10 tries. Bulls and cows feedback (Mastermind style) |
+| Sky Run | Find stars in 45 seconds on 3×3, 4×4 and 5×5 boards. Three taps or fewer builds the chain up to ×4 |
 | Daily Challenge | Range 1-200, 8 tries, once a day |
 | Campaign | 20 levels in 3 worlds, up to range 2000, stars per level |
 
@@ -106,8 +104,7 @@ Online rooms (2 to 6 players, 5-letter code, verified email needed): **Race**,
   tips, stats and "how many guesses for range N" maths. Off-topic questions are refused.
 - Other questions are sent to a Cloudflare Worker (`server/ai-worker.js`) that checks the
   Firebase login and streams a Gemini answer. 40 questions per player per day.
-- The Gemini key lives only in Cloudflare as `GEMINI_KEY` (convert it to Secret type;
-  see PROJECT_REPORT.md §11.3). It is never in the app or in this repo.
+- The Gemini key lives only in Cloudflare as `GEMINI_KEY` (see PROJECT_REPORT.md §11.3). It is never in the app or in this repo.
   Setup steps are in `server/README.md`. Worker deployed live 25 Dec 2026:
   https://number-quest-ai.anasali2988.workers.dev/
 - The Worker prompt knows all modes (updated in 2.22), as does the in-app knowledge base.
@@ -115,7 +112,10 @@ Online rooms (2 to 6 players, 5-letter code, verified email needed): **Race**,
 ## 7. Code map
 
 ```
-web/index.html            the whole game (HTML, CSS, JS in one file)
+web/index.html            screens, core game, progression and online features
+web/sky.css               Sky Islands layout, controls and responsive styles
+web/sky-run.js            star hunt rules, input, timer and scoring
+web/assets/sky/           offline scenes, title and icon sheets
 web/assets/               fonts, icons, logo, manifest
 android/                  WebView wrapper, bundles web/ into the APK
 .github/workflows/        build-apk.yml (builds on every PR, releases on merge to main)
@@ -172,23 +172,20 @@ optimal play), Detective clue generator, Code Breaker scorer.
 | 2.19 | Bomb online, small-screen polish |
 | 2.20 | Weekly event, streak calendar |
 | 2.21 | Code Breaker mode, Daily Spin |
-| 2.22 | First-time tutorial, achievements for the new modes, Guide Worker prompt updated and deployed, automated tests added (CI workflow file pending owner add) |
+| 2.22 | First-time tutorial, achievements for the new modes, Guide Worker prompt updated and deployed, automated tests added |
+| 2.23–2.32 | Responsive layouts, game and menu refinements, online lobby and Gradle test integration |
+| 2.33 | Sky Islands artwork and controls, Sky Run, opt-in tour and rewards, save compatibility and six more tests |
 
 Full detail is in `CHANGELOG.md`.
 
 ## 11. What is left to do
 
-Owner actions
-- [ ] Publish the latest `firestore.rules` in the Firebase Console (needed for the
-      weekly leaderboard).
-- [x] Deploy the current `server/ai-worker.js` on Cloudflare — done 25 Dec 2026,
-      live at https://number-quest-ai.anasali2988.workers.dev/ (verified).
-- [ ] Add `.github/workflows/test.yml` on GitHub (exact content in
-      PROJECT_REPORT.md §11.1) so the 9 automated tests run in CI.
-- [ ] Convert `GEMINI_KEY` in Cloudflare from plain-text variable to Secret type.
-- [ ] Test online Bomb and the leaderboard with a friend on two real phones.
-- [ ] Optional: rewrite old commits that still show "Claude" as author (PR 24 to 26).
-      Risky on `main`; only with a safe method.
+Owner review
+
+- Review the 2.33.0 pull request and merge it to main to start the release workflow.
+  Android needs a fresh APK because the web files are bundled.
+- The existing Gradle build runs all 18 checks. No Firestore rules or Worker
+  deployment is needed. See the project report for the previous checks on issues #39–42.
 
 Ideas, in the order we suggest
 1. Daily Challenge ranking (a separate board next to the weekly one).
@@ -196,11 +193,6 @@ Ideas, in the order we suggest
 3. Sound pack or background music with an on/off switch.
 4. Code Breaker online room mode.
 5. Real-device testing pass on low-end Android phones.
-
-Done in 2.22: first-time "How to play" tutorial, Worker prompt updated with the
-newer modes and deployed live, achievements for the new modes, automated tests
-(9 passing locally; CI workflow file still to be added by owner). Full record:
-docs/PROJECT_REPORT.md. Remaining owner actions are tracked as GitHub Issues.
 
 ## 12. Known limits
 

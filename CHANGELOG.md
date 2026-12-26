@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.33.0 — Sky Islands (27 Dec 2026)
+
+- Added Sky Run, a 45-second star hunt with growing boards, a ×4 multiplier, rewards and a saved personal best. Play with touch, mouse or keyboard.
+- Rebuilt Home around original floating islands, illustrated mode buttons, a new logo and a bottom bar with a Sky Run shortcut. All seven WebP files ship with the game.
+- Tap or drag the range bar to choose a guess in supported modes. The crystal shows feedback and spent power-ups dim.
+- Resume an unfinished round from Home during the same session. Closing Quests on a win returns to the results and Next Level.
+- Open Rewards and the five-step Quick tour when you want them. The Guide answers Sky Run questions locally in English and Roman Urdu.
+- Updated dialog focus, reduced motion and compact layouts. Added six tests for scoring, progression, saves and bundled assets.
+- Android versionCode 50 bundles the new game. Firestore rules and the Cloudflare Worker are unchanged.
+
 ## 2.32.0 — Online lobby goes wild (27 Dec 2026)
 - Entry screen: a radar hero with pulsing rings and friends orbiting the globe, three mode cards (Race, Think & Guess, Bomb), and a shiny Create room button.
 - Join with five code boxes that fill as you type, with a key-pop animation and sound; they turn green when the code is complete.

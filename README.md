@@ -1,16 +1,25 @@
-# Number Quest — Advanced Guessing Game
+# Number Quest — Sky Islands
 
-An advanced number-guessing game with 10 play modes, a 20-level campaign
+An advanced number-guessing game with 11 play modes, a 20-level campaign
 across 3 worlds, online rooms for up to 6 friends, daily quests, a weekly
 leaderboard, a coin shop and an in-app Guide.
 
-**Version: 2.32.0**
+**Version: 2.33.0**
 
 **Complete project report (purpose, how it works, architecture, deployment,
 work done, what is left): [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md)**
 · Project record (look, features, status): [docs/PROJECT.md](docs/PROJECT.md)
 
-## Modes
+## Play Sky Run
+
+Tap the star in the bottom bar. Each board hides one star. Use the higher
+and lower hints to eliminate tiles before the 45-second timer runs out.
+Find a star in three taps or fewer to build a multiplier up to ×4. After
+two stars the board grows to 4×4. After five it grows to 5×5.
+Use touch, a mouse or the arrow keys and Enter. Pause to take a break.
+Your personal best appears in Awards.
+
+## Other modes
 
 - **Classic** — higher/lower hints (Easy, Medium, Hard, Expert)
 - **Timed Rush** — 60 seconds on the clock
@@ -47,7 +56,7 @@ and the weekly leaderboard need that account.
 ## Build the Android app
 
 `android/` is a standalone WebView wrapper. The game is bundled in the APK and
-runs offline; internet is used only to check for and download updates.
+supports offline play. Accounts, rooms, rankings, cloud sync, AI answers and updates need internet access.
 
 The build copies `web/` into the APK by itself, so there is nothing to copy by hand.
 
@@ -70,7 +79,7 @@ gradle assembleDebug
 `android/app/build.gradle` and merge to `main`. With the signing secrets set,
 the release is published and installed apps offer the update.
 
-Package ID: `ai.muse.numberquest.twa` — Version **2.32.0** (versionCode 49)
+Package ID: `ai.muse.numberquest.twa` — Version **2.33.0** (versionCode 50)
 
 ## Security — read this
 
@@ -94,8 +103,7 @@ the code already on GitHub. See `WORKFLOW.md` for the full rule.
 node tests/run-tests.js
 ```
 
-12 automated tests (modes, achievements, tutorial, Code Breaker scoring, two-player
-online Bomb + leaderboard simulation, version consistency, Guide Worker prompt,
-no committed secrets, responsive/motion/perf guards). See
-[docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md) for what they cover.
-Nothing is pending: issues #39-#42 are closed.
+The 18 automated checks cover game rules, achievements, save compatibility,
+the offline art bundle, simulations for Bomb and the leaderboard, version
+consistency and UI safeguards. See [the project report](docs/PROJECT_REPORT.md)
+for details.
