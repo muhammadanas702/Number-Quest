@@ -48,9 +48,14 @@ line icons. Keep labels as text and give icon-only buttons accessible names.
 ## 6. Screens
 - **Home.** The player bar sits above the logo and Play or Resume. Four
   shortcuts open Daily, Daily Spin, Quests and Rewards. Swipe the cards
-  or use the arrows to switch between the two groups of modes.
+  or use the arrows to switch between Arcade, Originals and Brain Twists.
 - **Dock.** Home, Map, Online, Sky Run, Awards, Shop and Guide. Settings
   and the player's profile are available at the top.
+- **Arcade.** A mode card opens a short explanation, personal best and next
+  star goal. The playable area keeps the score and two key stats in view.
+  Raid cards pair weapon art with colour. Dash labels all gates numerically.
+  Link gems support tap and drag. Echo uses visible lights and sound.
+  Both WebP sheets in `assets/arcade/` have three columns and two rows.
 - **Sky Run.** A score, timer and chain sit above a board of numbered tiles.
   A hint disables all ruled-out tiles. A hit reveals the star, then deals
   the next board. The result shows points, rewards and the personal best.

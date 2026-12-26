@@ -34,12 +34,30 @@ original game, screens and overlays. `sky.css` adds the responsive scene and
 controls. The two backgrounds, logo and four icon sheets in `assets/sky/`
 are bundled with the game. No framework or build step is required.
 
-Screens (`#screen-*`): `home`, `game`, `sky` (Sky Run), `levels` (campaign map), `stats` (Awards),
+Screens (`#screen-*`): `home`, `game`, `sky` (Sky Run), `arcade`, `levels` (campaign map), `stats` (Awards),
 `settings`, `online`, `chat` (Guide).
 Overlays (`#*Overlay`): `result`, `pause`, `mode`, `reward`, `auth`, `info`, `install`,
 `update`, `lb` (leaderboard), `shop`, `spin`.
 `showScreen(name)` switches screens. It has been wrapped to add behaviour: leaving an
 online room, and hiding the bottom nav in the Guide chat (`body.chatting`).
+
+### Arcade Odyssey
+
+The page loads `arcade-rules.js` before the main script so save validation
+can initialise `player.arcade`. The controller in `arcade.js` loads last.
+The normalised record contains five personal bests, a local date key and the
+best Daily Mix score for that day. Merge takes each maximum and the latest
+date. The 75-coin daily bonus is granted when a saved daily score first
+crosses 650. The three-way merge subtracts duplicate new star and daily bonuses
+when both branches carry the same earned reward. Only the latest daily
+record is retained, so this does not reconcile older dates once either
+device has moved on to a later challenge.
+
+A run uses a new seed for solo games, the local calendar date for Daily Mix
+and a shared seed for both Versus turns. The controller owns the animation
+frame, cancels it on pause or exit and resumes from the same elapsed time.
+Game rules have no DOM dependencies. The same raid engine handles individual
+campaign bosses. Stars never decrease on replay.
 
 ### Sky Run
 
