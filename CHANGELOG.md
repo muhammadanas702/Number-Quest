@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.30.0 — Awards come alive (27 Dec 2026)
+- Tap any award: a detail sheet opens with a big medal, an animated progress ring and bar, the reward, and a "Play <mode> now" button that starts the right mode. Unlocked awards celebrate with confetti and a jingle.
+- "Next up" card on top of Awards: the award you are closest to; tap it for details.
+- Tap the rank card: Rank ladder with every rank, where you are, and how many levels to the next ones. The level badge bounces.
+- Rings animate from zero and Stats numbers count up when you open the page or switch tabs.
+- New award unlock popup (drops from the top with confetti and coins) wherever you are in the game, instead of a plain toast. Several unlocks queue one after another.
+- Sparkles twinkle on the rank card. All motion obeys Settings > Animations and reduced-motion.
+
 ## 2.29.0 — Awards, Stats and Scores redesign (27 Dec 2026)
 - Rank card: big level badge with an XP ring, rank name, shimmering XP bar.
 - Awards: summary card (percent unlocked, coins earned from awards), filter chips (All / In progress / Unlocked), progress ring around each award icon, closest-to-done awards first, golden shimmering cards for unlocked ones.
