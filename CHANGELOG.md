@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.28.1 — campaign reset is safe now (26 Dec 2026)
+- Reset campaign needs a second tap ("Tap again to confirm"); it cancels itself after a few seconds.
+- Before resetting, your progress is saved on the device. A green "Restore Level N · X stars" button appears on the Map; tapping it brings back your levels and stars (and keeps anything new you earned since).
+- Fixed: a reset on a guest (not signed in) device was not always saved to storage; it is now.
+
 ## 2.28.0 — Campaign map: scenery and life (26 Dec 2026)
 - Every world now has its own scenery: drifting leaves (World 1), embers (World 2) and crystals (World 3) over soft hills.
 - Quick stat chips under the hero card: perfect (3-star) levels, levels left to unlock, and stars left for the next chest.
