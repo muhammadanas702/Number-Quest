@@ -1,0 +1,80 @@
+# Number Quest — Design Guide
+
+## 1. Identity
+"Candy Pop": cheerful, bright and chunky, like a modern casual mobile game. Big readable
+numbers, soft rounded shapes, a little bounce on every action.
+
+## 2. Colour
+| Token | Value | Use |
+|---|---|---|
+| Page background | gradient `#7fd8ff` -> `#c9f1ff` -> `#fff3d6` | all screens |
+| `--surface` | `#fff` | cards, sheets |
+| `--surface2` | `#f3f0ff` | rows, inputs |
+| `--surface3` | `#e9f7ff` | soft panels |
+| `--ink` / `--ink2` | `#2b2350` / `#453b73` | text |
+| `--muted` | `#6f688f` | secondary text |
+| `--line` | `#e5e0f5` | borders |
+| `--teal` | `#2a9df4` | progress, links |
+| Amber | `#f59e0b` / `#fcd34d` | coins, rewards, main buttons |
+| Green | `#22c55e` | Play, success |
+| Coral | `#fb5d7a` | danger, hot |
+
+Mode colours (Home card and chip): Classic red-orange, Rush orange, AI Duel blue,
+Zen green, Reverse purple, Survival pink, Hot & Cold cyan, Detective slate blue,
+Bomb near-black, Code Breaker lime. Feedback colours run cold blue to hot red
+(`hsl(210 - 210 x closeness, 85%, 52%)`).
+
+Shop themes: Sunset, Forest, Grape, Midnight (only the page background changes).
+
+## 3. Type
+- Headings, buttons, big numbers: **Fredoka** 600/700.
+- Body: **Poppins** 500 to 800.
+- Fonts are bundled as woff2 files, so the game looks the same offline.
+
+## 4. Shape and depth
+- Cards: radius 18, white, 1 px line border, shadow `0 4px 0` darker offset.
+- Buttons: radius 14, min height 52, gradient fill with a darker bottom edge that
+  presses down on tap. Variants: amber (primary reward), teal, outline, ghost, green Play.
+- Sheets (overlays): centred card with title, short subtitle, content, buttons at the bottom.
+- Chips for guess history: small rounded pills, colour by result.
+
+## 5. Icons
+SVG sprite in the page. Coloured set `a-*` for mode cards and cards on Home, line set
+`i-*` for small UI. No emojis in the interface. Original artwork only.
+
+## 6. Screens
+- **Home:** top bar (level badge, XP bar, streak, coins), logo, big Play button, Daily
+  Challenge card, 3x3 mode grid plus a wide Code Breaker card, Play Online, Ask the
+  Guide, Weekly Leaderboard, Shop, Daily Quests card (weekly event banner, Daily Spin,
+  quests, 7-day calendar).
+- **Game:** mode title and range label, hero text, orb with the feedback, temperature
+  meter, range bar with guess dots, hearts for tries, feedback text, clue box
+  (Detective), history chips, power-ups, keypad, Guess button. The bottom nav is hidden.
+- **Map:** 20 campaign levels in 3 worlds with stars.
+- **Awards:** stats, achievements, local ranking.
+- **Settings:** sound, vibration, animations, confetti, coach, account, save file backup
+  and restore, Guide.
+- **Online:** create or join a room, lobby with mode chips, play, results.
+- **Guide chat:** full screen chat with quick chips.
+
+## 7. Motion and feedback
+- Orb shake on a wrong guess, pop on a win, confetti on wins and big spin prizes.
+- Colour dots drop onto the range bar for each guess.
+- Screen flash: green on a win, red on a loss.
+- Short synthesised jingles (win, lose) and beeps; vibration patterns.
+- Reward numbers count up on the result screen; Daily Spin rolls before it stops.
+- Everything respects the Settings switches (sound, vibration, animations, confetti).
+
+## 8. Layout rules
+1. No dead space: use free room for useful content.
+2. Works from 320 px wide; the game screen must fit without scrolling up to 780 px tall
+   (tighter layouts under 640 px tall).
+3. Tap targets at least 44 px.
+4. One idea per screen; extra detail goes in a sheet.
+5. Text stays short; no long paragraphs in the game UI.
+6. Contrast stays readable on every shop theme (Midnight gets a light title).
+7. Always check every new screen at 320x568, 360x640, 360x740 and 412x915.
+
+## 9. Voice
+Friendly and short. English in the UI; the Guide also answers in Roman Urdu when asked
+in it. Never blame the player; say what to do next.
