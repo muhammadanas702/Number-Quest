@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.32.0 — Online lobby goes wild (27 Dec 2026)
+- Entry screen: a radar hero with pulsing rings and friends orbiting the globe, three mode cards (Race, Think & Guess, Bomb), and a shiny Create room button.
+- Join with five code boxes that fill as you type, with a key-pop animation and sound; they turn green when the code is complete.
+- Lobby: the room code is a ticket with five big tiles that pop in, plus Copy and a new Share button (system share sheet on phones).
+- Players get coloured avatars, a crown for the host, a pop-in when someone joins, and dashed "Waiting..." slots for friends still to come.
+- Mode picker with icons and a tick on the chosen one; the Start button shines when you can start.
+- In a match: your turn is a pulsing green pill, the active player glows, guess history is colour-coded (higher/lower/hit) and slides in. Bomb matches get a red pulsing range card, Think & Guess a purple one.
+- Winning an online match shows spinning golden rays behind the trophy.
+- Game logic, Firestore and rules are unchanged. All motion obeys Settings > Animations and reduced-motion.
+
 ## 2.31.0 — Settings redesign (27 Dec 2026)
 - Profile hero on top: level badge with an XP ring, name, rank, coins, wins and best streak. Tap it to open the Rank ladder.
 - Preferences: tap anywhere on a row to flip it. The icon wiggles and you get live feedback: a chime for Sound, a buzz for Vibration, confetti for Animations, a toast for Coach. Bigger, smoother switches.

@@ -98,3 +98,5 @@ v2.29.0 Awards page: rank badge with XP ring (`.rk-badge`), award summary + filt
 v2.30.0: award detail sheet (`#awOverlay`), next-up card (`#awNext`), rank ladder (`#rkOverlay`), ring tween + count-up (`awAnimate`), unlock popup (`awardPopup`, `.aw-pop`).
 
 v2.31.0 Settings: profile hero (`.pf-card`), tappable preference rows with live feedback, `.set-tiles` help tiles, grouped `.set-data`, `.danger-btn` two-tap reset with `nq_all_undo` backup.
+
+v2.32.0 Online: `.on-hero` radar, `.codebox` five slots over a transparent input, `.on-ticket` code tiles, avatar `.on-p` cards (`pCard`, `pEmpty`), per-mode `#onPlay[data-mode]` styling. Logic untouched.
