@@ -647,6 +647,11 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{
 .qt-online{background:linear-gradient(180deg,#5cb4ff,#2a6fe0)}.qt-lb{background:linear-gradient(180deg,#fbbf24,#d97706)}.qt-shop{background:linear-gradient(180deg,#34d399,#059669)}.qt-guide{background:linear-gradient(180deg,#a78bfa,#6d28d9)}
 #questHost .quest-card{margin:0;box-shadow:none;border:0;padding:0}
 @media(max-width:340px){.t-tile b{font-size:12.5px}.qt{font-size:11px}.mtabs button{font-size:12.5px}}
+.res-quest{display:block;width:100%;margin:0 0 8px;padding:10px 12px;border:0;border-radius:14px;background:var(--surface2);color:var(--ink2);font:700 12.5px var(--font-body);text-align:center;transition:transform .12s}
+.res-quest:active{transform:scale(.98)}.res-quest.ready{background:linear-gradient(90deg,#fde68a,#fbbf24);color:#5a3200;animation:dotPulse 1.6s infinite}
+.res-row{display:flex;gap:10px;margin-top:8px}.res-row .btn{flex:1;min-width:0}
+@media(max-height:760px){#resultOverlay .sheet-badge{display:none}#resultOverlay .stars{font-size:30px;margin:2px 0}#resultOverlay .sheet{padding-top:18px}#resultOverlay .reward-row{margin:8px 0}#resultOverlay .btn{min-height:46px}}
+@media(max-height:620px){#resultOverlay .eff-box{display:none}#resultOverlay .sub{margin:2px 0 4px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -907,10 +912,11 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{
   <h2 id="resTitle">You got it!</h2><p class="sub" id="resText"></p>
   <div class="stars" id="resStars">★★★</div>
   <div class="eff-box" id="resEff">Efficiency: —</div>
+  <button class="res-quest" id="resQuest" style="display:none"></button>
   <div class="reward-row"><div class="reward"><svg class="art" width="26" height="26" aria-hidden="true"><use href="#a-trophy"/></svg><strong id="resPoints">+0</strong><span>Points</span></div><div class="reward"><svg class="art" width="26" height="26" aria-hidden="true"><use href="#a-coin"/></svg><strong id="resCoins">+0</strong><span>Coins</span></div><div class="reward"><svg class="art" width="26" height="26" aria-hidden="true"><use href="#a-zap"/></svg><strong id="resXp">+0</strong><span>XP</span></div></div>
   <button class="btn btn-amber" id="resNextBtn">Next Game</button>
-  <button class="btn btn-outline" id="resShareBtn">Share result</button>
-  <button class="btn btn-outline" id="resHomeBtn"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-home"/></svg> Back to Home</button>
+  <div class="res-row"><button class="btn btn-outline" id="resShareBtn">Share</button>
+  <button class="btn btn-outline" id="resHomeBtn"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-home"/></svg> Home</button></div>
 </div></div>
 
 <div class="overlay" id="lbOverlay"><div class="sheet">
@@ -1271,6 +1277,10 @@ function renderQuests(){var b=$("questCard");if(!b)return;questLoad();var left=Q
    return '<div class="q-row"><div class="q-info"><b>'+d.t+'</b><div class="q-bar"><i style="transform:scaleX('+(q.p/d.n)+')"></i></div></div><button class="q-btn'+(q.c?' done':'')+'" data-q="'+i+'"'+(ok&&!q.c?'':' disabled')+'>'+(q.c?'Claimed':ok?'Claim +'+d.r:q.p+'/'+d.n)+'</button></div>';}).join("")+'<div class="wk-cal"><div class="wd-row">'+weekRow()+'</div><small>'+(ds?ds+(ds===1?" day":" days")+" in a row":"Win a game today to start a streak")+'</small></div>';
   var qs=$("questSub");if(qs)qs.textContent=left?left+" left":"All done";var qd=$("questDot");if(qd)qd.style.display=claim?"block":"none";
   var sr=spinReady(),ss=$("spinSub");if(ss)ss.textContent=sr?"Free coins":"Back tomorrow";var sd=$("spinDot");if(sd)sd.style.display=sr?"block":"none";var so=$("spinOpen");if(so)so.classList.toggle("used",!sr);
+  var rq=$("resQuest");if(rq){var nx=null;QS.list.forEach(function(q){var d=qDef(q.id);if(!nx&&!q.c&&q.p<d.n)nx=[d,q];});
+    if(claim){rq.style.display="block";rq.textContent="A quest is ready. Tap to claim your coins";rq.className="res-quest ready";}
+    else if(nx){rq.style.display="block";rq.textContent="Quest: "+nx[0].t+" ("+nx[1].p+"/"+nx[0].n+")";rq.className="res-quest";}
+    else rq.style.display="none";}
   var et=$("evText");if(et)et.textContent="Double coins in "+em;}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".q-btn");if(t&&t.dataset.q!==undefined)questClaim(+t.dataset.q);});
 /* ===== Part 23: Code Breaker and Daily Spin ===== */
@@ -1294,6 +1304,7 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
   tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(b)showTab(b.dataset.tab);});
   try{if(sessionStorage.getItem("nq_tab")==="b")showTab("b");}catch(e){}
   $("questOpen").addEventListener("click",function(){renderQuests();$("questOverlay").classList.add("show");});
+  $("resQuest").addEventListener("click",function(){$("resultOverlay").classList.remove("show");renderQuests();$("questOverlay").classList.add("show");});
   $("questClose").addEventListener("click",function(){$("questOverlay").classList.remove("show");});
   $("dailyTile").addEventListener("click",function(e){if(!e.target.closest("button"))$("dailyBtn").click();});
   $("evStrip").addEventListener("click",function(){var m=evMode(),c=document.querySelector('.mode-card[data-mode="'+m+'"]');if(c)c.click();});
@@ -1708,6 +1719,7 @@ var REWARDS=[20,30,40,50,60,80,150];
 function rewardDayNow(){return meta.rewardDate===today(1)?meta.rewardDay%7+1:1;}
 function offerReward(){
   if(meta.rewardDate===today())return;
+  if(document.querySelector(".overlay.show"))return; /* one popup at a time */
   var day=rewardDayNow();
   $("rewardDays").innerHTML=REWARDS.map(function(c,i){return '<div class="day'+(i+1<day?" past":i+1===day?" now":"")+'"><small>Day '+(i+1)+'</small><svg width="28" height="28" aria-hidden="true"><use href="#a-'+(i===6?"gift":"coin")+'"/></svg><b>'+c+'</b></div>';}).join("");
   $("rewardBtn").textContent="Claim "+REWARDS[day-1]+" coins";
@@ -2324,11 +2336,11 @@ var TUT=[["Welcome to Number Quest!","I am thinking of a secret number. Guess it
 ["10 modes to explore","Race the clock in Timed Rush, duel the AI, survive growing ranges, crack codes in Code Breaker, play the 20-level Campaign — or invite friends to an online room. Daily Quests and the Daily Spin give free coins every day."]];
 var tutStep=0;
 function showTut(step){tutStep=step;$("tutTitle").textContent=TUT[step][0];$("tutText").textContent=TUT[step][1];$("tutDots").textContent=TUT.map(function(_,i){return i===step?"●":"○";}).join("");$("tutNextBtn").textContent=step===TUT.length-1?"Start playing":"Next";$("tutOverlay").classList.add("show");}
-function endTut(){$("tutOverlay").classList.remove("show");if(!meta.tutorial){meta.tutorial=true;persist();}}
+function endTut(){$("tutOverlay").classList.remove("show");if(!meta.tutorial){meta.tutorial=true;persist();}setTimeout(offerReward,450);}
 $("tutNextBtn").addEventListener("click",function(){if(tutStep<TUT.length-1)showTut(tutStep+1);else endTut();});
 $("tutSkipBtn").addEventListener("click",endTut);
-loadSaved(); updateHUD(); renderHome(); renderLevels(); syncSettingsUI(); newGame(); offerReward();
-if(!meta.tutorial&&(player.played||0)===0)showTut(0); else if(!meta.tutorial){meta.tutorial=true;persist();}
+loadSaved(); updateHUD(); renderHome(); renderLevels(); syncSettingsUI(); newGame();
+if(!meta.tutorial&&(player.played||0)===0)showTut(0); else{ if(!meta.tutorial){meta.tutorial=true;persist();} offerReward(); }
 if(acct)cloudSync();
 </script>
 </body>

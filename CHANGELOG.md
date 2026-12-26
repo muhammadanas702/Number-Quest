@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.25.1 — first-run flow and result sheet (26 Dec 2026)
+- Fixed: on the very first launch the Welcome tutorial and the Daily Reward popup opened on top of each other. Now only one popup shows at a time: tutorial first, then the welcome reward.
+- Result sheet: shows your next quest ("Quest: Win 2 games (1/2)") and turns gold with "A quest is ready" when you can claim; tap it to open Quests.
+- Result sheet buttons: Play Again, then Share and Home side by side. On short phones the sheet is compacted so every button is visible without scrolling.
+
 ## 2.25.0 — cleaner, shorter Home (26 Dec 2026)
 - Home is now grouped into Today, Game modes and More, and is about 45% shorter (847 px instead of 1525 px), so almost everything is reachable without long scrolling.
 - Today row: Daily Challenge, Daily Spin and Quests as three tiles with red dots when something is ready. Quests open in a sheet.
