@@ -652,6 +652,49 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{
 .res-row{display:flex;gap:10px;margin-top:8px}.res-row .btn{flex:1;min-width:0}
 @media(max-height:760px){#resultOverlay .sheet-badge{display:none}#resultOverlay .stars{font-size:30px;margin:2px 0}#resultOverlay .sheet{padding-top:18px}#resultOverlay .reward-row{margin:8px 0}#resultOverlay .btn{min-height:46px}}
 @media(max-height:620px){#resultOverlay .eff-box{display:none}#resultOverlay .sub{margin:2px 0 4px;font-size:13px}}
+/* ===== v2.26.0 wow layer: ambient motion and celebration =====
+   transform/opacity only. Off with the Animations switch (.no-anim) and prefers-reduced-motion. */
+#ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#ambient i{position:absolute;bottom:-80px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.75),rgba(255,255,255,.18));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);opacity:0;animation:drift linear infinite;will-change:transform,opacity}
+@keyframes drift{0%{transform:translate3d(0,0,0);opacity:0}10%{opacity:.8}50%{transform:translate3d(var(--sw),-55vh,0)}90%{opacity:.6}100%{transform:translate3d(0,-120vh,0);opacity:0}}
+#ambient b{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;opacity:0;animation:twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.95;transform:scale(1.5)}}
+/* Logo: gentle wave + shine sweep */
+.title span,.title em{animation:logoWave 3.2s ease-in-out infinite}.title em{animation-delay:.35s}
+@keyframes logoWave{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.title{position:relative;overflow:hidden}.title::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:shine 5s ease-in-out infinite 1.2s}
+@keyframes shine{0%{left:-40%}28%,100%{left:140%}}
+/* PLAY: shimmer sweep + nudging arrow */
+.play-big::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:22%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite .6s;pointer-events:none}
+.play-big b .icn{animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+/* Mode icons bob, each on its own beat */
+.mode-card .art{animation:bob 3.4s ease-in-out infinite}
+.mode-card:nth-child(2n) .art{animation-delay:-.8s}.mode-card:nth-child(3n) .art{animation-delay:-1.6s}.mode-card:nth-child(5n) .art{animation-delay:-2.4s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-3deg)}}
+.mode-card:active .art{animation:none;transform:scale(1.15) rotate(-6deg);transition:transform .15s var(--ease-pop)}
+/* Spin tile calls for attention when ready */
+.t-spin:not(.used) .art{animation:wiggle 4s ease-in-out infinite}
+@keyframes wiggle{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-14deg) scale(1.1)}80%{transform:rotate(12deg) scale(1.1)}86%{transform:rotate(-8deg)}92%{transform:rotate(5deg)}}
+.t-quest .art,.t-daily .art{animation:bob 3.8s ease-in-out infinite}
+.ev-strip{position:relative;overflow:hidden}.ev-strip::after{content:"";position:absolute;top:0;bottom:0;left:-30%;width:18%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:shine 4.4s ease-in-out infinite 2s;pointer-events:none}
+/* Orb: ripple ring on every guess, burst on win */
+.orb{position:relative}.orb::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid rgba(255,255,255,.9);opacity:0;pointer-events:none}
+.orb.ripple::before{animation:ripple .65s ease-out}
+@keyframes ripple{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.orb.burst::before{border-color:#fbbf24;animation:ripple .9s ease-out 3}
+.orb.burst{animation:pop .6s var(--ease-pop)}
+/* Result: rotating rays behind the trophy, stars pop one by one */
+#resultOverlay .sheet-badge{position:relative;z-index:0;animation:badgeIn .7s var(--ease-pop) both}
+#resultOverlay .sheet-badge::before{content:"";position:absolute;inset:-26px;z-index:-1;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,200,40,.55) 0 10deg,transparent 10deg 24deg);-webkit-mask:radial-gradient(circle,#000 38%,transparent 70%);mask:radial-gradient(circle,#000 38%,transparent 70%);animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes badgeIn{0%{transform:scale(0) rotate(-40deg)}100%{transform:scale(1) rotate(0)}}
+#resStars span{display:inline-block;animation:starPop .55s var(--ease-pop) backwards}
+@keyframes starPop{0%{transform:scale(0) rotate(-90deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+#resultOverlay .reward{animation:riseIn .4s var(--ease) backwards}#resultOverlay .reward:nth-child(1){animation-delay:.5s}#resultOverlay .reward:nth-child(2){animation-delay:.62s}#resultOverlay .reward:nth-child(3){animation-delay:.74s}
+@media(max-height:760px){#resultOverlay .sheet-badge::before{display:none}}
+@media(prefers-reduced-motion:reduce){#ambient{display:none}.title span,.title em,.title::after,.play-big::after,.play-big b .icn,.mode-card .art,.t-spin .art,.t-quest .art,.t-daily .art,.ev-strip::after,#resultOverlay .sheet-badge::before{animation:none!important}}
+body.no-anim #ambient{display:none}body.no-anim .title::after,body.no-anim .play-big::after,body.no-anim .ev-strip::after{display:none}
 </style>
 </head>
 <body>
@@ -903,6 +946,7 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{
   </section>
 </div>
 
+<div id="ambient" aria-hidden="true"></div>
 <nav class="bottom-nav">
   <button class="nav-btn active" data-nav="home"><span class="ni"><svg class="art " width="30" height="30" aria-hidden="true"><use href="#a-home"/></svg></span>Home</button><button class="nav-btn" data-nav="levels"><span class="ni"><svg class="art " width="30" height="30" aria-hidden="true"><use href="#a-map"/></svg></span>Map</button><button class="nav-btn play" data-nav="game"><span class="ni"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-play"/></svg></span>Play</button><button class="nav-btn" data-nav="stats"><span class="ni"><svg class="art " width="30" height="30" aria-hidden="true"><use href="#a-trophy"/></svg></span>Awards</button><button class="nav-btn" data-nav="settings"><span class="ni"><svg class="art " width="30" height="30" aria-hidden="true"><use href="#a-gear"/></svg></span>Settings</button>
 </nav>
@@ -1096,7 +1140,7 @@ function applySave(data){
 }
 function addScore(e){scores.push(e);scores.sort(function(a,b){return b.pts-a.pts});scores.length=Math.min(scores.length,20);}
 function later(fn,ms){G.pending=setTimeout(fn,ms);}
-function showResult(ms){later(function(){$("resultOverlay").classList.add("show");},ms);}
+function showResult(ms){later(function(){var st=$("resStars");if(st&&st.querySelector("span"))st.textContent=st.textContent;starsPop();$("resultOverlay").classList.add("show");},ms);}
 function renderDaily(){var done=meta.dailyDate===today();$("dailyBtn").textContent=done?"DONE":"GO";$("dailyBtn").classList.toggle("done",done);$("dailyText").textContent=done?"Come back tomorrow":"Win +80 coins";}
 function $(id){return document.getElementById(id)}
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
@@ -1283,6 +1327,10 @@ function renderQuests(){var b=$("questCard");if(!b)return;questLoad();var left=Q
     else rq.style.display="none";}
   var et=$("evText");if(et)et.textContent="Double coins in "+em;}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".q-btn");if(t&&t.dataset.q!==undefined)questClaim(+t.dataset.q);});
+/* ===== v2.26.0 wow layer ===== */
+(function(){var a=$("ambient"),i,s="";for(i=0;i<9;i++){var sz=14+Math.round(Math.random()*40);s+='<i style="left:'+Math.round(4+i*10.5+Math.random()*6)+'%;width:'+sz+'px;height:'+sz+'px;--sw:'+(Math.round(Math.random()*60)-30)+'px;animation-duration:'+(16+Math.round(Math.random()*14))+'s;animation-delay:-'+Math.round(Math.random()*20)+'s"></i>';}
+ for(i=0;i<7;i++)s+='<b style="left:'+Math.round(Math.random()*96)+'%;top:'+Math.round(6+Math.random()*80)+'%;animation-delay:-'+(Math.random()*3).toFixed(1)+'s"></b>';a.innerHTML=s;})();
+function starsPop(){var el=$("resStars");if(!el||el.querySelector("span"))return;var t=el.textContent;el.innerHTML=t.split("").map(function(c,i){return '<span style="animation-delay:'+(.35+i*.2).toFixed(2)+'s">'+c+'</span>';}).join("");}
 /* ===== Part 23: Code Breaker and Daily Spin ===== */
 function cbValid(n){var s=String(n);return s.length===4&&new Set(s.split("")).size===4;}
 function cbSecret(){var a="0123456789".split(""),s="",i,k;for(i=0;i<4;i++){k=Math.floor(Math.random()*a.length);if(i===0&&a[k]==="0"){i--;continue;}s+=a.splice(k,1)[0];}return parseInt(s,10);}
@@ -1370,7 +1418,7 @@ applyEquip();
 /* ===== Part 16: juice ===== */
 function renderDots(){var el=$("dots");if(!el)return;if(G.mode==="hotcold"||G.mode==="detective"||G.mode==="bomb"||G.mode==="reverse"||!G.guesses){el.innerHTML="";return;}
   var d=cfg(),t=Math.max(1,d.max-d.min);el.innerHTML=G.guesses.map(function(g){var pc=Math.max(0,Math.min(1,1-Math.abs(g-G.secret)/t));return '<i style="left:'+((g-d.min)/t*100)+'%;background:hsl('+Math.round(210-210*pc)+',85%,52%)"></i>';}).join("");}
-function flash(ok){if(!settings.anim)return;var b=document.body;b.classList.remove("fl-ok","fl-bad");void b.offsetWidth;b.classList.add(ok?"fl-ok":"fl-bad");setTimeout(function(){b.classList.remove("fl-ok","fl-bad");},520);}
+function flash(ok){if(!settings.anim)return;if(ok){var o=$("orb");o.classList.remove("burst");void o.offsetWidth;o.classList.add("burst");setTimeout(function(){o.classList.remove("burst");},2800);}var b=document.body;b.classList.remove("fl-ok","fl-bad");void b.offsetWidth;b.classList.add(ok?"fl-ok":"fl-bad");setTimeout(function(){b.classList.remove("fl-ok","fl-bad");},520);}
 function countUp(id,pre,n){var el=$(id);if(!settings.anim||n<=0){el.textContent=pre+n;return;}var t0=performance.now(),D=900;el.classList.remove("pop-num");(function f(t){var k=Math.min(1,(t-t0)/D);el.textContent=pre+Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);else{void el.offsetWidth;el.classList.add("pop-num");}})(t0);}
 function winJingle(){[523,659,784,1047,1319].forEach(function(f,i){setTimeout(function(){beep(f,.16,"triangle");},i*95);});}
 function loseJingle(){[392,330,262,196].forEach(function(f,i){setTimeout(function(){beep(f,.2,"sawtooth");},i*140);});}
@@ -1542,7 +1590,7 @@ function doGuess(){
     if(G.mode==="survival"){ survivalLoseRound(); } else loseGame("Out of tries!");
   }
 }
-function shakeOrb(){if(!settings.anim)return;$("orb").classList.remove("shake");void $("orb").offsetWidth;$("orb").classList.add("shake");}
+function shakeOrb(){if(!settings.anim)return;var o=$("orb");o.classList.remove("shake","ripple");void o.offsetWidth;o.classList.add("shake","ripple");}
 function starsFor(used,total){if(used<=Math.ceil(total*.4))return 3;if(used<=Math.ceil(total*.7))return 2;return 1;}
 function winGame(){
   var d=cfg(); var used=G.guesses.length;

@@ -66,6 +66,13 @@ SVG sprite in the page. Coloured set `a-*` for mode cards and cards on Home, lin
 - Reward numbers count up on the result screen; Daily Spin rolls before it stops.
 - Everything respects the Settings switches (sound, vibration, animations, confetti).
 
+### Wow layer (v2.26)
+Floating bubbles and twinkles behind every screen, logo wave and shine sweep, PLAY shimmer
+and nudging arrow, bobbing mode icons, a wiggling Daily Spin tile when a spin is ready,
+orb ripple on every guess and a triple burst on a win, rotating rays behind the result
+trophy, stars that pop in one by one, rewards that rise in. All transform and opacity only,
+all switched off by Settings > Animations and by the system reduced-motion setting.
+
 ## 8. Layout rules
 1. No dead space: use free room for useful content.
 2. Works from 320 px wide; the game screen must fit without scrolling up to 780 px tall
