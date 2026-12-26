@@ -1,5 +1,39 @@
 # Changelog
 
+## 2.24.0 — clean interface redesign (26 Dec 2026)
+
+Owner feedback on the v2.23.1 screenshots: the interface looked "very messy"
+and needed cleaning. This is a full visual-system pass — no game rules,
+modes, features, online/Firestore behaviour or Guide integration changed, and
+the v2.23.x speed/responsive/motion work is preserved.
+
+- **One calm system:** soft grey background instead of bright sky-blue, white
+  cards with a hairline border and soft shadow, one primary green, one
+  secondary blue, amber only for coins/stars. Flat everywhere: the chunky 3D
+  bottom edges, text shadows and breathing/pulsing decorations are gone. One
+  radius scale (12/16/20 px) and one spacing scale (8/12/16/24 px).
+- **Home:** one-line NUMBER QUEST title, one clear flat PLAY, slim Daily
+  Challenge row, quiet "Game modes" / "More" section labels, and the 10 modes
+  as white cards with colour only in a small icon chip (no more saturated
+  rainbow tiles). Online/Guide/Leaderboard/Shop are clean list rows; bottom
+  scroll padding keeps content clear of the nav.
+- **Game:** one status card (feedback, tries/range as quiet text, hearts
+  inline), ONE range bar instead of two stacked bars (the proximity meter
+  now only shows in Hot & Cold, where it is the only bar), Coach as a subtle
+  hint line instead of a dashed box, compact hint chips, flat keypad, one
+  primary Guess button. Orb heat colour softened.
+- **Campaign/Awards/Settings/Shop/sheets:** quiet world labels, even 4-column
+  level grid (done = soft green, current = solid green, locked = muted),
+  calm dark rank card, white tabs, soft-tint setting icons, flat shop/sheet
+  buttons, mode picker matching the Home tiles.
+- **Verified by screenshot** (headless Chrome, before and after): 390x844
+  Home/game/Levels/Awards/Settings/Shop, 360x740, 320x640, landscape
+  844x390, tablet 768x1024 — zero horizontal overflow, zero console errors,
+  landscape keypad fully visible. A polish pass after reviewing the shots
+  fixed the Guess button gradient, the oversized Code Breaker tile, blobby
+  pill buttons, 320 px HUD truncation and landscape top-bar overflow.
+  Tests: 13/13 (new clean-design guard).
+
 ## 2.23.1 — screenshot-check fixes (26 Dec 2026)
 
 Headless-Chrome screenshot check of v2.23.0 (portrait 390x844, small 360x740,

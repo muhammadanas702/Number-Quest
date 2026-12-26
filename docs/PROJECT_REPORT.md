@@ -5,7 +5,7 @@
 > inside it, how it works end to end, what work has been done and how it was verified,
 > what is deployed, what is still left, and exactly what to do next.
 >
-> Last updated: 26 December 2026 · Current version: **2.23.1** (Android versionCode 37)
+> Last updated: 26 December 2026 · Current version: **2.24.0** (Android versionCode 38)
 > Repository: `muhammadanas702/Number-Quest` · Owner: Muhammad Anas
 > Package ID: `ai.muse.numberquest.twa`
 > Companion documents: [README](../README.md) (short intro),
@@ -42,12 +42,12 @@ Cloudflare in one codebase.
 
 | Item | Status |
 |---|---|
-| Game version | **2.23.1** (Android versionCode 37) — screenshot-check fixes on the v2.23.0 speed/responsive/motion/UI pass (PR #45) |
+| Game version | **2.24.0** (Android versionCode 38) — clean interface redesign (owner: interface looked very messy) on top of the v2.23.x speed/responsive/motion passes |
 | Web game | Complete in `web/index.html` (~2,262 lines: HTML + CSS + JS) |
 | Android app | WebView wrapper in `android/`, builds via GitHub Actions (`build-apk.yml`) |
 | AI Guide Worker | **Deployed and live**: `https://number-quest-ai.anasali2988.workers.dev/` |
 | Firestore rules | **Published and verified live** 25 Dec 2026 by unauthenticated REST probes (see §11.2); repo file remains source of truth |
-| Automated tests | `tests/run-tests.js` — **12 tests, all passing**; run in CI on every push/PR via the Gradle `runGameTests` task in the Build APK workflow (see §11.1) |
+| Automated tests | `tests/run-tests.js` — **13 tests, all passing**; run in CI on every push/PR via the Gradle `runGameTests` task in the Build APK workflow (see §11.1) |
 | Open work | **None** — issues #39–#42 all closed 25 Dec 2026 (see §11) |
 
 ## 3. Features and modes
@@ -389,6 +389,39 @@ to 44 px tall, 320 px HUD rank-name truncation, landscape content capped at
 125x30 px by design so the game fits 390 px height without clipping.
 Version bumped consistently to 2.23.1 / versionCode 37 (build.gradle,
 README, CHANGELOG, PROJECT.md, this report, web manifest).
+
+### v2.24.0 — clean interface redesign (26 Dec 2026)
+
+Owner feedback on the v2.23.1 screenshots (Roman Urdu): the interface looked
+"very messy" and needed cleaning; GitHub permission is always allowed from
+his side. A real redesign pass, not a tweak — implemented as one consistent
+clean system layered over the existing layout/logic (DOM ids, handlers, game
+rules, modes, online/Firestore and Guide unchanged; v2.23.x responsive,
+motion and performance work preserved):
+
+- **System:** soft grey background, white cards + hairline border + soft
+  shadow, one primary green, one secondary blue, amber only for coins/stars;
+  flat (no 3D bottom edges, text shadows or breathing decorations); one
+  radius scale (12/16/20) and spacing scale (8/12/16/24); Fredoka only for
+  logo/headings/numbers, Poppins for body/labels, muted secondary text.
+- **Home:** one-line title, one flat PLAY, slim Daily Challenge, quiet
+  "Game modes"/"More" labels, white mode cards with colour only in the icon
+  chip, clean list rows, bottom padding clear of the nav.
+- **Game:** one status card, one range bar (proximity meter only in
+  Hot & Cold), Coach as a subtle hint line, compact hint chips, flat keypad,
+  single primary Guess; orb heat colour softened (85% -> 55% saturation).
+- **Campaign/Awards/Settings/Shop/sheets/mode picker/online/chat** restyled
+  to the same system (even level grid, calm dark rank card, soft-tint icons).
+- **Verification:** before/after headless-Chrome screenshots at 390x844
+  (Home, game, Levels, Awards, Settings, Shop), 360x740, 320x640, landscape
+  844x390 (Home + game) and tablet 768x1024, every shot visually inspected;
+  zero horizontal overflow and zero console errors at every viewport;
+  landscape keypad fully visible. One polish pass after review fixed the
+  Guess gradient, oversized Code Breaker tile, pill-button shape, 320 px HUD
+  truncation and landscape top-bar overflow. Tests 13/13 (new clean-design
+  guard). Version bumped consistently to 2.24.0 / versionCode 38
+  (build.gradle, README, CHANGELOG, PROJECT.md, this report, web manifest,
+  theme colour).
 
 ## 11. Remaining tasks — all closed 25 Dec 2026
 
