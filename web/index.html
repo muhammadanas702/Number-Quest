@@ -766,6 +766,54 @@ body.no-anim .lv-deco i,body.no-anim .lvn::before,body.no-anim .lvn::after,body.
 @media(prefers-reduced-motion:reduce){.lv-deco i,.lvn::before,.lvn::after,.lv-banner::after,.lv-hero::before,.lvn-st{animation:none!important}}
 @media(max-width:340px){.lv-banner b{font-size:14.5px;white-space:nowrap}.lv-banner small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lv-banner .art{width:32px;height:32px}}
 .restore-btn{background:linear-gradient(180deg,#d9f7e3,#b7f0c8);color:#166534;font-weight:800;margin-bottom:8px;animation:riseIn .35s var(--ease) backwards}.restore-btn[hidden]{display:none}#resetCampaignBtn.armed{background:#fee2e2;color:#b91c1c;font-weight:800}
+/* ===== v2.29.0 Awards / Stats / Scores redesign ===== */
+.rank-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#7c3aed,#2563eb)}
+.rank-card::after{content:"";position:absolute;right:-30px;top:-34px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.12)}
+.rk-row{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.rk-badge{--p:0;flex:none;width:76px;height:76px;border-radius:50%;background:conic-gradient(#fcd34d calc(var(--p)*1%),rgba(255,255,255,.25) 0);display:grid;place-items:center;align-content:center;position:relative;text-align:center;animation:badgeIn .6s var(--ease-pop) backwards}
+.rk-badge::before{content:"";position:absolute;inset:7px;border-radius:50%;background:linear-gradient(180deg,#5b3cd6,#3b2aa8);box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
+.rk-badge b,.rk-badge small{position:relative;line-height:1}.rk-badge b{font:700 26px var(--font-display)}.rk-badge small{font:800 8.5px var(--font-body);letter-spacing:.1em;opacity:.85;margin-top:2px}
+.rk-txt{min-width:0;flex:1}.rk-kick{font:800 11px var(--font-body);letter-spacing:.1em;opacity:.85}
+.rank-card .big{font-size:26px;line-height:1.1}
+.rank-card .track{position:relative;z-index:1;height:11px;margin-top:14px}
+.rank-card .fill{position:relative;overflow:hidden}
+.rank-card .fill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-120%);animation:nodeShine 3.2s ease-in-out infinite}
+.rank-card .rk-xp{position:relative;z-index:1;margin-top:7px;font-size:12px}
+.aw-sum{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 0 rgba(43,35,80,.08)}
+.aw-ring,.sc-ring{--p:0;flex:none;width:58px;height:58px;border-radius:50%;background:conic-gradient(#f59e0b calc(var(--p)*1%),#ece8f8 0);display:grid;place-items:center;position:relative}
+.aw-ring::before,.sc-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#fff}
+.aw-ring b,.sc-ring b{position:relative;font:700 15px var(--font-display);color:var(--ink)}
+.aw-txt{display:flex;flex-direction:column;min-width:0}.aw-txt b{font:700 17px var(--font-display)}.aw-txt small{font:600 12.5px var(--font-body);color:var(--muted)}
+.aw-filter{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;scrollbar-width:none}.aw-filter::-webkit-scrollbar{display:none}
+.aw-filter button{flex:none;border:0;border-radius:99px;padding:8px 14px;min-height:38px;background:#fff;color:var(--muted);font:700 13px var(--font-body);box-shadow:0 3px 0 rgba(43,35,80,.08)}
+.aw-filter button.on{background:#7c3aed;color:#fff;box-shadow:0 3px 0 #4c1d95}
+.ach-grid{gap:10px}
+@media(max-width:340px){.ach-grid{grid-template-columns:1fr 1fr!important}}
+.ach{position:relative;overflow:hidden;padding:14px 10px 12px;border-radius:20px;box-shadow:0 4px 0 rgba(43,35,80,.08)}
+.ach .ai{position:relative;isolation:isolate;width:48px;height:48px}
+.ach .ai::before{content:"";position:absolute;inset:-5px;border-radius:50%;z-index:-1;background:conic-gradient(#35b81f calc(var(--p)*360deg),#e4e1f2 0)}
+.ach .ai::after{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:inherit}
+.ach.unlocked .ai::before{background:conic-gradient(#f59e0b,#fde047,#f59e0b)}
+.ach.unlocked{background:linear-gradient(180deg,#fff7d1,#ffeaa0);box-shadow:0 4px 0 #e0a800}
+.ach.unlocked::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-120%);animation:nodeShine 5s ease-in-out infinite;animation-delay:calc(var(--d)*8);pointer-events:none}
+.ach h4{margin-top:10px}
+.ach .pg{background:#ece8f8;border-radius:99px;padding:2px 9px;color:#5b4fa0}
+.ach .prize{background:#fff3c4;border-radius:99px;padding:3px 10px;margin-top:6px;padding-top:3px}
+.ach .got{background:#dcfce7;border-radius:99px;padding:3px 10px;margin-top:auto}
+.stat-grid{grid-template-columns:1fr 1fr!important;gap:10px}
+.stat-card{--c:#7c3aed;display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border-radius:20px;background:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 30%,transparent);border-left:5px solid var(--c);min-width:0}
+.stat-card>div:last-child{min-width:0}
+.stat-card .art{flex:none}.stat-card label{display:block;color:var(--c);font-size:10.5px}.stat-card strong{font-size:22px;line-height:1.1;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.sc-wide{grid-column:1/-1}.sc-wide strong{font:700 15px var(--font-display)}
+.sc-amber{--c:#f59e0b}.sc-gold{--c:#d97706}.sc-green{--c:#16a34a}.sc-red{--c:#ef4444}.sc-blue{--c:#2563eb}.sc-purple{--c:#7c3aed}.sc-teal{--c:#0d9488}
+.sc-ring{background:conic-gradient(#16a34a calc(var(--p)*1%),#dcfce7 0);width:64px;height:64px}
+.lb{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 4px 0 rgba(43,35,80,.08)}
+.lb-row{padding:12px 14px;gap:12px}.lb-row .lb-m{display:flex;flex-direction:column;line-height:1.25}.lb-row .lb-m small{color:var(--muted);font-size:12px;font-weight:600}
+.lb-row.r1{background:linear-gradient(90deg,#fff3c4,#fff)}.lb-row.r1 .rank{background:linear-gradient(#ffe169,#f59e0b);color:#fff;border:0}
+.lb-row.r2 .rank{background:linear-gradient(#e5e7eb,#9ca3af);color:#fff;border:0}.lb-row.r3 .rank{background:linear-gradient(#fdba74,#c2410c);color:#fff;border:0}
+.lb-empty{display:flex;flex-direction:column;align-items:center;gap:2px;padding:26px 16px;text-align:center}.lb-empty b{font:700 16px var(--font-display)}.lb-empty span{color:var(--muted);font-size:13px;font-weight:600}.lb-empty .art{animation:bob 3.4s ease-in-out infinite}
+body.no-anim .rk-badge,body.no-anim .rank-card .fill::after,body.no-anim .ach::after,body.no-anim .lb-empty .art{animation:none}
+@media(prefers-reduced-motion:reduce){.rk-badge,.rank-card .fill::after,.ach::after,.lb-empty .art{animation:none!important}}
 </style>
 </head>
 <body>
@@ -968,27 +1016,33 @@ body.no-anim .lv-deco i,body.no-anim .lvn::before,body.no-anim .lvn::after,body.
   <!-- STATS -->
   <section class="screen" id="screen-stats">
     <div class="rank-card">
-      <div style="font-size:11px;font-weight:900;letter-spacing:.1em;opacity:.85">YOUR RANK</div>
-      <div class="big" id="rankBig">Novice — Level 1</div>
-      <p id="rankNext">Earn XP to reach Explorer. Win games, clear campaign levels and finish the Daily Challenge.</p>
+      <div class="rk-row">
+        <div class="rk-badge" id="rkBadge" style="--p:0"><b id="rkLvl">1</b><small>LEVEL</small></div>
+        <div class="rk-txt"><div class="rk-kick">YOUR RANK</div><div class="big" id="rankBig">Novice</div><p id="rankNext">Earn XP to reach Explorer.</p></div>
+      </div>
       <div class="track"><div class="fill" id="rankFill" style="transform:scaleX(0)"></div></div>
-      <p style="margin-top:8px;font-size:12px" id="rankXpText">0 / 100 XP to next level</p>
+      <p class="rk-xp" id="rankXpText">0 / 100 XP to next level</p>
     </div>
     <div class="tabs" role="tablist">
-      <button class="tab on" data-tab="ach"><svg class="art" width="22" height="22" aria-hidden="true"><use href="#a-target"/></svg>Awards <small id="achCount">0 / 16</small></button>
+      <button class="tab on" data-tab="ach"><svg class="art" width="22" height="22" aria-hidden="true"><use href="#a-target"/></svg>Awards <small id="achCount">0 / 20</small></button>
       <button class="tab" data-tab="stat"><svg class="art" width="22" height="22" aria-hidden="true"><use href="#a-trophy"/></svg>Stats</button>
       <button class="tab" data-tab="top"><svg class="art" width="22" height="22" aria-hidden="true"><use href="#a-coin"/></svg>Scores</button>
     </div>
-    <div class="tab-page on" id="tab-ach"><div class="ach-grid" id="achGrid"></div></div>
+    <div class="tab-page on" id="tab-ach">
+      <div class="aw-sum"><div class="aw-ring" id="awRing" style="--p:0"><b id="awPct">0%</b></div><div class="aw-txt"><b id="awLine">0 of 20 unlocked</b><small id="awCoins">0 coins earned from awards</small></div></div>
+      <div class="aw-filter" id="awFilter"><button class="on" data-f="all">All</button><button data-f="todo">In progress</button><button data-f="done">Unlocked</button></div>
+      <div class="ach-grid" id="achGrid"></div>
+    </div>
     <div class="tab-page" id="tab-stat"><div class="stat-grid">
-      <div class="stat-card"><label>Score</label><strong id="stScore">0</strong></div>
-      <div class="stat-card"><label>Coins</label><strong id="stCoins">250</strong></div>
-      <div class="stat-card"><label>Win Rate</label><strong id="stWinRate">—</strong><p id="stWinDetail">No games yet</p></div>
-      <div class="stat-card"><label>Best Streak</label><strong id="stBestStreak">0</strong></div>
-      <div class="stat-card"><label>Avg. Guesses</label><strong id="stAvg">—</strong></div>
-      <div class="stat-card"><label>Survival</label><strong id="stSurvival">0</strong></div>
+      <div class="stat-card sc-amber"><svg class="art" width="30" height="30" aria-hidden="true"><use href="#a-trophy"/></svg><div><label>Score</label><strong id="stScore">0</strong></div></div>
+      <div class="stat-card sc-gold"><svg class="art" width="30" height="30" aria-hidden="true"><use href="#a-coin"/></svg><div><label>Coins</label><strong id="stCoins">250</strong></div></div>
+      <div class="stat-card sc-green sc-wide"><div class="sc-ring" id="stRing" style="--p:0"><b id="stWinRate">—</b></div><div><label>Win Rate</label><strong id="stWinDetail">No games yet</strong></div></div>
+      <div class="stat-card sc-red"><svg class="art" width="30" height="30" aria-hidden="true"><use href="#a-flame"/></svg><div><label>Best Streak</label><strong id="stBestStreak">0</strong></div></div>
+      <div class="stat-card sc-blue"><svg class="art" width="30" height="30" aria-hidden="true"><use href="#a-target"/></svg><div><label>Avg. Guesses</label><strong id="stAvg">—</strong></div></div>
+      <div class="stat-card sc-purple"><svg class="art" width="30" height="30" aria-hidden="true"><use href="#a-zap"/></svg><div><label>Survival</label><strong id="stSurvival">0</strong></div></div>
+      <div class="stat-card sc-teal"><svg class="art" width="30" height="30" aria-hidden="true"><use href="#a-map"/></svg><div><label>Campaign</label><strong id="stStars">0 / 60</strong></div></div>
     </div></div>
-    <div class="tab-page" id="tab-top"><div class="lb" id="leaderboard"><div class="lb-row"><span class="rank">–</span><span>No scores yet — win a game to appear here.</span></div></div></div>
+    <div class="tab-page" id="tab-top"><div class="lb" id="leaderboard"></div><button class="list-btn" id="awWeekly"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> Weekly leaderboard</span><span>›</span></button></div>
   </section>
 
   <!-- SETTINGS — cleaned, essentials only -->
@@ -1293,14 +1347,22 @@ function renderLevels(){
   renderRestore();
 }
 function centerCurrent(){var c=document.querySelector(".lvn.current")||document.querySelector(".lvn.done:last-of-type");if(c&&c.scrollIntoView)c.scrollIntoView({block:"center",behavior:settings.anim?"smooth":"auto"});}
-function renderStats(){ $("stScore").textContent=player.score; $("stCoins").textContent=player.coins; $("stWinRate").textContent=player.played?Math.round(player.won/player.played*100)+"%":"—"; $("stWinDetail").textContent=player.played?(player.won+" wins from "+player.played+" games"):"No games yet"; $("stBestStreak").textContent=player.bestStreak; $("stAvg").textContent=player.won>player.revWins?(player.totalWinGuesses/Math.max(1,player.won-player.revWins)).toFixed(1):"—"; $("stSurvival").textContent=player.bestSurvival||0;
-  var rk=rankFor(player.level), nx=nextRank(player.level); $("rankBig").textContent=rk.name+" — Level "+player.level;
-  $("rankNext").textContent=nx?("Next rank: "+nx.name+" at Level "+nx.min+". Keep winning to climb."):"Top rank reached — you're a Legend.";
-  var need=xpNeeded(); setBar($("rankFill"),player.xp/need); $("rankXpText").textContent=player.xp+" / "+need+" XP to Level "+(player.level+1);
-  if(!scores.length){$("leaderboard").innerHTML='<div class="lb-row"><span class="rank">–</span><span>No scores yet — win a game to appear here.</span></div>';}
-  else{var sorted=scores.slice().sort(function(a,b){return b.pts-a.pts}).slice(0,5); $("leaderboard").innerHTML=sorted.map(function(s,i){return '<div class="lb-row"><span class="rank">'+(i+1)+'</span><span>'+esc(s.mode)+' • '+esc(s.diff)+'</span><span style="color:var(--muted);font-size:12px">'+(+s.guesses||0)+(s.mode==="Survival"?' rounds':' guesses')+'</span><span class="pts">'+(+s.pts||0)+' pts</span></div>';}).join("");}
-  var uc=0; $("achGrid").innerHTML=ACHS.map(function(a){var un=!!player.unlocked[a.id];if(un)uc++;return '<div class="ach '+(un?"unlocked":"locked")+'"><div class="ai"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-'+a.icon+'"/></svg></div><h4>'+a.name+'</h4><p>'+a.desc+'</p>'+(un?'<span class="got">✓ Done</span>':(a.prog?'<div class="bar"><i style="transform:scaleX('+(a.prog(player)[0]/a.prog(player)[1])+')"></i></div><span>'+a.prog(player)[0]+' / '+a.prog(player)[1]+'</span>':'')+'<span class="prize"><svg width="14" height="14" aria-hidden="true"><use href="#a-coin"/></svg>'+a.coins+'</span>')+'</div>';}).join(""); $("achCount").textContent=uc+" / "+ACHS.length;
+function renderStats(){ $("stScore").textContent=player.score; $("stCoins").textContent=player.coins; var wr=player.played?Math.round(player.won/player.played*100):0; $("stWinRate").textContent=player.played?wr+"%":"—"; $("stRing").style.setProperty("--p",wr); $("stWinDetail").textContent=player.played?(player.won+" wins from "+player.played+" games"):"No games yet"; $("stBestStreak").textContent=player.bestStreak; $("stAvg").textContent=player.won>player.revWins?(player.totalWinGuesses/Math.max(1,player.won-player.revWins)).toFixed(1):"—"; $("stSurvival").textContent=player.bestSurvival||0;
+  var cs=0,ck;for(ck=1;ck<=20;ck++)cs+=campaign.stars[ck]||0; $("stStars").textContent=cs+" / 60";
+  var rk=rankFor(player.level), nx=nextRank(player.level); $("rankBig").textContent=rk.name; $("rkLvl").textContent=player.level;
+  $("rankNext").textContent=nx?("Next rank: "+nx.name+" at Level "+nx.min):"Top rank reached. You are a Legend.";
+  var need=xpNeeded(); setBar($("rankFill"),player.xp/need); $("rkBadge").style.setProperty("--p",Math.round(player.xp/need*100)); $("rankXpText").textContent=player.xp+" / "+need+" XP to Level "+(player.level+1);
+  if(!scores.length){$("leaderboard").innerHTML='<div class="lb-empty"><svg class="art" width="44" height="44" aria-hidden="true"><use href="#a-trophy"/></svg><b>No scores yet</b><span>Win a game to appear here.</span></div>';}
+  else{var sorted=scores.slice().sort(function(a,b){return b.pts-a.pts}).slice(0,5); $("leaderboard").innerHTML=sorted.map(function(s,i){return '<div class="lb-row r'+(i+1)+'" style="--d:'+(i*.06).toFixed(2)+'s"><span class="rank">'+(i+1)+'</span><span class="lb-m">'+esc(s.mode)+' • '+esc(s.diff)+'<small>'+(+s.guesses||0)+(s.mode==="Survival"?' rounds':' guesses')+'</small></span><span class="pts">'+(+s.pts||0)+' pts</span></div>';}).join("");}
+  var uc=0,earned=0; ACHS.forEach(function(a){if(player.unlocked[a.id]){uc++;earned+=a.coins;}});
+  var list=ACHS.map(function(a){var un=!!player.unlocked[a.id],pr=a.prog?a.prog(player):null;return {a:a,un:un,f:un?1:(pr?Math.min(1,pr[0]/pr[1]):0),pr:pr};}).filter(function(o){return awF==="all"||(awF==="done"?o.un:!o.un);});
+  if(awF!=="done")list.sort(function(x,y){return (x.un-y.un)||(y.f-x.f);});
+  $("achGrid").innerHTML=list.length?list.map(function(o,n){var a=o.a;return '<div class="ach '+(o.un?"unlocked":"locked")+'" style="--d:'+Math.min(n*.04,.4).toFixed(2)+'s;--p:'+o.f.toFixed(3)+'"><div class="ai"><svg class="icn icn-lg" aria-hidden="true"><use href="#i-'+a.icon+'"/></svg></div><h4>'+a.name+'</h4><p>'+a.desc+'</p>'+(o.un?'<span class="got">✓ Done</span>':(o.pr?'<span class="pg">'+o.pr[0]+' / '+o.pr[1]+'</span>':'')+'<span class="prize"><svg width="14" height="14" aria-hidden="true"><use href="#a-coin"/></svg>'+a.coins+'</span>')+'</div>';}).join(""):'<div class="lb-empty" style="grid-column:1/-1"><b>Nothing here yet</b><span>Keep playing to fill this tab.</span></div>';
+  $("achCount").textContent=uc+" / "+ACHS.length; $("awPct").textContent=Math.round(uc/ACHS.length*100)+"%"; $("awRing").style.setProperty("--p",Math.round(uc/ACHS.length*100)); $("awLine").textContent=uc+" of "+ACHS.length+" unlocked"; $("awCoins").textContent=earned+" coins earned from awards";
 }
+var awF="all";
+$("awFilter").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;awF=b.getAttribute("data-f");[].forEach.call(this.children,function(x){x.classList.toggle("on",x===b);});renderStats();beep(420,.05);});
+$("awWeekly").addEventListener("click",function(){lbOpen();});
 function checkAch(){var any=false;ACHS.forEach(function(a){if(!player.unlocked[a.id]&&a.test(player)){player.unlocked[a.id]=true;player.coins+=a.coins;toast(a.name+" unlocked: +"+a.coins+" coins");beep(990,.15);any=true;}});if(any)updateHUD();}
 function stopTimer(){if(G.timer){clearInterval(G.timer);G.timer=null;}}
 function startTimer(){stopTimer();if(G.mode!=="timed")return;G.timer=setInterval(function(){if(G.paused||G.over||document.hidden||!$("screen-game").classList.contains("active")||document.querySelector(".overlay.show"))return;G.timeLeft--;$("timerNum").textContent=G.timeLeft+"s";setBar($("timerFill"),G.timeLeft/60);if(G.timeLeft<=10)beep(440,.06);if(G.timeLeft<=0){stopTimer();loseGame("Time's up!");}},1000);}
