@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.27.0 — Campaign map: adventure path (26 Dec 2026)
+- Map screen rebuilt as an adventure path: a hero card with progress ring, stars and a big Continue button, then three themed worlds (Warm-Up, Hunter, Expert).
+- Levels are round nodes on a winding road; the road fills with colour up to your current level. Done = green with stars, current = pulsing orange with a PLAY bubble, locked = grey. Level 7, 14 and 20 are BOSS nodes.
+- Each world banner shows stars earned and its chest (tap when ready to claim).
+- Opening the map scrolls to your current level. Motion is transform/opacity only and obeys Settings > Animations and reduced-motion.
+
 ## 2.26.0 — wow layer: motion and celebration (26 Dec 2026)
 - Floating bubbles and twinkling sparks drift behind every screen.
 - Logo waves and shines; PLAY button has a shimmer sweep and a nudging arrow; mode icons bob; the Daily Spin tile wiggles when a spin is ready; the weekly event strip shimmers.

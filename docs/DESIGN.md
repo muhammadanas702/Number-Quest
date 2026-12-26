@@ -86,3 +86,7 @@ all switched off by Settings > Animations and by the system reduced-motion setti
 ## 9. Voice
 Friendly and short. English in the UI; the Guide also answers in Roman Urdu when asked
 in it. Never blame the player; say what to do next.
+
+
+## Campaign map (v2.27.0)
+Adventure-path layout: hero card (progress ring, stars, Continue), per-world themed panels with banner and chest, zigzag node path with SVG road (dashed base + coloured progress), boss nodes at the end of each world, auto-scroll to the current level.
