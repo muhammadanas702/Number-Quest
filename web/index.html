@@ -861,7 +861,7 @@ body.no-anim .rk-badge,body.no-anim .rank-card .fill::after,body.no-anim .ach::a
 body.no-anim .rank-card .sp,body.no-anim .aw-next::after,body.no-anim .awd-medal,body.no-anim .rkl-row,body.no-anim .rkl-row.cur .rkl-i,body.no-anim .aw-pop,body.no-anim .awd-bar i{animation:none}
 @media(prefers-reduced-motion:reduce){.rank-card .sp,.aw-next::after,.awd-medal,.rkl-row,.rkl-row.cur .rkl-i,.aw-pop,.awd-bar i,.rk-badge.hit{animation:none!important}}
 .awd-medal svg{width:54px;height:54px}.an-i svg,.aw-pop-i svg{width:26px;height:26px}
-/* ===== v2.31.0 Settings redesign ===== */
+/* ===== v2.32.0 Settings redesign ===== */
 .pf-card{position:relative;overflow:hidden;cursor:pointer;border-radius:26px;padding:16px;color:#fff;background:linear-gradient(135deg,#7c3aed,#2563eb);box-shadow:0 6px 0 rgba(30,27,100,.35);margin-bottom:12px}
 .pf-card:active{transform:scale(.985)}
 .pf-card::after{content:"";position:absolute;right:-34px;top:-34px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.12)}
@@ -895,6 +895,77 @@ body.no-anim .rank-card .sp,body.no-anim .aw-next::after,body.no-anim .awd-medal
 body.no-anim .pf-av,body.no-anim .pf-card .sp,body.no-anim .set-tile,body.no-anim .set-row .tile-ic.wig{animation:none}
 @media(prefers-reduced-motion:reduce){.pf-av,.pf-card .sp,.set-tile,.set-row .tile-ic.wig{animation:none!important}}
 @media(max-width:340px){.pf-chips{flex-wrap:wrap}.pf-chips span{font-size:12px}}
+/* ===== v2.32.0 Online: radar hero, code boxes, ticket, avatars ===== */
+.on-hero{position:relative;text-align:center;padding:6px 0 4px}
+.radar{position:relative;width:170px;height:170px;margin:0 auto 6px;display:grid;place-items:center}
+.radar>i{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,255,255,.9);opacity:0;animation:radarPing 3.6s ease-out infinite}
+.radar>i:nth-child(2){animation-delay:1.2s}.radar>i:nth-child(3){animation-delay:2.4s}
+@keyframes radarPing{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.15);opacity:0}}
+.rd-core{position:relative;z-index:2;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#5cb4ff,#2a6fe0);border:4px solid #fff;box-shadow:0 6px 0 #1b4fb0,0 0 0 8px rgba(255,255,255,.35);animation:bob 3.2s ease-in-out infinite}
+.orbit{position:absolute;inset:0;animation:orbitSpin 14s linear infinite}
+.ob{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 15px var(--font-display);border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.18);animation:orbitSpin 14s linear infinite reverse}
+.ob.o1{left:50%;top:0;background:#2a9df4}.ob.o2{left:100%;top:50%;background:#8b5cf6}.ob.o3{left:50%;top:100%;background:#f59e0b}.ob.o4{left:0;top:50%;background:#ef4444}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+.on-hero h3{font-size:24px;text-shadow:0 2px 0 rgba(255,255,255,.6)}.on-hero p{margin:2px 0 0;color:var(--muted);font-weight:700;font-size:13.5px}
+.on-modes-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.on-modes-strip>div{--t:#2a9df4;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;padding:12px 6px;border-radius:20px;color:#fff;background:linear-gradient(160deg,color-mix(in srgb,var(--t) 70%,#fff),var(--t));box-shadow:0 4px 0 color-mix(in srgb,var(--t) 60%,#000 25%);animation:riseIn .4s var(--ease) backwards}
+.on-modes-strip>div:nth-child(2){animation-delay:.07s}.on-modes-strip>div:nth-child(3){animation-delay:.14s}
+.on-modes-strip .art{animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.on-modes-strip b{font:700 13.5px var(--font-display)}.on-modes-strip small{font:600 11px var(--font-body);opacity:.92}
+.cta-shine{position:relative;overflow:hidden}
+.cta-shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);transform:translateX(-120%);animation:nodeShine 3.4s ease-in-out infinite;pointer-events:none}
+.on-join{align-items:stretch}
+.codebox{position:relative;flex:1;min-width:0}
+.cb-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;height:100%}
+.cb-slots i{display:grid;place-items:center;min-height:52px;border-radius:14px;background:#eef2fb;border:2px solid #d9e0f2;font:800 24px var(--font-num);color:var(--ink);font-style:normal;transition:border-color .15s,background .15s}
+.cb-slots i.on{background:#fff;border-color:#7c3aed}
+.cb-slots i.cur{border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.3)}
+.cb-slots i.tap{animation:keyPop .25s var(--ease-pop)}
+@keyframes keyPop{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:none}}
+.codebox.full .cb-slots i{border-color:#16a34a;background:#f0fdf4}
+.on-join .codebox .fld{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;font-size:16px}
+.on-ticket{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff,#f3efff);border:0;box-shadow:0 5px 0 rgba(124,58,237,.25)}
+.on-ticket::before,.on-ticket::after{content:"";position:absolute;top:58%;width:22px;height:22px;border-radius:50%;background:var(--bg,#bfe8ff)}
+.on-ticket::before{left:-11px}.on-ticket::after{right:-11px}
+.on-ticket .on-code{display:flex;justify-content:center;gap:6px;padding:0;letter-spacing:0;font-size:40px;margin:10px 0 4px}
+.on-code span{display:grid;place-items:center;width:46px;height:60px;border-radius:14px;background:linear-gradient(180deg,#7c3aed,#4f46e5);color:#fff;box-shadow:0 4px 0 #3730a3;animation:keyPop .5s var(--ease-pop) backwards;animation-delay:var(--d)}
+.tk-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:2px dashed #d9d2f5;margin-top:14px;padding-top:2px}
+.on-card .tk-btns .btn{margin-top:12px}
+.on-p{--c:#2a9df4;position:relative;border-width:0;background:#fff;box-shadow:0 3px 0 rgba(43,35,80,.1);padding:12px 8px 10px}
+.on-p .av{position:relative;display:grid;place-items:center;width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));color:#fff;font:700 20px var(--font-display);border:3px solid #fff;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 60%,#000 25%)}
+.on-p.pop{animation:keyPop .5s var(--ease-pop) backwards;animation-delay:var(--d)}
+.crown{position:absolute;top:-13px;left:50%;width:22px;height:14px;margin-left:-11px;background:#fbbf24;clip-path:polygon(0 100%,0 25%,25% 55%,50% 0,75% 55%,100% 25%,100% 100%);filter:drop-shadow(0 1px 0 #b45309)}
+.on-p.me{background:linear-gradient(180deg,#fff,#f1ecff);box-shadow:0 0 0 2px #7c3aed,0 3px 0 rgba(43,35,80,.1)}
+.on-p.turn{background:linear-gradient(180deg,#f0fdf4,#dcfce7);box-shadow:0 0 0 3px #22c55e,0 3px 0 rgba(43,35,80,.1);animation:turnGlow 1.4s ease-in-out infinite}
+@keyframes turnGlow{0%,100%{box-shadow:0 0 0 3px #22c55e,0 3px 0 rgba(43,35,80,.1)}50%{box-shadow:0 0 0 6px rgba(34,197,94,.35),0 3px 0 rgba(43,35,80,.1)}}
+.on-p.empty{background:transparent;border:2px dashed rgba(124,58,237,.35);box-shadow:none;opacity:.85}
+.on-p.empty .av{background:#ece8f8;color:#8d88ad;box-shadow:none;border-color:transparent;animation:bob 2.6s ease-in-out infinite}
+.on-chip{position:relative;display:flex;flex-direction:column;align-items:center;border-width:0;background:#fff;box-shadow:0 3px 0 rgba(43,35,80,.1);transition:transform .15s var(--ease-pop)}
+.on-chip:active{transform:scale(.96)}
+.on-chip.on{background:linear-gradient(180deg,#f1ecff,#e3d9ff);box-shadow:0 0 0 3px #7c3aed,0 3px 0 rgba(43,35,80,.1)}
+.on-chip.on::after{content:"✓";position:absolute;top:6px;right:8px;width:20px;height:20px;border-radius:50%;background:#7c3aed;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:900;animation:keyPop .3s var(--ease-pop)}
+.on-chip .art{margin-bottom:2px}
+#onModes{grid-template-columns:1fr}#onModes .on-chip{display:grid;grid-template-columns:36px 1fr;column-gap:10px;align-items:center;text-align:left;padding:10px 12px}#onModes .on-chip b,#onModes .on-chip small{text-align:left;grid-column:2}#onModes .on-chip .art{grid-row:1/3;grid-column:1;margin:0}
+.wait-dots::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:dots 1.4s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.on-turn{display:block;margin:12px auto 0;width:max-content;max-width:100%;padding:8px 20px;border-radius:99px;background:#eef0f4;color:#6b7280;font-size:15px;transition:background .25s,color .25s}
+.on-turn.go{background:linear-gradient(180deg,#34d399,#16a34a);color:#fff;box-shadow:0 4px 0 #166534;animation:turnPulse 1.2s ease-in-out infinite;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+@keyframes turnPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.on-h{border:0;border-left:6px solid #cbd5e1;box-shadow:0 3px 0 rgba(43,35,80,.08);animation:riseIn .3s var(--ease) backwards}
+.on-h.up{border-left-color:#f59e0b;background:linear-gradient(90deg,#fff7e0,#fff)}.on-h.dn{border-left-color:#2563eb;background:linear-gradient(90deg,#e6efff,#fff)}.on-h.hit{border-left-color:#16a34a;background:linear-gradient(90deg,#dcfce7,#fff)}
+#onPlay[data-mode=bomb] #onRange{color:#b91c1c;text-shadow:0 0 14px rgba(239,68,68,.45);animation:fuse 1.6s ease-in-out infinite}
+@keyframes fuse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+#onPlay[data-mode=bomb] .on-card.center{background:linear-gradient(180deg,#fff1f1,#ffe0e0);box-shadow:0 4px 0 #fca5a5}
+#onPlay[data-mode=set] .on-card.center{background:linear-gradient(180deg,#f5f0ff,#e9defe);box-shadow:0 4px 0 #c4b5fd}
+.on-input .fld{border-radius:18px;font-size:24px;min-height:56px}
+#onlineResult .sheet{position:relative;overflow:hidden}
+#onlineResult.won .sheet::before{content:"";position:absolute;left:50%;top:-30px;width:300px;height:300px;margin-left:-150px;background:repeating-conic-gradient(rgba(251,191,36,.28) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:orbitSpin 18s linear infinite;pointer-events:none}
+#onlineResult .sheet>*{position:relative}
+#onlineResult.won .sheet-badge{animation:popIn .6s var(--ease-pop)}
+body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core,body.no-anim .on-modes-strip>div,body.no-anim .on-modes-strip .art,body.no-anim .cta-shine::after,body.no-anim .on-p,body.no-anim .on-p .av,body.no-anim .on-turn.go,body.no-anim .on-h,body.no-anim #onRange,body.no-anim #onlineResult .sheet::before,body.no-anim .on-code span,body.no-anim .wait-dots::after{animation:none}
+@media(prefers-reduced-motion:reduce){.radar>i,.orbit,.ob,.rd-core,.on-modes-strip>div,.on-modes-strip .art,.cta-shine::after,.on-p,.on-p .av,.on-turn.go,.on-h,#onRange,#onlineResult .sheet::before,.on-code span,.wait-dots::after{animation:none!important}}
+@media(max-width:340px){.on-ticket .on-code span{width:40px;height:54px}.on-modes-strip b{font-size:12px}.cb-slots i{min-height:46px;font-size:20px}}
+.on-input .fld::placeholder{font-size:15px;font-weight:700;color:#9aa1b8}.on-input .fld::-webkit-outer-spin-button,.on-input .fld::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.on-input .fld{-moz-appearance:textfield}
 </style>
 </head>
 <body>
@@ -1012,14 +1083,22 @@ body.no-anim .pf-av,body.no-anim .pf-card .sp,body.no-anim .set-tile,body.no-ani
   <section class="screen" id="screen-online">
     <div class="sec-head" style="margin-top:2px"><h2><svg class="art" width="28" height="28" aria-hidden="true"><use href="#a-online"/></svg> Play Online</h2></div>
     <div id="onEntry">
-      <div class="on-card"><p class="on-msg" id="onEntryMsg"></p><button class="btn btn-teal" id="onCreateBtn">Create room</button></div>
-      <div class="on-card"><b class="on-lbl">Have a code?</b><div class="on-join" id="onJoinRow"><input class="fld" id="onCode" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="ROOM CODE"><button class="btn btn-outline" id="onJoinBtn">Join</button></div></div>
+      <div class="on-hero"><div class="radar" aria-hidden="true"><i></i><i></i><i></i><div class="rd-core"><svg class="art" width="44" height="44"><use href="#a-online"/></svg></div>
+        <div class="orbit"><span class="ob o1">A</span><span class="ob o2">M</span><span class="ob o3">Z</span><span class="ob o4">S</span></div></div>
+        <h3>Battle your friends</h3><p>Live rooms for 2 to 6 players</p></div>
+      <div class="on-modes-strip">
+        <div style="--t:#2a9df4"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-zap"/></svg><b>Race</b><small>First to find it</small></div>
+        <div style="--t:#8b5cf6"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-eye"/></svg><b>Think &amp; Guess</b><small>Take turns</small></div>
+        <div style="--t:#ef4444"><svg class="art" width="34" height="34" aria-hidden="true"><use href="#a-flame"/></svg><b>Bomb</b><small>Dodge it</small></div>
+      </div>
+      <div class="on-card on-create"><p class="on-msg" id="onEntryMsg"></p><button class="btn btn-teal cta-shine" id="onCreateBtn">Create room</button></div>
+      <div class="on-card"><b class="on-lbl">Have a code?</b><div class="on-join" id="onJoinRow"><div class="codebox" id="codeBox"><div class="cb-slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><input class="fld" id="onCode" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="ROOM CODE" aria-label="Room code"></div><button class="btn btn-outline" id="onJoinBtn">Join</button></div></div>
     </div>
     <div id="onLobby" style="display:none">
-      <div class="on-card center"><small class="on-lbl">Room code</small><div class="on-code" id="onCodeBig">-----</div><button class="btn btn-outline" id="onCopyBtn">Copy code</button></div>
+      <div class="on-card center on-ticket"><small class="on-lbl">Room code · share with friends</small><div class="on-code" id="onCodeBig" aria-live="polite">-----</div><div class="tk-btns"><button class="btn btn-outline" id="onCopyBtn">Copy code</button><button class="btn btn-amber" id="onShareBtn">Share</button></div></div>
       <div class="on-card"><b class="on-lbl">Players <span id="onCount" class="on-cnt"></span></b><div class="on-grid" id="onPlayers"></div></div>
       <div class="on-card" id="onHostBox"><b class="on-lbl">Mode</b><div class="on-ranges" id="onModes"></div><b class="on-lbl" style="margin-top:14px">Range</b><div class="on-ranges" id="onRanges"></div><button class="btn btn-teal" id="onStartBtn">Start game</button></div>
-      <p class="on-note" id="onWaitHost">Waiting for the host to start…</p>
+      <p class="on-note wait-dots" id="onWaitHost">Waiting for the host to start…</p>
       <button class="btn btn-outline" id="onLeave1">Leave room</button>
     </div>
     <div id="onPlay" style="display:none">
@@ -1165,7 +1244,7 @@ body.no-anim .pf-av,body.no-anim .pf-card .sp,body.no-anim .set-tile,body.no-ani
     <div class="sec-head"><h2>Danger zone</h2></div>
     <button class="list-btn restore-btn" id="restoreAllBtn" hidden><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> <b id="restoreAllTxt">Undo reset</b></span><span>›</span></button>
     <button class="list-btn danger-btn" id="resetAllBtn"><span class="lbl"><span class="tile-ic" style="--t:#dc2626"><svg class="icn" aria-hidden="true"><use href="#i-trash"/></svg></span><span><b>Reset All Progress</b><small>Needs a second tap. You can undo it.</small></span></span><span>›</span></button>
-    <p class="footer-note" id="footNote">Number Quest v2.31.0</p>
+    <p class="footer-note" id="footNote">Number Quest v2.32.0</p>
   </section>
 </div>
 
@@ -2065,7 +2144,7 @@ $("restoreAllBtn").addEventListener("click",function(){
   G.over=true;G.mode="classic";G.daily=false;G.survActive=false;updateHUD();renderHome();renderLevels();syncSettingsUI();newGame();persist();if(acct){forceNext=true;cloudSync();}
   renderAllUndo();renderProfile();toast("Progress restored: Level "+player.level);winJingle();showScreen("settings");
 });
-/* ---- v2.31.0 Settings: profile, live feedback ---- */
+/* ---- v2.32.0 Settings: profile, live feedback ---- */
 function renderProfile(){
   var rk=rankFor(player.level),need=xpNeeded();
   $("pfName").textContent=acct?(acct.username||acct.email):"Guest";$("pfRank").textContent=rk.name+" · Level "+player.level;$("pfLvl").textContent=player.level;
@@ -2533,29 +2612,34 @@ function onGuess(){
 function onCopy(){var c=room&&room.code;if(!c)return;try{navigator.clipboard.writeText(c).then(function(){toast("Code copied");},function(){toast("Code: "+c);});}catch(e){toast("Code: "+c);}}
 function esc0(t){return String(t==null?"?":t);}
 /* ---- screens ---- */
-function pCard(name,note,cls){return '<div class="on-p '+(cls||"")+'"><b>'+esc(name)+'</b><small>'+esc(note)+'</small></div>';}
+var AVC=["#2a9df4","#8b5cf6","#f59e0b","#16a34a","#ef4444","#0ea5a0"],prevN=0;
+function pCard(name,note,cls,idx){var nm=String(name).replace(/ \(you\)$/,""),ini=(nm.charAt(0)||"?").toUpperCase(),i=idx||0;return '<div class="on-p '+(cls||"")+'" style="--c:'+AVC[i%AVC.length]+';--d:'+(i*.07).toFixed(2)+'s"><span class="av">'+esc(ini)+(note==="Host"?'<em class="crown" aria-label="Host"></em>':'')+'</span><b>'+esc(name)+'</b><small>'+esc(note)+'</small></div>';}
+function pEmpty(t){return '<div class="on-p empty"><span class="av">+</span><b>'+t+'</b><small>Share the code</small></div>';}
+var lastCode="";
+function renderCode(c){if(lastCode===c)return;lastCode=c;$("onCodeBig").innerHTML=String(c).split("").map(function(ch,i){return '<span style="--d:'+(i*.08).toFixed(2)+'s">'+esc(ch)+'</span>';}).join("");$("onCodeBig").setAttribute("aria-label","Room code "+c);}
 function onRender(){
   var inRoom=!!room,s=inRoom?room.r.s:null,me=inRoom?myIdx(room.r):-1;
   $("onEntry").style.display=!inRoom?"block":"none";
   $("onLobby").style.display=(inRoom&&s.status==="lobby")?"block":"none";
   $("onPlay").style.display=(inRoom&&s.status!=="lobby")?"block":"none";
   if(!inRoom){
-    var ok=!!(acct&&acct.username);
+    prevN=0;lastCode="";var ok=!!(acct&&acct.username);
     $("onEntryMsg").textContent=!acct?"Sign in to play with friends. Your progress stays safe.":(ok?"Play live with up to 6 friends using a room code.":"Choose a username to play online.");
     $("onCreateBtn").textContent=ok?"Create room":(acct?"Choose username":"Sign in");
     $("onJoinRow").style.display=ok?"flex":"none";
     return;
   }
-  var set=s.mode==="set",bomb=s.mode==="bomb",N=s.names.length,MN={race:"Race",set:"Think & Guess",bomb:"Bomb"};
+  $("onPlay").setAttribute("data-mode",s.mode);var set=s.mode==="set",bomb=s.mode==="bomb",N=s.names.length,MN={race:"Race",set:"Think & Guess",bomb:"Bomb"};
   if(s.status==="lobby"){
-    $("onCodeBig").textContent=room.code;
-    var cards=s.names.map(function(nm,i){return pCard(nm,i===0?"Host":"Joined",i===me?"me":"");});
+    renderCode(room.code);
+    var cards=s.names.map(function(nm,i){return pCard(nm,i===0?"Host":"Joined",(i===me?"me ":"")+(i>=prevN?"pop":""),i);});
+    if(N<MAXP)cards.push(pEmpty("Waiting…"));if(N<2&&N<MAXP-1)cards.push(pEmpty("Invite"));prevN=N;
     $("onPlayers").innerHTML=cards.join("");$("onCount").textContent=N+" of "+MAXP+" players";
     $("onHostBox").style.display=me===0?"block":"none";$("onWaitHost").style.display=me===0?"none":"block";
     $("onWaitHost").textContent="Waiting for the host to start… ("+MN[s.mode]+", 1 to "+s.max+")";
-    $("onModes").innerHTML=[["race","Race","Everyone guesses one number"],["set","Think & Guess","Take turns setting a number"],["bomb","Bomb","Whoever picks the bomb loses"]].map(function(x){return '<button class="on-chip'+(s.mode===x[0]?" on":"")+'" data-mode="'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>';}).join("");
+    $("onModes").innerHTML=[["race","Race","Everyone guesses one number"],["set","Think & Guess","Take turns setting a number"],["bomb","Bomb","Whoever picks the bomb loses"]].map(function(x){var ic={race:"a-zap",set:"a-eye",bomb:"a-flame"}[x[0]];return '<button class="on-chip m-'+x[0]+(s.mode===x[0]?" on":"")+'" data-mode="'+x[0]+'"><svg class="art" width="30" height="30" aria-hidden="true"><use href="#'+ic+'"/></svg><b>'+x[1]+'</b><small>'+x[2]+'</small></button>';}).join("");
     $("onRanges").innerHTML=RANGES.map(function(x){return '<button class="on-chip'+(s.max===x.max?" on":"")+'" data-max="'+x.max+'"><b>'+x.t+'</b><small>'+x.s+'</small></button>';}).join("");
-    $("onStartBtn").disabled=N<2;$("onStartBtn").textContent=N<2?"Waiting for players":"Start game ("+N+" players)";
+    $("onStartBtn").disabled=N<2;$("onStartBtn").classList.toggle("cta-shine",N>=2);$("onStartBtn").textContent=N<2?"Waiting for players":"Start game ("+N+" players)";
     return;
   }
   var picking=s.status==="pick",isSetter=set&&me===s.setter,playing=s.status==="play";
@@ -2568,7 +2652,7 @@ function onRender(){
     else if(set){note=(i===s.setter&&s.status!=="done")?"Setter":(s.res[i]!=null?(s.res[i]>s.tries?"Not found":s.res[i]+" guesses"):(s.g[i].length?"Guess "+s.g[i].length+" of "+s.tries:"Guesser"));note+=" · "+s.tot[i]+" pts";}
     else if(bomb)note=s.g[i].length?"Safe picks: "+(s.g[i].length-(s.loser===i?1:0)):"Ready";
     else note=s.g[i].length?"Guess "+s.g[i].length+" of "+s.tries:"Ready";
-    return pCard(i===me?nm+" (you)":nm,note,(i===me?"me ":"")+(s.left[i]?"gone ":"")+(s.status!=="done"&&((playing&&s.turn===i)||(picking&&s.setter===i))?"turn":""));
+    return pCard(i===me?nm+" (you)":nm,note,(i===me?"me ":"")+(s.left[i]?"gone ":"")+(s.status!=="done"&&((playing&&s.turn===i)||(picking&&s.setter===i))?"turn":""),i);
   }).join("");
   $("onRangeLbl").textContent=bomb?"The bomb is hiding between":canPick?"Think of a number between":(set&&isSetter?s.names[view]+" is narrowing it down":"The number is between");
   $("onRange").textContent=canPick?"1 to "+s.max:(rg[0]===rg[1]?String(rg[0]):rg[0]+" to "+rg[1]);
@@ -2594,7 +2678,7 @@ function onFinish(s,me){
   var key=room.code+":"+s.round,W=s.winners||[],win=W.indexOf(me)>=0,tie=win&&W.length>1,none=!W.length;
   var coins=win?(tie?40:60):(none?25:10),xp=win?(tie?25:40):(none?15:10);
   if(onRewarded!==key){onRewarded=key;player.coins+=coins;player.played++;if(win)player.won++;addXP(xp);updateHUD();beep(win?880:440,.15);if(win&&settings.anim)launchConfetti();}
-  $("onResTitle").textContent=none?"No winner":(win?(tie?"You share the win!":"You win!"):"You lost");
+  $("onlineResult").classList.toggle("won",win);$("onResTitle").textContent=none?"No winner":(win?(tie?"You share the win!":"You win!"):"You lost");
   var txt;
   if(s.why==="left")txt="Everyone else left the match.";
   else if(s.why==="bomb")txt=esc0(s.names[s.loser])+" picked the bomb! It was "+s.secret+".";
@@ -2615,6 +2699,11 @@ $("onJoinBtn").addEventListener("click",onJoin);
 $("onCode").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();onJoin();}});
 $("onCode").addEventListener("input",function(){this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,"");});
 $("onCopyBtn").addEventListener("click",onCopy);
+$("onShareBtn").addEventListener("click",function(){var c=room&&room.code;if(!c)return;var t="Join my Number Quest room! Code: "+c;if(navigator.share){navigator.share({title:"Number Quest",text:t}).catch(function(){});}else onCopy();beep(660,.08,"triangle");});
+function codeSlots(){var v=$("onCode").value,sl=document.querySelectorAll("#codeBox .cb-slots i"),f=document.activeElement===$("onCode");sl.forEach(function(e,i){var had=e.textContent;e.textContent=v.charAt(i)||"";e.classList.toggle("on",!!v.charAt(i));e.classList.toggle("cur",f&&i===Math.min(v.length,4));if(v.charAt(i)&&had!==v.charAt(i)){e.classList.remove("tap");void e.offsetWidth;e.classList.add("tap");}});$("codeBox").classList.toggle("full",v.length===5);}
+$("onCode").addEventListener("input",function(){codeSlots();beep(500+this.value.length*40,.04);});
+$("onCode").addEventListener("focus",codeSlots);$("onCode").addEventListener("blur",codeSlots);
+(function(){var d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value"),oc=$("onCode");Object.defineProperty(oc,"value",{get:function(){return d.get.call(this);},set:function(v){d.set.call(this,v);codeSlots();}});})();
 $("onRanges").addEventListener("click",function(e){var b=e.target.closest("button");if(b)onSetRange(+b.getAttribute("data-max"));});
 $("onModes").addEventListener("click",function(e){var b=e.target.closest("button");if(b)onSetMode(b.getAttribute("data-mode"));});
 $("onStartBtn").addEventListener("click",onStart);
