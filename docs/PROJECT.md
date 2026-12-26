@@ -4,7 +4,7 @@ Companion to [PROJECT_REPORT.md](PROJECT_REPORT.md) (the complete report). This 
 what has been done, and what is still to do. Keep it updated with every release.
 
 - Repository: `muhammadanas702/Number-Quest`
-- Current version: **2.27.0** (Android versionCode 43)
+- Current version: **2.28.0** (Android versionCode 44)
 - Owner: Muhammad Anas (GitHub `muhammadanas702`)
 - Package ID: `ai.muse.numberquest.twa`
 

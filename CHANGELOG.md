@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.28.0 — Campaign map: scenery and life (26 Dec 2026)
+- Every world now has its own scenery: drifting leaves (World 1), embers (World 2) and crystals (World 3) over soft hills.
+- Quick stat chips under the hero card: perfect (3-star) levels, levels left to unlock, and stars left for the next chest.
+- Cleared worlds get a gold border and a shine; done nodes shimmer; the current node has a spinning dashed ring; stars pop in.
+- Locked worlds show a "Clear level N" gate. Tapping a locked level now shakes and tells you which level to clear first.
+- Small-phone (320 px) banner fixes. All motion obeys Settings > Animations and reduced-motion.
+
 ## 2.27.0 — Campaign map: adventure path (26 Dec 2026)
 - Map screen rebuilt as an adventure path: a hero card with progress ring, stars and a big Continue button, then three themed worlds (Warm-Up, Hunter, Expert).
 - Levels are round nodes on a winding road; the road fills with colour up to your current level. Done = green with stars, current = pulsing orange with a PLAY bubble, locked = grey. Level 7, 14 and 20 are BOSS nodes.
