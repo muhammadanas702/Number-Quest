@@ -185,19 +185,4 @@ check("responsive, motion and perf guards", () => {
   assert(html.includes(".spin-btn{min-height:44px}"), "spin button touch target missing");
 });
 
-
-// 13. Clean interface guards (v2.24.0 redesign)
-check("clean design system", () => {
-  assert(html.includes("v2.24.0 clean interface"), "clean design layer missing");
-  // Mode tiles are white cards; colour lives in the icon chip only
-  assert(html.includes(".mode-card{background:var(--surface)"), "mode tiles not clean white cards");
-  assert(html.includes("background:var(--chip"), "mode icon chips missing");
-  // One primary action colour, flat Guess button (no gradient/3D edge)
-  assert(html.includes("#guessBtn{background:var(--primary)"), "Guess button not flat primary");
-  // Game shows ONE bar: proximity meter hidden except no-direction modes
-  assert(html.includes("body:not(.nodir) .meter-track{display:none}"), "double-bar game screen crept back");
-  // Quiet section labels on Home
-  assert(html.includes(">Game modes<") && html.includes(">More<"), "home section labels missing");
-});
-
 console.log("\nAll " + passed + " tests passed.");

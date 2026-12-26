@@ -4,7 +4,7 @@ Companion to [PROJECT_REPORT.md](PROJECT_REPORT.md) (the complete report). This 
 what has been done, and what is still to do. Keep it updated with every release.
 
 - Repository: `muhammadanas702/Number-Quest`
-- Current version: **2.24.0** (Android versionCode 38)
+- Current version: **2.24.1** (Android versionCode 39)
 - Owner: Muhammad Anas (GitHub `muhammadanas702`)
 - Package ID: `ai.muse.numberquest.twa`
 
@@ -20,42 +20,27 @@ campaign, online rooms for up to 6 friends, daily quests, a weekly leaderboard, 
 and an in-app Guide. It runs as one web page (`web/index.html`) and as an Android app
 (a WebView wrapper with the game bundled inside, so it works offline).
 
-## 2. Look and theme ("Clean", since v2.24.0)
+## 2. Look and theme ("Candy Pop")
 
-Design rule from the owner: **clean and uncluttered** — one consistent system,
-no mess, no duplicated sections. The v2.24.0 redesign replaced the earlier
-"Candy Pop" look (bright sky-blue background, saturated rainbow mode tiles,
-chunky 3D button edges) after the owner called it very messy.
-
-- Calm soft-grey page background (`#f7f9fa` to `#eef2f4`), white cards with a
-  hairline border (`#e1e8ec`) and a soft shadow. Flat: no 3D bottom edges, no
-  text shadows, no breathing/pulsing decorations.
-- One primary accent (green `#16a34a`: PLAY, Guess, primary actions, success),
-  one secondary (blue `#2563eb`: Coach/info/links), amber only for coins and
-  stars. Colour means something — primary action, correct/wrong, or mode
-  identity in a small icon chip on an otherwise white tile.
-- One radius scale (12/16/20 px) and one spacing scale (8/12/16/24 px);
-  generous white space; quiet uppercase section labels ("Game modes", "More").
-- Fonts (bundled, no internet needed): **Fredoka** for the logo, headings and
-  big numbers, **Poppins** for body/labels. Licences are in `web/assets/fonts/`.
+- Bright, playful, rounded. Sky-blue to cream gradient page background
+  (`#7fd8ff` to `#c9f1ff` to `#fff3d6`), white rounded cards, chunky 3D buttons with a
+  darker bottom edge.
+- Fonts (bundled, no internet needed): **Fredoka** for headings and big numbers,
+  **Poppins** for body text. Licences are in `web/assets/fonts/`.
 - Icons: a custom SVG sprite. Coloured icons are named `a-*` (target, clock, bot, leaf,
   online, swap, heart, gift, coin, flame, home, map, trophy, gear, lock, parity, narrow,
   plus, eye, zap) and line icons `i-*`. Professional icons, no emojis in the UI.
-- Home hierarchy: compact HUD, one-line title, one PLAY, slim Daily Challenge,
-  tidy mode grid, clean list rows for Online/Guide/Leaderboard/Shop, quests
-  card; bottom scroll padding so nothing hides under the bottom nav.
-- Game screen: one status card, ONE range bar (proximity meter only in
-  Hot & Cold), Coach as a subtle hint line, compact hint chips, flat keypad,
-  single primary Guess button. Nothing removed — presented cleanly.
-- Optional shop themes (bought with coins): Sunset, Forest, Grape, Midnight
-  (they recolour the background when equipped). Badge frames:
+- Every mode has its own colour on its Home card and mode chip (`.m-<mode>`).
+- Accent colours: green for Play and success, amber for rewards and coins, coral for
+  danger, teal for progress.
+- Optional shop themes (bought with coins): Sunset, Forest, Grape, Midnight. Badge frames:
   Fire, Ice, Rainbow, Royal.
-- Layout rules we follow: everything scales from 320 px wide
+- Layout rules we follow: no wasted empty space, everything scales from 320 px wide
   phones up, the game screen fits without scrolling on phones up to 780 px tall, a bottom
   navigation bar (Home, Map, Play, Awards, Settings) on every screen except the game
   and the Guide chat. Since v2.23.0: landscape phones get a two-column game screen,
   tablet portrait uses a wider column, large screens show the 10 modes as a 5x2 grid,
-  and tappable controls are at least 44 px (landscape/tiny-height keypad keys are wide but
+  and tappable controls are at least 44 px (landscape keypad keys are wide but
   shorter, so the whole game fits the short height without clipping).
 - Motion (v2.23.0): one consistent language — 150 ms press feedback, ~280 ms staggered
   card entrances, coin/digit/chip micro-pops, sheets that slide both ways. Animations use
