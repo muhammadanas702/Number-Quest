@@ -5,7 +5,7 @@
 > inside it, how it works end to end, what work has been done and how it was verified,
 > what is deployed, what is still left, and exactly what to do next.
 >
-> Last updated: 26 December 2026 · Current version: **2.23.1** (Android versionCode 37)
+> Last updated: 26 December 2026 · Current version: **2.24.1** (Android versionCode 39)
 > Repository: `muhammadanas702/Number-Quest` · Owner: Muhammad Anas
 > Package ID: `ai.muse.numberquest.twa`
 > Companion documents: [README](../README.md) (short intro),
@@ -42,7 +42,7 @@ Cloudflare in one codebase.
 
 | Item | Status |
 |---|---|
-| Game version | **2.23.1** (Android versionCode 37) — screenshot-check fixes on the v2.23.0 speed/responsive/motion/UI pass (PR #45) |
+| Game version | **2.24.1** (Android versionCode 39) — screenshot-check fixes on the v2.23.0 speed/responsive/motion/UI pass (PR #45) |
 | Web game | Complete in `web/index.html` (~2,262 lines: HTML + CSS + JS) |
 | Android app | WebView wrapper in `android/`, builds via GitHub Actions (`build-apk.yml`) |
 | AI Guide Worker | **Deployed and live**: `https://number-quest-ai.anasali2988.workers.dev/` |
