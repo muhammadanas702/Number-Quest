@@ -94,3 +94,5 @@ Adventure-path layout: hero card (progress ring, stars, Continue), per-world the
 v2.28.0: per-world scenery layer (`.lv-deco`), stat chips, cleared-world gold border, locked-world gate chip, locked node shake + toast, spinning ring on current node.
 
 v2.29.0 Awards page: rank badge with XP ring (`.rk-badge`), award summary + filters (`.aw-sum`, `.aw-filter`), ring-around-icon progress on `.ach`, colour-accent `.stat-card` with `.sc-ring`, medal rows `.lb-row.r1-r3`.
+
+v2.30.0: award detail sheet (`#awOverlay`), next-up card (`#awNext`), rank ladder (`#rkOverlay`), ring tween + count-up (`awAnimate`), unlock popup (`awardPopup`, `.aw-pop`).
