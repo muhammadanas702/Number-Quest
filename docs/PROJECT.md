@@ -10,6 +10,9 @@ what has been done, and what is still to do. Keep it updated with every release.
 
 ---
 
+Detailed documents: [ARCHITECTURE.md](ARCHITECTURE.md) (how it is built),
+[DESIGN.md](DESIGN.md) (look and rules), [ROADMAP.md](ROADMAP.md) (plan and status).
+
 ## 1. What the game is
 
 A number-guessing game that grew into a full casual game: 10 play modes, a 20-level
