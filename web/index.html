@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="description" content="Number Quest Advanced — 10 modes including Hot & Cold, Detective, Bomb and Code Breaker, Smart Coach, combo streaks, 20-level campaign and ranks.">
-<meta name="theme-color" content="#7fd8ff">
+<meta name="theme-color" content="#f3f5f7">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -614,6 +614,392 @@ button{touch-action:manipulation}
 }
 body.no-anim *,body.no-anim *::before,body.no-anim *::after{
   animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+/* ===== v2.24.0 clean interface =====
+   One calm system everywhere: soft grey background, white cards with a
+   hairline border and a soft shadow, one primary green, one secondary
+   blue, amber only for coins/stars. Colour means something (primary
+   action, correct/wrong, mode identity in a small icon chip) instead of
+   decorating every surface. Flat: no 3D bottom edges, no text shadows,
+   one radius scale (12/16/20) and one spacing scale (8/12/16/24).
+   Layout, responsive rules, animations and perf work from v2.23.x are
+   unchanged; this layer only restyles. Shop themes (body.th-*) still
+   recolour the background when the player equips one. */
+:root{color-scheme:light;
+  --bg:#f3f5f7; --surface:#fff; --surface2:#eef2f4; --surface3:#e7edf0;
+  --ink:#1e2a32; --ink2:#42525e; --muted:#6e7f8b; --muted2:#9aabb6;
+  --line:#e1e8ec; --line2:#c9d4db;
+  --primary:#16a34a; --primary-d:#15803d; --primary-soft:#e6f5ec;
+  --teal:#2563eb; --teal-d:#1d4ed8; --teal-soft:#e8effc;
+  --amber:#d97706; --amber2:#f59e0b; --amber-soft:#fdf3e0;
+  --coral:#dc2626; --green:#16a34a; --green-soft:#e6f5ec;
+  --shadow:0 1px 2px rgba(30,42,50,.05),0 10px 28px rgba(30,42,50,.07);
+  --shadow2:0 1px 3px rgba(30,42,50,.06);
+  --shadow-nav:0 8px 28px rgba(30,42,50,.14);
+  --r-card:16px; --r-small:12px}
+body{background:linear-gradient(180deg,#f7f9fa 0,#eef2f4 100%) fixed #f3f5f7;color:var(--ink);
+  padding-bottom:calc(108px + var(--sab))}
+body.playing,body.chatting{padding-bottom:0}
+.app{max-width:560px;padding:calc(10px + var(--top)) 16px 8px}
+:focus-visible{outline-color:var(--teal)}
+/* HUD: one quiet white bar */
+.hud{top:calc(8px + var(--top));background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-card);box-shadow:var(--shadow2);padding:10px 12px;margin-bottom:16px}
+.ava{width:42px;height:42px;background:var(--amber-soft);border:0;box-shadow:none;
+  color:#92400e;font-size:18px}
+.hud-mid .name{font-size:14px;font-weight:600;color:var(--ink)}
+.xp-track{height:16px;background:var(--surface2)}
+.xp-fill{background:#a7dcb9}
+.xp-text{color:var(--ink2);font-size:10.5px;line-height:16px}
+.pill{background:var(--surface2);border:0;color:var(--ink);font-size:13.5px;padding:6px 10px 6px 6px}
+.pill .art{width:20px;height:20px}
+/* Section labels: quiet, consistent */
+.sec-head{margin:24px 2px 12px}
+.sec-head h2{font-size:17px;font-weight:600;letter-spacing:0;color:var(--ink)}
+.sec-head h2 .art{width:24px;height:24px}
+.sec-head span{color:var(--muted);font-weight:600}
+.sec-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin:8px 2px 0}
+/* Home hierarchy */
+#screen-home.active{display:flex;flex-direction:column;gap:12px;min-height:0}
+.title{line-height:1.1;padding:2px 0 0}
+.title span,.title em{display:inline;font-size:30px;font-weight:700;letter-spacing:.01em;
+  text-shadow:none;-webkit-text-stroke:0;filter:none}
+.title span{color:var(--ink)}
+.title em{color:var(--primary);margin-left:8px}
+.play-big{border:0;border-radius:var(--r-card);background:var(--primary);color:#fff;
+  box-shadow:var(--shadow2);text-shadow:none;padding:16px;animation:none;overflow:hidden}
+.play-big b{font-size:22px;font-weight:600;gap:8px}
+.play-big b .icn{width:20px;height:20px}
+.play-big small{font-size:12.5px;font-weight:600;opacity:.88}
+.play-big i{height:4px;background:rgba(255,255,255,.55)}
+.play-big:active{transform:scale(.985);box-shadow:var(--shadow2)}
+.daily{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  box-shadow:var(--shadow2);padding:12px 14px;gap:12px}
+.daily>.art{width:40px;height:40px;padding:7px;background:var(--amber-soft);border-radius:var(--r-small)}
+.daily b{font-size:14.5px;font-weight:600}
+.daily p{color:var(--muted);font-weight:500}
+.daily button{background:var(--primary-soft);color:var(--primary-d);box-shadow:none;
+  font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px}
+.daily button.done{background:var(--surface2);color:var(--muted)}
+.daily button:active{transform:scale(.96);box-shadow:none}
+/* Mode tiles: white cards, colour only in the icon chip */
+.modes{flex:none;grid-template-columns:repeat(3,1fr);grid-auto-rows:auto;max-height:none;gap:10px}
+.mode-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  box-shadow:var(--shadow2);color:var(--ink);padding:16px 6px 13px;gap:9px;min-height:104px;
+  justify-content:flex-start}
+.mode-card .art{width:48px;height:48px;padding:8px;border-radius:14px;background:var(--chip,#64748b)}
+.mode-card h3{font-size:13.5px;font-weight:600;text-shadow:none;color:var(--ink)}
+.mode-card:active{transform:scale(.97);box-shadow:var(--shadow2)}
+.m-classic{--chip:#d95d4e}.m-timed{--chip:#d98a1f}.m-duel{--chip:#3b6fd4}
+.m-zen{--chip:#2e9e6b}.m-reverse{--chip:#7c5cbf}.m-survival{--chip:#d44d7a}
+.m-hotcold{--chip:#1f8fa8}.m-detective{--chip:#5b6b8c}.m-bomb{--chip:#3a4452}
+.m-code{--chip:#7a9a2e}
+.modes .mode-card.m-code{grid-column:1/-1;min-height:104px!important}
+/* Home list rows (online / guide / leaderboard / shop) */
+.online-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  box-shadow:var(--shadow2);color:var(--ink);margin-top:0;padding:13px 14px;gap:12px}
+.online-card .art{width:42px;height:42px;padding:7px;border-radius:var(--r-small);background:var(--surface2)}
+.online-card b{font-size:15px;font-weight:600}
+.online-card small{color:var(--muted);font-weight:500;opacity:1}
+.online-card i{color:var(--muted2);font-size:20px}
+.online-card:active{transform:scale(.985);box-shadow:var(--shadow2)}
+.guide-card,.online-card.lb-card,.online-card.shop-card{background:var(--surface);box-shadow:var(--shadow2)}
+/* Quests */
+.quest-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  box-shadow:var(--shadow2);margin-top:0;padding:14px 16px}
+.quest-card h4{font-size:14.5px;font-weight:600}
+.ev-banner{background:var(--amber-soft);color:#92400e;border-radius:var(--r-small);
+  padding:9px 12px;font-weight:600;margin:0 0 10px}
+.spin-btn{background:var(--primary-soft);color:var(--primary-d);box-shadow:none;
+  border-radius:var(--r-small);font-weight:700;margin:0 0 6px}
+.spin-btn:active{transform:scale(.98)}
+.q-row{border-top:1px solid var(--line)}
+.q-info b{font-size:13px;font-weight:600}
+.q-bar{background:var(--surface2)}
+.q-bar i{background:var(--primary)}
+.q-btn{background:var(--primary);color:#fff;box-shadow:none;border-radius:999px;font-weight:700}
+.q-btn.done{background:var(--primary-soft);color:var(--primary-d);box-shadow:none}
+.q-btn:disabled{background:var(--surface2);color:var(--muted);box-shadow:none}
+.q-btn:active{transform:scale(.96);box-shadow:none}
+.wd{background:var(--surface2);color:var(--muted)}
+.wd.on{background:var(--primary);color:#fff}
+.wd.now{outline-color:var(--amber2)}
+/* Buttons: one primary, quiet secondaries */
+.btn{border-radius:14px;font-weight:600;box-shadow:none}
+.btn-teal,.btn-amber{background:var(--primary);color:#fff;box-shadow:none;text-shadow:none}
+.btn-ghost{background:var(--surface2);color:var(--ink);border:0}
+.btn-outline{background:var(--surface);border:1px solid var(--line2);color:var(--ink)}
+.btn:active{transform:scale(.98)}
+/* Bottom nav: clean white bar, clear active state */
+.bottom-nav{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow-nav);padding:6px;bottom:calc(10px + var(--sab))}
+.nav-btn{color:var(--muted);font-size:10.5px;font-weight:600;border-radius:14px;min-height:52px}
+.nav-btn .art{width:26px;height:26px}
+.nav-btn.active{background:var(--primary-soft);color:var(--primary-d)}
+.nav-btn.play .ni{width:46px;height:46px;margin-top:-20px;background:var(--primary);color:#fff;
+  border:3px solid var(--surface);box-shadow:var(--shadow-nav)}
+.nav-btn.play.active{background:transparent;color:var(--primary-d)}
+/* Game screen: one status card, one bar, quiet everything else */
+body.playing .app{padding:calc(8px + var(--top)) 14px calc(10px + var(--sab))}
+#screen-game.active{gap:10px}
+.g-info,.g-input{gap:10px}
+.icon-btn,.mode-btn,.g-wallet{background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-small);box-shadow:none;color:var(--ink)}
+.mode-btn{font-weight:600;font-size:15px}
+.mode-btn::after{color:var(--muted)}
+.g-wallet{background:var(--amber-soft);border:0;font-size:14px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  box-shadow:var(--shadow2);padding:16px}
+.orb{width:64px;height:64px;background:#e3f0fb;border:0;box-shadow:none;color:#1d4ed8}
+.orb span{font-size:26px;font-weight:600}
+.stage h2{font-size:12.5px;color:var(--muted);font-weight:500}
+.fb-main{font-size:19px;font-weight:600}
+.fb-main.hot{color:#dc2626}.fb-main.warm{color:#b45309}
+.fb-main.cold{color:#1d4ed8}.fb-main.win{color:var(--primary-d)}
+.fb-sub{color:var(--muted);font-weight:500}
+.meta-row{justify-content:flex-start;gap:14px;margin-top:12px}
+.meta-pill{background:none;border:0;padding:0;color:var(--muted);font-size:12.5px;font-weight:600}
+.heart-on{fill:#e05260;stroke:#e05260}
+.combo-badge{background:var(--amber-soft);color:#92400e;font-weight:700}
+/* One visual: the range bar. The proximity meter only shows in modes
+   with no direction (Hot & Cold), where it is the only bar. */
+body:not(.nodir) .meter-track{display:none}
+.meter-track{height:8px;background:var(--surface2)}
+.meter-fill{background:linear-gradient(90deg,#60a5fa,#f59e0b,#ef4444)}
+.range-track{height:12px;background:var(--surface2);border:0;margin-top:0}
+.range-fill{background:#8fd3a8}
+.range-nums{color:var(--muted);font-weight:600;margin-top:5px}
+.chip{background:var(--surface);border:1px solid var(--line);font-weight:600}
+.chip.high{color:#b91c1c}.chip.low{color:#1d4ed8}
+.chip.correct{background:var(--primary-soft);border-color:#bfe3cc;color:var(--primary-d)}
+.empty,#historyCount{color:var(--muted);font-weight:500}
+.clue-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card)}
+.survival-bar{background:#fdecec;border:0;color:#991b1b;border-radius:var(--r-small)}
+/* Coach: a subtle hint line, not a dashed box */
+.coach{background:var(--teal-soft);border:0;border-radius:var(--r-small);
+  padding:6px 6px 6px 12px;gap:8px}
+.coach .icn{color:var(--teal)}
+.coach p{color:var(--ink2);font-weight:500;font-size:12.5px}
+.coach button{background:var(--surface);color:var(--teal-d);border-radius:9px;font-weight:700}
+.display{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;
+  box-shadow:none;min-height:54px}
+.display.has{border-color:var(--primary);box-shadow:none}
+.display-value{font-size:28px;font-weight:600}
+.display-ph{color:var(--muted2);font-weight:500}
+.display-clear{background:var(--surface2);border:0;color:var(--muted)}
+.powers{gap:8px}
+.power{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-small);
+  box-shadow:none;padding:7px 2px;min-height:58px}
+.power .art{width:24px;height:24px}
+.power b{font-size:12px;font-weight:600}
+.power span{color:#92400e;font-weight:600}
+.power:active{transform:scale(.96)}
+.pad-grid{gap:8px}
+.pad-btn{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  box-shadow:none;font-size:21px;font-weight:600;color:var(--ink)}
+.pad-btn:active{transform:scale(.97);background:var(--primary-soft);box-shadow:none}
+.pad-btn.util{background:var(--surface2);color:var(--muted);box-shadow:none}
+#guessBtn{min-height:54px;font-size:17px;border-radius:14px}
+.reverse-controls button{border:0;box-shadow:none;border-radius:14px;font-weight:600}
+.rc-high{background:#2563eb}.rc-low{background:#dc2626}.rc-yes{background:var(--primary)}
+.timerbar{background:var(--surface2)}
+.timer-fill{background:#e05260}
+/* Campaign */
+.world-head{margin:20px 2px 10px}
+.world-label{background:none;color:var(--muted);font-size:12px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;padding:0;border-radius:0}
+.world-head>span{color:var(--muted);font-weight:600;font-size:12.5px}
+.chest{background:var(--surface);border:1px solid var(--line);box-shadow:none;
+  color:var(--ink);font-weight:600}
+.chest.ready{background:var(--amber-soft);animation:none}
+.level-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.level-cell{flex:none;min-height:72px;border:1px solid var(--line);border-radius:14px;
+  background:var(--surface);color:var(--ink);box-shadow:var(--shadow2);font-size:20px;font-weight:600}
+.level-cell small{color:var(--amber2);font-size:12px}
+.level-cell small u{color:var(--line2)}
+.level-cell.done{background:var(--primary-soft);border-color:#bfe3cc;color:var(--primary-d);box-shadow:var(--shadow2)}
+.level-cell.locked{background:var(--surface2);border-color:transparent;box-shadow:none;color:var(--muted2)}
+.level-cell.locked small,.level-cell small.ln{color:var(--muted2)}
+.level-cell.current{background:var(--primary);border-color:var(--primary);color:#fff;
+  outline:0;box-shadow:var(--shadow2)}
+.level-cell.current small{color:#d9f2e2}
+.level-cell:active{transform:scale(.96);box-shadow:var(--shadow2)}
+/* Awards / stats */
+.rank-card{background:#22303a;border:0;border-radius:var(--r-card);box-shadow:var(--shadow2);padding:18px}
+.rank-card .big{font-size:21px;font-weight:600}
+.rank-card p{color:#b8c6cf;font-weight:500}
+.rank-card .track{background:rgba(255,255,255,.16)}
+.rank-card .fill{background:var(--amber2)}
+.tabs{background:var(--surface2);border-radius:14px;box-shadow:none;padding:4px;margin:14px 0 12px}
+.tab{color:var(--muted);font-weight:600;border-radius:11px;min-height:46px}
+.tab .art{width:20px;height:20px}
+.tab.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow2)}
+.ach,.stat-card,.lb{background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-card);box-shadow:var(--shadow2)}
+.ach{padding:16px 12px}
+.ach .ai{width:46px;height:46px;background:var(--surface2);color:var(--muted)}
+.ach h4{font-size:13.5px;font-weight:600}
+.ach p{color:var(--muted);font-weight:500}
+.ach.unlocked{background:#fffaf0;border-color:#f0d9a0}
+.ach.unlocked .ai{background:var(--amber-soft);color:#b45309}
+.ach .bar{background:var(--surface2)}
+.ach .bar i{background:var(--primary)}
+.ach span{color:var(--muted);font-weight:600}
+.ach .prize{color:#92400e}
+.ach .got{color:var(--primary-d)}
+.stat-card strong{color:var(--ink);font-weight:600}
+.stat-card label{color:var(--muted)}
+.lb-row{border-bottom:1px solid var(--line);font-weight:500}
+.lb-row .rank{background:var(--surface2);border:0;color:var(--ink2)}
+/* Settings + lists */
+.set-card,.list-btn{background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-card);box-shadow:var(--shadow2)}
+.set-row{border-bottom:1px solid var(--line);padding:13px 16px;min-height:64px}
+.set-row b{font-size:14.5px;font-weight:600}
+.tile-ic{width:38px;height:38px;border-radius:11px;box-shadow:none;
+  background:color-mix(in srgb,var(--t,#64748b) 13%,#fff);color:var(--t,#64748b)}
+.switch{background:#d3dde3}
+.switch.on{background:var(--primary)}
+.list-btn{padding:12px 14px;margin-top:8px;font-weight:600;font-size:14px;min-height:56px}
+.list-btn>span:last-child{color:var(--muted2)}
+.footer-note{color:var(--muted2);font-weight:500}
+.acct-top b{font-weight:600}
+.seg{background:var(--surface2);border:0}
+.fld{background:var(--surface);border:1.5px solid var(--line)}
+.fld:focus{border-color:var(--teal)}
+/* Sheets + shop + picker */
+.overlay{background:rgba(24,36,44,.45)}
+.sheet{background:var(--surface);border-radius:20px 20px 0 0;padding:12px 20px calc(20px + var(--sab))}
+.sheet::before{background:var(--line2)}
+.sheet h2{font-size:20px;font-weight:600}
+.sheet .sub{color:var(--muted);font-weight:500}
+.sheet-badge{background:var(--primary-soft);border:0;color:var(--primary-d)}
+.stars,#resStars{color:var(--amber2);text-shadow:none}
+.reward{background:var(--surface2);border:0;box-shadow:none;border-radius:var(--r-small)}
+.reward span{color:var(--muted)}
+.eff-box{background:var(--surface2);border:0;box-shadow:none;border-radius:var(--r-small);font-weight:600}
+.tip{background:var(--surface2);box-shadow:none;border-radius:var(--r-small)}
+.how-step .n{background:var(--primary)}
+.shop-list h4{color:var(--muted)}
+.shop-item{background:var(--surface2);border-radius:var(--r-small);font-weight:600;padding:9px 10px}
+.sw{border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.shop-item button{background:var(--primary);color:#fff;box-shadow:none;border-radius:999px;font-weight:700}
+.shop-item button.use{background:var(--surface);color:var(--ink);box-shadow:none}
+.shop-item button.on{background:var(--primary-soft);color:var(--primary-d);box-shadow:none}
+.shop-item button:disabled{background:var(--surface);color:var(--muted);box-shadow:none}
+.shop-item button:active{transform:scale(.96);box-shadow:none}
+.days{gap:8px}
+.day{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r-small)}
+.day:last-child{background:var(--amber-soft)}
+.day.now{border-color:var(--primary);background:var(--primary-soft)}
+.spin-num{color:var(--amber)}
+.wk-row{font-weight:500}
+.wk-row:nth-child(odd){background:var(--surface2)}
+.wk-row.me{background:var(--amber-soft);outline:1.5px solid #f0d9a0}
+.tool-btn{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-small);font-weight:600}
+#modeChips .chip-sel{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;
+  box-shadow:none;color:var(--ink);opacity:1;font-weight:600;min-height:80px}
+#modeChips .chip-sel .art{width:40px;height:40px;padding:6px;border-radius:11px;background:var(--chip,#64748b)}
+#modeChips .chip-sel.active{background:var(--primary-soft);border-color:var(--primary);
+  color:var(--ink);transform:none}
+#diffChips .chip-sel{background:var(--surface);border:1.5px solid var(--line);
+  border-radius:var(--r-small);color:var(--muted);font-weight:600}
+#diffChips .chip-sel.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-d)}
+.chip-sel:active{transform:scale(.97)}
+/* Online + guide chat */
+.on-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow2)}
+.on-lbl{color:var(--muted);font-weight:700}
+.on-p{border:1.5px solid var(--line)}
+.on-p.me{background:var(--surface2)}
+.on-p.turn{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.on-chip{border:1.5px solid var(--line);background:var(--surface)}
+.on-chip.on{border-color:var(--primary);background:var(--primary-soft)}
+.on-turn.go{color:var(--primary-d)}
+.on-h{border:1px solid var(--line)}
+.ch-back{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-small)}
+.ch-msg{font-weight:500}
+.ch-msg.bot{background:var(--surface);border:1px solid var(--line)}
+.ch-msg.me{background:var(--primary);color:#fff}
+.ch-act{background:var(--primary)}
+.ch-chips button{border:1px solid var(--line);background:var(--surface);font-weight:600}
+.toast{background:#22303a;color:#fff;border-radius:var(--r-small);box-shadow:var(--shadow);font-weight:600}
+/* Hero (info surfaces) */
+.hero{background:#22303a;border-radius:var(--r-card);box-shadow:var(--shadow2)}
+.hero h1{font-weight:600}
+.hero h1 em{color:#8fd3a8}
+.hero p{color:#b8c6cf;font-weight:500}
+.quick-stats .qs,.campaign-bar{background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;box-shadow:var(--shadow2)}
+.campaign-bar .track{background:var(--surface2)}
+.campaign-bar .fill{background:var(--primary)}
+/* Responsive adjustments for the clean system */
+@media(max-width:380px){
+  .app{padding-left:12px;padding-right:12px}
+  .title span,.title em{font-size:26px}
+  .modes{gap:8px}
+  .mode-card{min-height:96px;padding:13px 4px 11px}
+  .mode-card .art{width:42px;height:42px}
+  .mode-card h3{font-size:12.5px}
+}
+@media(max-width:340px){
+  .title span,.title em{font-size:23px}
+  .modes{grid-template-columns:repeat(3,1fr)}
+  .mode-card h3{font-size:11.5px}
+  .level-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:600px) and (max-width:859px){
+  .level-grid{grid-template-columns:repeat(5,1fr)}
+}
+@media(min-width:860px){
+  .modes{grid-template-columns:repeat(5,1fr)}
+  .modes .mode-card.m-code{grid-column:auto;min-height:104px!important}
+  .level-grid{grid-template-columns:repeat(7,1fr)}
+  .stage .orb{width:120px;height:120px}
+  .stage .orb span{font-size:48px}
+}
+@media(orientation:landscape) and (max-height:560px){
+  .title span,.title em{font-size:22px}
+  .modes{grid-template-columns:repeat(5,1fr)}
+  .mode-card{min-height:82px;padding:10px 4px 8px;gap:6px}
+  .mode-card .art{width:36px;height:36px;padding:5px;border-radius:10px}
+  .modes .mode-card.m-code{grid-column:auto;min-height:82px!important}
+  .stage{padding:12px}
+  .orb{width:52px;height:52px}
+  .meta-row{margin-top:8px}
+  .power{min-height:44px}
+  .display{min-height:42px}
+}
+
+/* v2.24.0 polish pass (from screenshot review) */
+#guessBtn{background:var(--primary);color:#fff;box-shadow:none;text-shadow:none}
+.daily button,.shop-item button,.q-btn{border-radius:var(--r-small)}
+.modes .mode-card.m-code{flex-direction:row;justify-content:center;min-height:72px!important;padding:12px}
+.level-cell.locked{background:#e7edf0}
+.level-cell.locked small,.level-cell small.ln{color:#7d8f9b}
+body.playing .app{padding-bottom:calc(8px + var(--sab))}
+@media(max-height:700px){#guessBtn{min-height:48px}}
+@media(max-width:340px){
+  .hud{gap:6px;padding:8px}
+  .ava{width:36px;height:36px;font-size:15px}
+  .hud-mid .name{font-size:13px}
+  .pill{padding:4px 7px 4px 4px;font-size:12px}
+  .pill .art{width:18px;height:18px}
+}
+@media(min-width:860px){
+  .modes .mode-card.m-code{flex-direction:column;min-height:104px!important}
+}
+@media(orientation:landscape) and (max-height:560px){
+  body.playing .app{padding:6px 12px calc(6px + var(--sab))}
+  .g-info,.g-input{gap:6px}
+  .coach{padding:4px 4px 4px 10px}
+  .coach p{font-size:12px}
+  .coach button{min-height:36px}
+  .display{min-height:38px}
+  .power{min-height:36px;padding:4px 2px}
+  .pad-grid{grid-auto-rows:minmax(28px,1fr);gap:5px}
+  #guessBtn{min-height:44px;font-size:16px}
+  .modes .mode-card.m-code{flex-direction:column;min-height:82px!important}
+}
 </style>
 </head>
 <body>
@@ -701,7 +1087,9 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{
     <div class="title" aria-label="Number Quest"><span>NUMBER</span><em>QUEST</em></div>
     <button class="play-big" id="playBig"><b><svg class="icn icn-lg" aria-hidden="true"><use href="#i-play"/></svg>PLAY</b><small id="playSub">Level 1 · World 1</small><i id="campFill"></i></button>
     <div class="daily"><svg class="art " width="48" height="48" aria-hidden="true"><use href="#a-gift"/></svg><div><b>Daily Challenge</b><p id="dailyText"></p></div><button id="dailyBtn">GO</button></div>
+    <div class="sec-label">Game modes</div>
     <div class="modes"><button class="mode-card m-classic" data-goto="game" data-mode="classic"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-target"/></svg><h3>Classic</h3></button><button class="mode-card m-timed" data-goto="game" data-mode="timed"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-clock"/></svg><h3>Rush</h3></button><button class="mode-card m-duel" data-goto="game" data-mode="duel"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-bot"/></svg><h3>AI Duel</h3></button><button class="mode-card m-zen" data-goto="game" data-mode="zen"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-leaf"/></svg><h3>Zen</h3></button><button class="mode-card m-reverse" data-goto="game" data-mode="reverse"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-swap"/></svg><h3>Reverse</h3></button><button class="mode-card m-survival" data-goto="game" data-mode="survival"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-heart"/></svg><h3>Survival</h3></button><button class="mode-card m-hotcold" data-goto="game" data-mode="hotcold"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-flame"/></svg><h3>Hot &amp; Cold</h3></button><button class="mode-card m-detective" data-goto="game" data-mode="detective"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-eye"/></svg><h3>Detective</h3></button><button class="mode-card m-bomb" data-goto="game" data-mode="bomb"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-zap"/></svg><h3>Bomb</h3></button><button class="mode-card m-code" data-goto="game" data-mode="code"><svg class="art " width="46" height="46" aria-hidden="true"><use href="#a-lock"/></svg><h3>Code Breaker</h3></button></div>
+    <div class="sec-label">More</div>
     <button class="online-card" id="onlineBtn"><svg class="art" width="46" height="46" aria-hidden="true"><use href="#a-online"/></svg><span><b>Play Online</b><small>Play with up to 6 friends</small></span><i>›</i></button>
     <button class="online-card guide-card" id="guideHome"><svg class="art" width="46" height="46" aria-hidden="true"><use href="#a-bot"/></svg><span><b>Ask the Guide</b><small>Tips and how to play, instant answers</small></span><i>›</i></button>
     <button class="online-card lb-card" id="lbHome"><svg class="art" width="46" height="46" aria-hidden="true"><use href="#a-trophy"/></svg><span><b>Weekly Leaderboard</b><small>Top players this week</small></span><i>›</i></button>
@@ -849,7 +1237,7 @@ body.no-anim *,body.no-anim *::before,body.no-anim *::after{
     <input type="file" id="importFile" accept="application/json,.json" style="display:none">
     <button class="list-btn" id="updateCheckBtn" style="display:none"><span class="lbl"><span class="tile-ic" style="--t:#ee3b5f"><svg class="icn" aria-hidden="true"><use href="#i-rotate"/></svg></span>Check for updates</span><span>›</span></button>
     <button class="list-btn" id="resetAllBtn" style="color:#dc2626"><span class="lbl"><span class="tile-ic" style="--t:#dc2626"><svg class="icn" aria-hidden="true"><use href="#i-trash"/></svg></span>Reset All Progress</span><span>›</span></button>
-    <p class="footer-note">Number Quest v2.7</p>
+    <p class="footer-note">Number Quest v2.24.0</p>
   </section>
 </div>
 
@@ -1226,7 +1614,7 @@ function cbValid(n){var s=String(n);return s.length===4&&new Set(s.split("")).si
 function cbSecret(){var a="0123456789".split(""),s="",i,k;for(i=0;i<4;i++){k=Math.floor(Math.random()*a.length);if(i===0&&a[k]==="0"){i--;continue;}s+=a.splice(k,1)[0];}return parseInt(s,10);}
 function cbScore(g){var a=String(g),b=String(G.secret),bu=0,co=0,i;for(i=0;i<4;i++){if(a[i]===b[i])bu++;else if(b.indexOf(a[i])>=0)co++;}return [bu,co];}
 function cbFeedback(val){var sc=cbScore(val);$("fbMain").textContent=sc[0]+(sc[0]===1?" bull":" bulls")+", "+sc[1]+(sc[1]===1?" cow":" cows");$("fbMain").className="fb-main "+(sc[0]>=3?"hot":sc[0]+sc[1]>=2?"warm":"cold");
-  $("fbSub").textContent=(sc[0]+sc[1]===0?"None of these digits are in the code. ":"")+G.triesLeft+" tries left";$("orb").style.background="hsl("+Math.round(210-(sc[0]*45+sc[1]*15))+",85%,52%)";shakeOrb();beep(300+sc[0]*120+sc[1]*40,.12);buzz(40);}
+  $("fbSub").textContent=(sc[0]+sc[1]===0?"None of these digits are in the code. ":"")+G.triesLeft+" tries left";$("orb").style.background="hsl("+Math.round(210-(sc[0]*45+sc[1]*15))+",55%,46%)";shakeOrb();beep(300+sc[0]*120+sc[1]*40,.12);buzz(40);}
 var SPIN=[[10,30],[20,30],[30,20],[50,12],[100,6],[250,2]];
 function spinReady(){try{return localStorage.getItem("nq_spin")!==today();}catch(e){return true;}}
 function spinPick(){var r=Math.random()*100,i,acc=0;for(i=0;i<SPIN.length;i++){acc+=SPIN[i][1];if(r<acc)return SPIN[i][0];}return 10;}
@@ -1294,7 +1682,7 @@ $("shopHome").addEventListener("click",function(){renderShop();$("shopOverlay").
 applyEquip();
 /* ===== Part 16: juice ===== */
 function renderDots(){var el=$("dots");if(!el)return;if(G.mode==="hotcold"||G.mode==="detective"||G.mode==="bomb"||G.mode==="reverse"||!G.guesses){el.innerHTML="";return;}
-  var d=cfg(),t=Math.max(1,d.max-d.min);el.innerHTML=G.guesses.map(function(g){var pc=Math.max(0,Math.min(1,1-Math.abs(g-G.secret)/t));return '<i style="left:'+((g-d.min)/t*100)+'%;background:hsl('+Math.round(210-210*pc)+',85%,52%)"></i>';}).join("");}
+  var d=cfg(),t=Math.max(1,d.max-d.min);el.innerHTML=G.guesses.map(function(g){var pc=Math.max(0,Math.min(1,1-Math.abs(g-G.secret)/t));return '<i style="left:'+((g-d.min)/t*100)+'%;background:hsl('+Math.round(210-210*pc)+',55%,46%)"></i>';}).join("");}
 function flash(ok){if(!settings.anim)return;var b=document.body;b.classList.remove("fl-ok","fl-bad");void b.offsetWidth;b.classList.add(ok?"fl-ok":"fl-bad");setTimeout(function(){b.classList.remove("fl-ok","fl-bad");},520);}
 function countUp(id,pre,n){var el=$(id);if(!settings.anim||n<=0){el.textContent=pre+n;return;}var t0=performance.now(),D=900;el.classList.remove("pop-num");(function f(t){var k=Math.min(1,(t-t0)/D);el.textContent=pre+Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);else{void el.offsetWidth;el.classList.add("pop-num");}})(t0);}
 function winJingle(){[523,659,784,1047,1319].forEach(function(f,i){setTimeout(function(){beep(f,.16,"triangle");},i*95);});}
@@ -1306,7 +1694,7 @@ function hcFeedback(val,p,d){
   var trend=prev===null?"First guess: use the temperature to find your direction.":now<prev?"Warmer than your last guess.":now>prev?"Colder than your last guess.":"Same distance as your last guess.";
   $("fbMain").textContent=t;$("fbMain").className="fb-main "+(p.pct>.82?"hot":p.pct>.55?"warm":"cold");
   $("fbSub").textContent=trend+" • "+G.triesLeft+" tries left";
-  $("orb").style.background="hsl("+Math.round(210-210*p.pct)+",85%,52%)";
+  $("orb").style.background="hsl("+Math.round(210-210*p.pct)+",55%,46%)";
   shakeOrb();beep(260+Math.round(p.pct*300),.12);buzz(40);
 }
 function dtFeedback(){
