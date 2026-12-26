@@ -4,7 +4,7 @@ Companion to [PROJECT_REPORT.md](PROJECT_REPORT.md) (the complete report). This 
 what has been done, and what is still to do. Keep it updated with every release.
 
 - Repository: `muhammadanas702/Number-Quest`
-- Current version: **2.33.0** (Android versionCode 50)
+- Current version: **3.0.0** (Android versionCode 51)
 - Owner: Muhammad Anas (GitHub `muhammadanas702`)
 - Package ID: `ai.muse.numberquest.twa`
 
@@ -15,12 +15,12 @@ Detailed documents: [ARCHITECTURE.md](ARCHITECTURE.md) (how it is built),
 
 ## 1. What the game is
 
-A number-guessing game that grew into a full casual game: 11 play modes, a 20-level
+A number-guessing game that grew into a full casual game: 15 individual games plus Daily Mix and Versus, a 20-level
 campaign, online rooms for up to 6 friends, daily quests, a weekly leaderboard, a shop,
 and an in-app Guide. It runs as one web page (`web/index.html`) and as an Android app
 (a WebView wrapper with the game bundled inside, so it works offline).
 
-## 2. Look and theme (Sky Islands)
+## 2. Look and theme (Arcade Odyssey)
 
 - Moonlit islands, a castle and luminous crystals frame the game. Portrait and
   landscape scenes share a navy base. Home uses an illustrated logo, glossy
@@ -49,10 +49,23 @@ and an in-app Guide. It runs as one web page (`web/index.html`) and as an Androi
 
 ## 3. Modes
 
+The Arcade is the first of three home pages. The campaign replaces the old
+range-only finales at levels 7, 14 and 20 with card battles. Earlier stars
+and level unlocks are kept. Timed Rush has three secrets on one clock.
+AI Duel combines the two players’ clues. Scout grants an extra Survival
+guess and Dare trades one guess for a double round score.
+
+
 | Mode | What it is |
 |---|---|
+| Dragon Raid | Match a target with two or three cards. Trade damage for protection and choose an upgrade after each of the first two bosses. |
+| Comet Dash | Steer into the correct lane for 24 gates. Collect rings and earn a shield every five consecutive correct answers. |
+| Gem Link | Connect equal neighbors in eight directions. Fuse for bigger gems. Chains of five or more clear a cross. |
+| Echo Flip | Repeat the illuminated keys across ten waves. Every third wave reverses the order. |
+| Daily Mix | Three seeded short games per local day with a bonus at 650 points. |
+| Versus | Two players take turns on one device using the same starting challenge. |
 | Classic | Higher or lower hints. Easy 1-50 (10 tries), Medium 1-100 (8), Hard 1-500 (10), Expert 1-1000 (10) |
-| Timed Rush | 60 seconds on the clock |
+| Timed Rush | three locks on one 60-second clock |
 | AI Duel | Race the AI |
 | Zen | Unlimited tries, practice |
 | Reverse | You pick a number, the AI guesses it |
@@ -63,7 +76,7 @@ and an in-app Guide. It runs as one web page (`web/index.html`) and as an Androi
 | Code Breaker | Crack 4 different digits in 10 tries. Bulls and cows feedback (Mastermind style) |
 | Sky Run | Find stars in 45 seconds on 3×3, 4×4 and 5×5 boards. Three taps or fewer builds the chain up to ×4 |
 | Daily Challenge | Range 1-200, 8 tries, once a day |
-| Campaign | 20 levels in 3 worlds, up to range 2000, stars per level |
+| Campaign | 20 levels in 3 worlds, ranges up to 1500 and three bosses, stars per level |
 
 Online rooms (2 to 6 players, 5-letter code, verified email needed): **Race**,
 **Think & Guess**, **Bomb**.
@@ -113,6 +126,10 @@ Online rooms (2 to 6 players, 5-letter code, verified email needed): **Race**,
 
 ```
 web/index.html            screens, core game, progression and online features
+web/arcade-rules.js       deterministic game and reward rules
+web/arcade.js             arcade controller, input, results and records
+web/arcade.css            arcade screens and controls
+web/assets/arcade/        two local sprite sheets
 web/sky.css               Sky Islands layout, controls and responsive styles
 web/sky-run.js            star hunt rules, input, timer and scoring
 web/assets/sky/           offline scenes, title and icon sheets
@@ -175,6 +192,7 @@ optimal play), Detective clue generator, Code Breaker scorer.
 | 2.22 | First-time tutorial, achievements for the new modes, Guide Worker prompt updated and deployed, automated tests added |
 | 2.23–2.32 | Responsive layouts, game and menu refinements, online lobby and Gradle test integration |
 | 2.33 | Sky Islands artwork and controls, Sky Run, opt-in tour and rewards, save compatibility and six more tests |
+| 3.0 | Four arcade games, Daily Mix, local Versus, world bosses, Survival choices, shared duel hints and a three-lock sprint |
 
 Full detail is in `CHANGELOG.md`.
 
@@ -182,9 +200,9 @@ Full detail is in `CHANGELOG.md`.
 
 Owner review
 
-- Review the 2.33.0 pull request and merge it to main to start the release workflow.
+- Review the 3.0.0 pull request and merge it to main to start the release workflow.
   Android needs a fresh APK because the web files are bundled.
-- The existing Gradle build runs all 18 checks. No Firestore rules or Worker
+- The existing Gradle build runs all 30 checks. No Firestore rules or Worker
   deployment is needed. See the project report for the previous checks on issues #39–42.
 
 Ideas, in the order we suggest

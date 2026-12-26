@@ -1,6 +1,6 @@
 # Number Quest — Plan and Status
 
-Updated for version 2.33.0.
+Updated for version 3.0.0.
 
 ## Done (Parts 1 to 23)
 See `CHANGELOG.md` for every release. Highlights: core game and modes, Candy Pop design,
@@ -22,6 +22,13 @@ the work on issues #39–42.
 - Sky Run with a growing board, chain scoring and a personal best.
 - Review and merge the PR to build a new Android release. The bundled web
   files have changed. Firestore rules and the Worker remain unchanged.
+
+## Arcade Odyssey (3.0.0)
+
+Four arcade games, Daily Mix, same-device Versus, arcade stars and campaign
+bosses join the existing modes. Timed Rush, AI Duel and Survival now use
+different mechanics. Owner review and merge trigger the new Android release.
+No Firestore rules or Worker deployment is required.
 
 ## Next (suggested order)
 | # | Part | Why |

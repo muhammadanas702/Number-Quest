@@ -247,19 +247,31 @@ check("Sky Run multiplier, reset and reward caps", () => {
 check("old saves retain campaign progress and Sky Run records merge by maximum", () => {
   const line = name => html.match(new RegExp("function "+name+"\\([^\\n]+"))[0];
   const block = (a,b) => html.slice(html.indexOf("function "+a+"("),html.indexOf("function "+b+"("));
-  const {canon,mergeSaves} = new Function([
+  const {canon,mergeSaves} = new Function("ArcadeRules",[
     "var player,settings,campaign,scores,meta;",
     line("newMeta"),line("today"),line("saveData"),block("num","addScore"),
     block("canon","baseKey"),"return {canon,mergeSaves};"
-  ].join("\n"))();
+  ].join("\n"))(require("../web/arcade-rules.js"));
   const base = canon({app:"number-quest",version:2,player:{coins:300,level:2,xp:14,streak:7},
     campaign:{unlocked:4,stars:{1:3,2:2,3:1}}});
   assert.strictEqual(base.player.bestSky,0);
+  assert.strictEqual(base.player.arcade.best.raid,0);
   const local = canon(base), cloud = canon(base);
+  local.player.arcade.best.raid=1750;cloud.player.arcade.best.link=900;
+  const x=canon(base), y=canon(base);
+  for (const snapshot of [x,y]) {
+    Object.assign(snapshot.player,{coins:397,xp:35});
+    snapshot.player.arcade={best:{mix:650},date:"2026-12-27",daily:650};
+  }
+  const synced=mergeSaves(x,y,base);
+  assert.strictEqual(synced.player.coins,409); // two regular payouts, one star and one daily bonus
+  assert.strictEqual(synced.player.xp,51);
   Object.assign(local.player,{bestSky:540,coins:318,xp:38});
   cloud.player.bestSky = 370;
   for (const result of [mergeSaves(local,cloud,base),mergeSaves(cloud,local,base)]) {
     assert.deepStrictEqual(result.campaign,base.campaign);
+    assert.strictEqual(result.player.arcade.best.raid,1750);
+    assert.strictEqual(result.player.arcade.best.link,900);
     assert.deepStrictEqual([result.player.bestSky,result.player.coins,result.player.xp,result.player.streak],[540,318,38,7]);
   }
 });
@@ -276,6 +288,179 @@ check("Sky Islands art, scripts, stylesheet and guide are wired locally", () => 
   for (const pattern of ['href="sky.css"','src="sky-run.js"','id="skyBtn"','id="screen-sky"','id="skyBoard"','data-q="Sky Run"','id="rangePick"'])
     assert(html.includes(pattern),pattern);
   assert(!fs.readFileSync(path.join(root,"web/sky-run.js"),"utf8").includes(".style.width"));
+});
+
+// Arcade Odyssey. Exercise the shipped rules with repeatable seeds.
+const A=require("../web/arcade-rules.js");
+function choosePair(s,guard){
+  for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){
+    const a=s.cards[i],b=s.cards[j];
+    if(a.n+b.n===s.target && +a.guard + +b.guard===guard) return [i,j];
+  }
+  assert.fail("No valid pair");
+}
+check("every raid hand has an attack pair and a shield pair",()=>{
+  for(let n=0;n<1000;n++){
+    const s=A.raid(n);
+    assert(s.target>=7&&s.target<=13);
+    for(const guard of [0,1]){
+      s.pick=choosePair(s,guard);
+      const p=A.preview(s);
+      assert.strictEqual(p.hit,guard?7:10);
+      assert.strictEqual(p.hurt,guard?0:3);
+    }
+  }
+});
+check("invalid hands do nothing and a knockout prevents retaliation",()=>{
+  const s=A.raid("battle");
+  A.select(s,0);
+  assert.strictEqual(A.strike(s),undefined);
+  assert.strictEqual(s.hp,20);
+  A.select(s,0);assert.deepStrictEqual(s.pick,[]);
+  s.pick=choosePair(s,0);
+  A.strike(s);assert.strictEqual(s.hp,17);
+  s.pick=choosePair(s,0);
+  assert.strictEqual(A.strike(s).hurt,0);
+  assert(s.draft);
+  assert.strictEqual(A.strike(s),undefined);
+  A.upgrade(s,"power");A.upgrade(s,"power");
+  assert.strictEqual(s.power,3);
+  assert.strictEqual(s.boss,1);
+});
+check("three bosses, two upgrade decisions and no post-finish score",()=>{
+  const s=A.raid(100);
+  for(let i=0;i<24&&!s.done;i++){
+    if(s.draft)A.upgrade(s,s.boss===0?"power":"armor");
+    s.pick=choosePair(s,s.enemy<=10+s.power?0:1);
+    A.strike(s);
+  }
+  assert(s.done && s.kills===3 && s.hp>0 && s.armor===2);
+  const final=s.score;A.strike(s);assert.strictEqual(s.score,final);
+});
+check("campaign bosses unlock only on victory and preserve stars",()=>{
+  const c={stars:{1:3},unlocked:7};
+  assert.strictEqual(A.clearBoss(c,14,10),0);
+  assert.strictEqual(A.clearBoss(c,7,0),0);
+  for(const [i,lv] of [7,14,20].entries()){
+    c.unlocked=lv;
+    const s=A.raid(13,true,A.worldBoss(lv));
+    assert.strictEqual(s.boss,i);
+    while(!s.done){s.pick=choosePair(s,s.enemy<=10?0:1);A.strike(s);}
+    assert.strictEqual(A.clearBoss(c,lv,s.hp),3);
+    assert.strictEqual(c.unlocked,Math.min(20,lv+1));
+    A.clearBoss(c,lv,2);assert.strictEqual(c.stars[lv],3);
+  }
+  assert.strictEqual(c.stars[1],3);
+});
+check("all flight rules have one correct gate, every stage can finish",()=>{
+  const rules=new Set();
+  for(let i=0;i<100;i++){
+    const s=A.dash(i);
+    while(!s.done){
+      const v=s.vals,nums=s.label.match(/\d+/g)?.map(Number);
+      const answer=nums?(s.label.includes("+")?nums[0]+nums[1]:nums[0]*nums[1]):
+        s.label==="Highest"?Math.max(...v):s.label==="Lowest"?Math.min(...v):
+        v.find(n=>n%2===(s.label==="Odd"?1:0));
+      if(s.rule===2||s.rule===3)assert.strictEqual(v.filter(n=>n%2===answer%2).length,1);
+      rules.add(s.rule);
+      assert.strictEqual(new Set(v).size,3);
+      s.lane=v.indexOf(answer);assert(A.pass(s).ok);
+    }
+    assert.strictEqual(s.hits,24);
+  }
+  assert.strictEqual(rules.size,6);
+});
+check("rings pay once, shields absorb one miss, zero lives ends flight",()=>{
+  const s=A.dash("a");
+  for(let i=0;i<5;i++){
+    if(s.ring>=0){
+      s.lane=s.ring;assert(A.ring(s));assert(!A.ring(s));
+    }
+    s.lane=s.correct;A.pass(s);
+  }
+  assert(s.rings>0&&s.shield);
+  for(let i=0;i<4;i++){
+    s.lane=(s.correct+1)%3;A.pass(s);assert.strictEqual(s.hp,3-i);
+  }
+  assert(s.done&&!A.pass(s));
+});
+check("gem paths reject jumps, allow undo and blast on five",()=>{
+  const s=A.link(1);
+  s.cells.fill(2);
+  assert(A.extend(s,0));assert(!A.extend(s,24));assert(A.extend(s,6));
+  assert(A.extend(s,0));assert.deepStrictEqual(s.path,[0]);assert(!A.fuse(s));
+  for(const v of [6,12,18,24])assert(A.extend(s,v));
+  const r=A.fuse(s);
+  assert(r.blast&&r.gain===215);
+  assert.strictEqual(s.cells[24],4);
+  assert.strictEqual(s.left,14);
+  assert.deepStrictEqual(s.path,[]);
+});
+check("gravity and refill preserve a legal move until the last turn",()=>{
+  for(let i=0;i<100;i++){
+    const s=A.link(i);
+    for(let turn=0;turn<15;turn++){
+      assert(A.hasMove(s.cells));
+      let found=false;
+      for(let k=0;k<25&&!found;k++){
+        s.path=[k];
+        for(let j=0;j<25;j++)if(A.extend(s,j)){found=true;break;}
+      }
+      assert(found&&A.fuse(s));
+      assert(s.cells.every(n=>Number.isInteger(Math.log2(n))&&n>=2&&n<=256));
+    }
+    assert(s.done&&!A.extend(s,0));
+  }
+});
+check("Echo Flip reverses every third wave and repeats missed patterns",()=>{
+  const s=A.echo("bat"),seq=s.seq.slice();
+  assert(!A.repeat(s,(seq[0]+1)%9).ok);
+  assert.deepStrictEqual(seq,s.seq);assert.strictEqual(s.hp,1);
+  for(let wave=1;wave<=10;wave++){
+    const order=s.seq.slice();
+    if(wave%3===0)order.reverse();
+    for(const i of order)assert(A.repeat(s,i).ok);
+  }
+  assert(s.done&&s.cleared===10&&s.score===2280);
+});
+check("same daily and Versus seeds give matching short games",()=>{
+  const days=new Set();
+  for(let day=1;day<=28;day++){
+    const key="2026-12-"+String(day).padStart(2,"0"),mix=A.daily(key);
+    assert.deepStrictEqual(mix,A.daily(key));assert.strictEqual(new Set(mix).size,3);
+    days.add(mix.join());
+    for(const k of A.modes)assert.strictEqual(JSON.stringify(A[k](key,true)),JSON.stringify(A[k](key,true)));
+  }
+  assert(days.size>6);
+});
+check("daily and star bonuses pay once, bests merge by maximum",()=>{
+  const date="2026-12-27",a=A.award(null,"mix",649,date);
+  assert.strictEqual(a.bonus,0);
+  const b=A.award(a.data,"mix",650,date);assert.strictEqual(b.bonus,75);
+  const c=A.award(b.data,"mix",950,date);assert.strictEqual(c.bonus+c.earned,0);
+  const d=A.award(c.data,"mix",700,"2026-12-28");assert.strictEqual(d.bonus,75);
+  const e=A.award({}, "dash",3000,date);assert.strictEqual(e.earned,3);
+  const merged=A.merge(e.data,d.data);
+  assert.deepStrictEqual(merged,A.merge(d.data,e.data));
+  assert.strictEqual(merged.best.dash,3000);assert.strictEqual(merged.best.mix,950);
+  assert.strictEqual(merged.daily,700);assert.strictEqual(merged.date,"2026-12-28");
+  assert.strictEqual(A.read({best:{link:-10}}).best.link,0);
+  assert.deepStrictEqual(A.overlap(b.data,c.data,a.data),{coins:85,xp:5});
+  assert.deepStrictEqual(A.overlap(c.data,d.data,b.data),{coins:0,xp:0});
+  assert.deepStrictEqual(A.overlap(e.data,e.data,{}),{coins:30,xp:15});
+});
+check("arcade controller parses, art is bundled and integrations are connected",()=>{
+  const js=fs.readFileSync(path.join(root,"web/arcade.js"),"utf8");
+  const css=fs.readFileSync(path.join(root,"web/arcade.css"),"utf8");
+  new Function(js);
+  for(const k of [...A.modes,"mix","vs"])assert(html.includes('data-arcade="'+k+'"'));
+  for(const f of ["icons.webp","raid.webp"]){
+    const file="assets/arcade/"+f;
+    assert(css.includes(file));
+    assert.strictEqual(fs.readFileSync(path.join(root,"web",file)).toString("ascii",8,12),"WEBP");
+  }
+  for(const token of ["arcade-rules.js","arcade.js","arcade.css","G.rushStep<3","choosePath(true)","arcade.campaignFight(lv)"])assert(html.includes(token));
+  assert(css.includes("prefers-reduced-motion:reduce")&&js.includes("visibilitychange"));
 });
 
 console.log("\nAll " + passed + " tests passed.");

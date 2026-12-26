@@ -5,7 +5,7 @@
 > inside it, how it works end to end, what work has been done and how it was verified,
 > what is deployed, what is still left, and exactly what to do next.
 >
-> Last updated: 27 December 2026 · Current version: **2.33.0** (Android versionCode 50)
+> Last updated: 27 December 2026 · Current version: **3.0.0** (Android versionCode 51)
 > Repository: `muhammadanas702/Number-Quest` · Owner: Muhammad Anas
 > Package ID: `ai.muse.numberquest.twa`
 > Companion documents: [README](../README.md) (short intro),
@@ -19,7 +19,7 @@
 
 **Number Quest** is an advanced number-guessing game. The core idea is simple —
 find a secret number from higher/lower hints — but the project grew it into a full
-casual game: 11 play modes, a 20-level campaign, online rooms for up to 6 friends,
+casual game: 15 individual games plus Daily Mix and Versus, a 20-level campaign, online rooms for up to 6 friends,
 daily quests and spin, a weekly leaderboard, a coin shop, ranks and achievements,
 and an in-app AI Guide that answers questions about the game.
 
@@ -42,22 +42,28 @@ Cloudflare in one codebase.
 
 | Item | Status |
 |---|---|
-| Game version | **2.33.0** (Android versionCode 50) — Sky Islands |
-| Web game | Open `web/index.html` with `sky.css`, `sky-run.js` and the bundled assets alongside it |
+| Game version | **3.0.0** (Android versionCode 51) — Arcade Odyssey |
+| Web game | Open `web/index.html` with the bundled styles, scripts and assets |
 | Android app | WebView wrapper in `android/`, builds via GitHub Actions (`build-apk.yml`) |
 | AI Guide Worker | **Deployed and live**: `https://number-quest-ai.anasali2988.workers.dev/` |
 | Firestore rules | **Published and verified live** 25 Dec 2026 by unauthenticated REST probes (see §11.2); repo file remains source of truth |
-| Automated tests | `tests/run-tests.js` — **18 tests**; run in CI on every push/PR via the Gradle `runGameTests` task in the Build APK workflow (see §11.1) |
-| Release status | Owner review and merge for 2.33.0. Earlier issues #39–#42 closed 25 Dec 2026 (see §11) |
+| Automated tests | `tests/run-tests.js` — **30 tests**; run in CI on every push/PR via the Gradle `runGameTests` task in the Build APK workflow (see §11.1) |
+| Release status | Owner review and merge for 3.0.0. Earlier issues #39–#42 closed 25 Dec 2026 (see §11) |
 
 ## 3. Features and modes
 
-### 3.1 Play modes (11 + Daily + Campaign)
+### 3.1 Games and challenges
 
 | Mode | What it is |
 |---|---|
+| Dragon Raid | Match a target with two or three cards. Trade damage for protection and choose an upgrade after each of the first two bosses. |
+| Comet Dash | Steer into the correct lane for 24 gates. Collect rings and earn a shield every five consecutive correct answers. |
+| Gem Link | Connect equal neighbors in eight directions. Fuse for bigger gems. Chains of five or more clear a cross. |
+| Echo Flip | Repeat the illuminated keys across ten waves. Every third wave reverses the order. |
+| Daily Mix | Three seeded short games per local day with a bonus at 650 points. |
+| Versus | Two players take turns on one device using the same starting challenge. |
 | Classic | Higher/lower hints. Easy 1–50 (10 tries), Medium 1–100 (8), Hard 1–500 (10), Expert 1–1000 (10) |
-| Timed Rush | 60 seconds on the clock |
+| Timed Rush | three locks on one 60-second clock |
 | AI Duel | Race the AI to the number |
 | Zen | Unlimited tries, relaxed practice |
 | Reverse | You pick the number, the AI hunts it (answer Higher/Lower honestly) |
@@ -68,7 +74,7 @@ Cloudflare in one codebase.
 | Code Breaker | Crack a 4-digit code (different digits) in 10 tries, bulls-and-cows feedback |
 | Sky Run | Find stars in 45 seconds on 3×3, 4×4 and 5×5 boards. Three taps or fewer builds the chain up to ×4 |
 | Daily Challenge | Range 1–200, 8 tries, once a day |
-| Campaign | 20 levels across 3 worlds, ranges up to 2000, stars per level |
+| Campaign | 20 levels across 3 worlds, ranges up to 1500 and three bosses, stars per level |
 
 **Online rooms (2–6 players, 5-letter code, verified email required):**
 Race (same number, rotating turns), Think & Guess (each player sets a number,
@@ -144,7 +150,7 @@ fewest total guesses wins), Bomb (turn-based safe picks, bomb picker loses).
 ## 5. How it works end to end
 
 1. **First open.** Players can jump straight into the campaign or select a mode.
-   Settings → How to Play → Quick tour opens the five illustrated steps.
+   Settings → How to Play → Quick tour opens the six illustrated steps.
    Home → Rewards opens the daily gift.
 2. **Playing a game:** pick a mode on Home → `newGame()` sets the range/tries from
    `cfg()` → each guess goes through `doGuess()`, updates the range bar/history and
@@ -182,6 +188,8 @@ fewest total guesses wins), Bomb (turn-based safe picks, bomb picker loses).
 |---|---|
 | `web/index.html` | Main page and core logic. Key parts: `MODES`, `cfg()`, `newGame()`, `doGuess()`, `winGame()`, `loseGame()`, online rooms module, Guide module, quests, shop, leaderboard, Bomb AI, Detective clue generator, Code Breaker scorer, tutorial overlay |
 | `web/sky.css` and `web/assets/sky/` | Responsive Sky Islands styling, two scenes, title and four sprite sheets |
+| `web/arcade-rules.js` | Seeded game rules, score, records and boss progress |
+| `web/arcade.js`, `web/arcade.css` and `web/assets/arcade/` | Round controller, timing, controls, artwork and layout |
 | `web/sky-run.js` | Independent board rules, timer, input and rewards |
 | `web/assets/manifest.webmanifest` | PWA manifest; description carries the version, bumped every release |
 | `web/assets/fonts/` | Bundled Fredoka/Poppins font licences (`OFL-*.txt`) and font files |
@@ -257,7 +265,7 @@ Run everything with one command (Node.js, no dependencies):
 node tests/run-tests.js
 ```
 
-The 18 tests cover the following areas.
+The 30 tests cover the following areas.
 
 1. The inline game script parses as valid JavaScript.
 2. All 10 modes + Daily Challenge + Campaign exist.
@@ -286,6 +294,27 @@ The 18 tests cover the following areas.
 16. Multiplier growth, reset, score and reward limits.
 17. Import of old saves and best-score merging in both directions.
 18. Local WebP art and entry points for the stylesheet, game, controls and Guide.
+
+19–30. The arcade checks exercise multiple seeded hands, guard and knockout
+math, upgrade choices, campaign unlocks, flight gates, shields and rings,
+legal gem paths, gravity and refill, memory reversal, same-seed matches,
+daily rewards, record merging and local resources.
+
+### Arcade Odyssey verification (27 Dec 2026)
+
+The browser pass included a three-boss victory, a 652–652 Versus tie using
+identical hands, drag and tap chains including a five-gem blast, and a complete
+Daily Mix with a pause and all nine gates cleared. The final tally was 3,112
+points. Survival advanced to a Dare round. Layout checks included 320×568,
+360×640 and 390×844. Existing campaign progress and stars survived reload. A player starting at
+level 3 earned three stars at the first world boss and continued into level 8.
+A Timed Rush win took 13 guesses across three locks. Echo Flip was played
+through its first reverse wave.
+
+The game uses the current version 2 save schema with an optional arcade field.
+The Worker and Firestore rules are unchanged. Android needs a fresh APK to
+bundle the new assets. Physical-device installation and live multiplayer
+remain unverified for this update.
 
 ### Sky Islands verification (27 Dec 2026)
 

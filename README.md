@@ -1,14 +1,39 @@
-# Number Quest — Sky Islands
+# Number Quest — Arcade Odyssey
 
-An advanced number-guessing game with 11 play modes, a 20-level campaign
+An advanced number-guessing game with 15 individual games plus Daily Mix and Versus, a 20-level campaign
 across 3 worlds, online rooms for up to 6 friends, daily quests, a weekly
 leaderboard, a coin shop and an in-app Guide.
 
-**Version: 2.33.0**
+**Version: 3.0.0**
 
 **Complete project report (purpose, how it works, architecture, deployment,
 work done, what is left): [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md)**
 · Project record (look, features, status): [docs/PROJECT.md](docs/PROJECT.md)
+
+## Start in the Arcade
+
+| Game | How to play |
+|---|---|
+| Dragon Raid | Match a target with two or three cards. Trade damage for protection and choose an upgrade after each of the first two bosses. |
+| Comet Dash | Steer into the correct lane for 24 gates. Collect rings and earn a shield every five consecutive correct answers. |
+| Gem Link | Connect equal neighbors in eight directions. Fuse for bigger gems. Chains of five or more clear a cross. |
+| Echo Flip | Repeat the illuminated keys across ten waves. Every third wave reverses the order. |
+| Daily Mix | Three seeded short games per local day with a bonus at 650 points. |
+| Versus | Two players take turns on one device using the same starting challenge. |
+
+Tap a mode to start. Swipe the mode cards or use the arrows for Originals
+and Brain Twists. Play opens the campaign. Levels 7, 14 and 20 are boss
+battles. Keep at least 8 HP to earn all three stars.
+
+- Use touch or a mouse. In Dragon Raid, keys 1–5 toggle cards and Enter strikes.
+- In Comet Dash, tap a lane or use the arrow keys or 1–3. Rings are optional.
+- In Gem Link, drag to connect or tap gems and press Fuse.
+- In Echo Flip, press 1–9 or tap the pads. All cues are visible with sound off.
+- Pause from the top bar or press P. Hiding the app pauses active arcade games.
+
+Collect 15 arcade stars in Awards. Five unlock prism engines in Comet Dash.
+Arcade best scores are separate from the weekly leaderboard and classic
+win streak. Versus is a friendly local match without account rewards.
 
 ## Play Sky Run
 
@@ -22,11 +47,11 @@ Your personal best appears in Awards.
 ## Other modes
 
 - **Classic** — higher/lower hints (Easy, Medium, Hard, Expert)
-- **Timed Rush** — 60 seconds on the clock
-- **AI Duel** — race the AI
+- **Timed Rush** — three locks on one 60-second clock
+- **AI Duel** — use both players’ clues to beat a rival with a variable strategy
 - **Zen** — unlimited tries, relaxed play
 - **Reverse** — you pick the number, the AI hunts it
-- **Survival** — endless chain, 3 lives, growing ranges
+- **Survival** — take an extra guess or risk a shorter round for double points
 - **Hot & Cold** — no higher/lower, only hot or cold and warmer or colder
 - **Detective** — find the number that fits every clue, 3 tries
 - **Bomb** — take turns with the AI, whoever picks the bomb loses
@@ -79,7 +104,7 @@ gradle assembleDebug
 `android/app/build.gradle` and merge to `main`. With the signing secrets set,
 the release is published and installed apps offer the update.
 
-Package ID: `ai.muse.numberquest.twa` — Version **2.33.0** (versionCode 50)
+Package ID: `ai.muse.numberquest.twa` — Version **3.0.0** (versionCode 51)
 
 ## Security — read this
 
@@ -103,7 +128,7 @@ the code already on GitHub. See `WORKFLOW.md` for the full rule.
 node tests/run-tests.js
 ```
 
-The 18 automated checks cover game rules, achievements, save compatibility,
+The 30 automated checks cover game rules, achievements, save compatibility,
 the offline art bundle, simulations for Bomb and the leaderboard, version
 consistency and UI safeguards. See [the project report](docs/PROJECT_REPORT.md)
 for details.

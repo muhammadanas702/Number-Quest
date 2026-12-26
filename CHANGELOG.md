@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.0.0 — Arcade Odyssey (27 Dec 2026)
+
+- Fight Grub, Frostbite and Inferno with number cards in Dragon Raid. Pick upgrades between bosses.
+- Fly through changing gates in Comet Dash, draw chains in Gem Link and play patterns in reverse in Echo Flip.
+- Daily Mix rotates through three seeded short games each day. Versus lets two players take turns on the same device.
+- Collect up to 15 arcade stars and unlock prism engines. Personal bests and the daily bonus record travel with the existing save.
+- Campaign levels 7, 14 and 20 are boss battles. Timed Rush now requires three locks. AI Duel shares rival clues. Survival offers Scout or Dare after each round.
+- Added illustrated local artwork, two quest types, accessible tap controls and offline English and Roman Urdu help. Original modes are available by swiping the Arcade cards.
+- Web and Android version 3.0.0, Android code 51. No changes to the Worker, Firestore rules or signing.
+
 ## 2.33.0 — Sky Islands (27 Dec 2026)
 
 - Added Sky Run, a 45-second star hunt with growing boards, a ×4 multiplier, rewards and a saved personal best. Play with touch, mouse or keyboard.
