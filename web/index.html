@@ -861,6 +861,40 @@ body.no-anim .rk-badge,body.no-anim .rank-card .fill::after,body.no-anim .ach::a
 body.no-anim .rank-card .sp,body.no-anim .aw-next::after,body.no-anim .awd-medal,body.no-anim .rkl-row,body.no-anim .rkl-row.cur .rkl-i,body.no-anim .aw-pop,body.no-anim .awd-bar i{animation:none}
 @media(prefers-reduced-motion:reduce){.rank-card .sp,.aw-next::after,.awd-medal,.rkl-row,.rkl-row.cur .rkl-i,.aw-pop,.awd-bar i,.rk-badge.hit{animation:none!important}}
 .awd-medal svg{width:54px;height:54px}.an-i svg,.aw-pop-i svg{width:26px;height:26px}
+/* ===== v2.31.0 Settings redesign ===== */
+.pf-card{position:relative;overflow:hidden;cursor:pointer;border-radius:26px;padding:16px;color:#fff;background:linear-gradient(135deg,#7c3aed,#2563eb);box-shadow:0 6px 0 rgba(30,27,100,.35);margin-bottom:12px}
+.pf-card:active{transform:scale(.985)}
+.pf-card::after{content:"";position:absolute;right:-34px;top:-34px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.12)}
+.pf-card .sp{position:absolute;width:8px;height:8px;background:#fde68a;border-radius:2px;opacity:.7;animation:twinkle 2.6s ease-in-out infinite;pointer-events:none;z-index:1}
+.pf-top{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.pf-av{--p:0;flex:none;width:72px;height:72px;border-radius:50%;background:conic-gradient(#fcd34d calc(var(--p)*1%),rgba(255,255,255,.25) 0);display:grid;place-items:center;position:relative;animation:badgeIn .6s var(--ease-pop) backwards}
+.pf-av::before{content:"";position:absolute;inset:6px;border-radius:50%;background:linear-gradient(180deg,#5b3cd6,#3b2aa8);box-shadow:inset 0 2px 0 rgba(255,255,255,.25)}
+.pf-av b{position:relative;font:700 28px var(--font-display)}.pf-av.hit{animation:badgeHit .6s var(--ease-pop)}
+.pf-t{min-width:0;flex:1}.pf-t b{display:block;font:700 20px var(--font-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pf-t small{display:block;font:700 12.5px var(--font-body);opacity:.9}
+.pf-bar{height:9px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:7px;overflow:hidden}.pf-bar i{display:block;height:100%;width:100%;transform-origin:left;background:linear-gradient(90deg,#fbbf24,#fde68a);border-radius:99px;transition:transform .8s var(--ease)}
+.pf-chips{display:flex;gap:8px;margin-top:12px;position:relative;z-index:1;overflow-x:auto;scrollbar-width:none}.pf-chips::-webkit-scrollbar{display:none}
+.pf-chips span{flex:none;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border-radius:99px;padding:5px 12px 5px 8px;font:700 12.5px var(--font-body)}.pf-chips b{font-weight:800}
+.set-prefs .set-row{cursor:pointer;min-height:66px;padding:12px 14px}
+.set-prefs .set-row:active{background:rgba(124,58,237,.06)}
+.set-row .tile-ic.wig{animation:wiggle .5s var(--ease-pop)}
+.sw-state{margin-left:auto;font:800 11px var(--font-body);letter-spacing:.05em;text-transform:uppercase;color:#15803d;background:#dcfce7;border-radius:99px;padding:3px 9px}.sw-state.off{color:#6b7280;background:#eef0f4}
+.set-row .sw-state+.switch{margin-left:8px}
+.switch{transition:background .25s var(--ease)}.switch::after{transition:transform .28s var(--ease-pop)}.switch.on{background:linear-gradient(180deg,#34d399,#16a34a)}
+.set-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.set-tile{--t:#2a9df4;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:0;border-radius:22px;padding:14px;color:#fff;background:linear-gradient(150deg,color-mix(in srgb,var(--t) 78%,#fff),var(--t));box-shadow:0 5px 0 color-mix(in srgb,var(--t) 60%,#000 25%);min-height:104px;animation:riseIn .35s var(--ease) backwards}
+.set-tile:nth-child(2){animation-delay:.05s}.set-tile:nth-child(3){animation-delay:.1s}.set-tile:nth-child(4){animation-delay:.15s}
+.set-tile .icn{width:34px;height:34px;margin-bottom:6px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.set-tile b{font:700 16px var(--font-display)}.set-tile small{font:600 12px var(--font-body);opacity:.9}
+.set-tile::after{content:"";position:absolute;right:-18px;bottom:-18px;width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.16)}
+.set-tile:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.set-data .list-btn{margin:0;border-radius:0;border-bottom:1px solid var(--line);box-shadow:none}.set-data .list-btn:last-child{border-bottom:0}
+.list-btn .lbl>span:last-child{display:flex;flex-direction:column;line-height:1.25}.list-btn small{font:600 12px var(--font-body);color:var(--muted)}
+.danger-btn{color:#b91c1c;background:#fff5f5;box-shadow:0 0 0 2px #fecaca}
+.danger-btn.armed{background:#dc2626;color:#fff;animation:shake .4s}.danger-btn.armed small{color:#fee2e2}
+.footer-note{cursor:default;user-select:none}
+body.no-anim .pf-av,body.no-anim .pf-card .sp,body.no-anim .set-tile,body.no-anim .set-row .tile-ic.wig{animation:none}
+@media(prefers-reduced-motion:reduce){.pf-av,.pf-card .sp,.set-tile,.set-row .tile-ic.wig{animation:none!important}}
+@media(max-width:340px){.pf-chips{flex-wrap:wrap}.pf-chips span{font-size:12px}}
 </style>
 </head>
 <body>
@@ -1097,27 +1131,41 @@ body.no-anim .rank-card .sp,body.no-anim .aw-next::after,body.no-anim .awd-medal
   <!-- SETTINGS — cleaned, essentials only -->
   <section class="screen" id="screen-settings">
     <div class="sec-head" style="margin-top:2px"><h2><svg class="art" width="28" height="28" aria-hidden="true"><use href="#a-gear"/></svg> Settings</h2></div>
+    <div class="pf-card" id="pfCard" role="button" tabindex="0" aria-label="Open rank ladder">
+      <i class="sp" style="left:62%;top:12%"></i><i class="sp" style="left:90%;top:40%;animation-delay:-1s"></i><i class="sp" style="left:48%;top:84%;animation-delay:-2s"></i>
+      <div class="pf-top"><div class="pf-av" id="pfAv" style="--p:0"><b id="pfLvl">1</b></div>
+        <div class="pf-t"><b id="pfName">Guest</b><small id="pfRank">Novice</small><div class="pf-bar"><i id="pfBar" style="transform:scaleX(0)"></i></div></div></div>
+      <div class="pf-chips"><span><svg width="16" height="16" aria-hidden="true"><use href="#a-coin"/></svg><b id="pfCoins">0</b> coins</span><span><svg width="16" height="16" aria-hidden="true"><use href="#a-trophy"/></svg><b id="pfWins">0</b> wins</span><span><svg width="16" height="16" aria-hidden="true"><use href="#a-flame"/></svg><b id="pfStreak">0</b> streak</span></div>
+    </div>
     <div class="set-card acct" id="acctCard"></div>
-    <div class="set-card" style="margin-top:12px">
-      <div class="set-row"><span class="tile-ic" style="--t:#2a9df4"><svg class="icn" aria-hidden="true"><use href="#i-volume"/></svg></span><div><b>Sound</b></div><button class="switch on" id="swSound" aria-label="Toggle sound"></button></div>
-      <div class="set-row"><span class="tile-ic" style="--t:#7432d9"><svg class="icn" aria-hidden="true"><use href="#i-phone"/></svg></span><div><b>Vibration</b></div><button class="switch on" id="swVibrate" aria-label="Toggle vibration"></button></div>
-      <div class="set-row"><span class="tile-ic" style="--t:#f59e0b"><svg class="icn" aria-hidden="true"><use href="#i-sparkle"/></svg></span><div><b>Animations &amp; Confetti</b></div><button class="switch on" id="swAnim" aria-label="Toggle animations"></button></div>
-      <div class="set-row"><span class="tile-ic" style="--t:#16a34a"><svg class="icn" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Smart Coach</b></div><button class="switch on" id="swCoach" aria-label="Toggle coach"></button></div>
+    <div class="sec-head"><h2>Preferences</h2></div>
+    <div class="set-card set-prefs">
+      <div class="set-row" data-sw="swSound"><span class="tile-ic" style="--t:#2a9df4"><svg class="icn" aria-hidden="true"><use href="#i-volume"/></svg></span><div><b>Sound</b><p>Tap sounds and win jingles</p></div><button class="switch on" id="swSound" aria-label="Toggle sound"></button></div>
+      <div class="set-row" data-sw="swVibrate"><span class="tile-ic" style="--t:#7432d9"><svg class="icn" aria-hidden="true"><use href="#i-phone"/></svg></span><div><b>Vibration</b><p>Buzz on wrong guesses and wins</p></div><button class="switch on" id="swVibrate" aria-label="Toggle vibration"></button></div>
+      <div class="set-row" data-sw="swAnim"><span class="tile-ic" style="--t:#f59e0b"><svg class="icn" aria-hidden="true"><use href="#i-sparkle"/></svg></span><div><b>Animations &amp; Confetti</b><p>Bubbles, bursts and celebrations</p></div><button class="switch on" id="swAnim" aria-label="Toggle animations"></button></div>
+      <div class="set-row" data-sw="swCoach"><span class="tile-ic" style="--t:#16a34a"><svg class="icn" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Smart Coach</b><p>Hints about your next best guess</p></div><button class="switch on" id="swCoach" aria-label="Toggle coach"></button></div>
     </div>
 
     <div class="sec-head"><h2>Help</h2></div>
-    <button class="list-btn" id="howBtn"><span class="lbl"><span class="tile-ic" style="--t:#2a9df4"><svg class="icn" aria-hidden="true"><use href="#i-help"/></svg></span>How to Play</span><span>›</span></button>
-    <button class="list-btn" id="guideBtn"><span class="lbl"><span class="tile-ic" style="--t:#8b5cf6"><svg class="icn" aria-hidden="true"><use href="#i-bot"/></svg></span>Ask the Guide</span><span>›</span></button>
-    <button class="list-btn" id="strategyBtn"><span class="lbl"><span class="tile-ic" style="--t:#7432d9"><svg class="icn" aria-hidden="true"><use href="#i-book"/></svg></span>Pro Strategy Guide</span><span>›</span></button>
+    <div class="set-tiles">
+      <button class="set-tile" id="howBtn" style="--t:#2a9df4"><svg class="icn" aria-hidden="true"><use href="#i-help"/></svg><b>How to Play</b><small>Quick rules</small></button>
+      <button class="set-tile" id="guideBtn" style="--t:#8b5cf6"><svg class="icn" aria-hidden="true"><use href="#i-bot"/></svg><b>Ask the Guide</b><small>AI helper</small></button>
+      <button class="set-tile" id="strategyBtn" style="--t:#7432d9"><svg class="icn" aria-hidden="true"><use href="#i-book"/></svg><b>Pro Strategy</b><small>Win faster</small></button>
+      <button class="set-tile" id="installBtn2" style="--t:#16a34a"><svg class="icn" aria-hidden="true"><use href="#i-download"/></svg><b>Install</b><small>Add to Home Screen</small></button>
+    </div>
 
-    <div class="sec-head"><h2>App &amp; Data</h2></div>
-    <button class="list-btn" id="installBtn2"><span class="lbl"><span class="tile-ic" style="--t:#16a34a"><svg class="icn" aria-hidden="true"><use href="#i-download"/></svg></span>Install to Home Screen</span><span>›</span></button>
-    <button class="list-btn" id="exportBtn"><span class="lbl"><span class="tile-ic" style="--t:#f59e0b"><svg class="icn" aria-hidden="true"><use href="#i-download"/></svg></span>Download Save File</span><span>›</span></button>
-    <button class="list-btn" id="importBtn"><span class="lbl"><span class="tile-ic" style="--t:#0ea5a0"><svg class="icn" aria-hidden="true"><use href="#i-upload"/></svg></span>Restore Save File</span><span>›</span></button>
+    <div class="sec-head"><h2>Save &amp; Data</h2></div>
+    <div class="set-card set-data">
+      <button class="list-btn" id="exportBtn"><span class="lbl"><span class="tile-ic" style="--t:#f59e0b"><svg class="icn" aria-hidden="true"><use href="#i-download"/></svg></span><span><b>Download Save File</b><small>Keep a backup of your progress</small></span></span><span>›</span></button>
+      <button class="list-btn" id="importBtn"><span class="lbl"><span class="tile-ic" style="--t:#0ea5a0"><svg class="icn" aria-hidden="true"><use href="#i-upload"/></svg></span><span><b>Restore Save File</b><small>Load a backup you downloaded</small></span></span><span>›</span></button>
+      <button class="list-btn" id="updateCheckBtn" style="display:none"><span class="lbl"><span class="tile-ic" style="--t:#ee3b5f"><svg class="icn" aria-hidden="true"><use href="#i-rotate"/></svg></span><span><b>Check for updates</b></span></span><span>›</span></button>
+    </div>
     <input type="file" id="importFile" accept="application/json,.json" style="display:none">
-    <button class="list-btn" id="updateCheckBtn" style="display:none"><span class="lbl"><span class="tile-ic" style="--t:#ee3b5f"><svg class="icn" aria-hidden="true"><use href="#i-rotate"/></svg></span>Check for updates</span><span>›</span></button>
-    <button class="list-btn" id="resetAllBtn" style="color:#dc2626"><span class="lbl"><span class="tile-ic" style="--t:#dc2626"><svg class="icn" aria-hidden="true"><use href="#i-trash"/></svg></span>Reset All Progress</span><span>›</span></button>
-    <p class="footer-note">Number Quest v2.7</p>
+
+    <div class="sec-head"><h2>Danger zone</h2></div>
+    <button class="list-btn restore-btn" id="restoreAllBtn" hidden><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> <b id="restoreAllTxt">Undo reset</b></span><span>›</span></button>
+    <button class="list-btn danger-btn" id="resetAllBtn"><span class="lbl"><span class="tile-ic" style="--t:#dc2626"><svg class="icn" aria-hidden="true"><use href="#i-trash"/></svg></span><span><b>Reset All Progress</b><small>Needs a second tap. You can undo it.</small></span></span><span>›</span></button>
+    <p class="footer-note" id="footNote">Number Quest v2.31.0</p>
   </section>
 </div>
 
@@ -2000,7 +2048,44 @@ $("restoreCampaignBtn").addEventListener("click",function(){
   renderLevels();renderHome();persist();if(acct){forceNext=true;cloudSync();}
   toast("Progress restored: Level "+campaign.unlocked);beep(660,.12,"triangle");
 });
-$("resetAllBtn").addEventListener("click",function(){player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,bestSurvival:0,unlocked:{}};scores=[];campaign={unlocked:1,stars:{},level:null};meta=newMeta();G.mode="classic";G.daily=false;G.survActive=false;G.over=true;updateHUD();renderHome();newGame();toast("All progress reset");showScreen("home");if(acct){forceNext=true;clearTimeout(syncTimer);cloudSync();}});
+var ALL_UNDO="nq_all_undo",allArm=null;
+function allUndoRead(){try{var u=JSON.parse(localStorage.getItem(ALL_UNDO)||"null");return u&&u.data&&u.data.player?u:null;}catch(e){return null;}}
+function renderAllUndo(){var u=allUndoRead(),b=$("restoreAllBtn");b.hidden=!u;if(u)$("restoreAllTxt").textContent="Undo reset: Level "+(+u.data.player.level||1)+", "+(+u.data.player.coins||0)+" coins";}
+$("resetAllBtn").addEventListener("click",function(){
+  var b=this,t=b.querySelector("b");
+  if(!allArm){allArm=setTimeout(function(){allArm=null;t.textContent="Reset All Progress";b.classList.remove("armed");},3500);t.textContent="Tap again to erase everything";b.classList.add("armed");buzz(40);return;}
+  clearTimeout(allArm);allArm=null;t.textContent="Reset All Progress";b.classList.remove("armed");
+  try{localStorage.setItem(ALL_UNDO,JSON.stringify({data:saveData(),t:Date.now()}));}catch(e){}
+  player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,bestSurvival:0,unlocked:{}};scores=[];campaign={unlocked:1,stars:{},level:null};meta=newMeta();G.mode="classic";G.daily=false;G.survActive=false;G.over=true;updateHUD();renderHome();newGame();toast("All progress reset");showScreen("home");if(acct){forceNext=true;clearTimeout(syncTimer);cloudSync();}renderAllUndo();toast("Everything reset. You can undo it in Settings");
+});
+$("restoreAllBtn").addEventListener("click",function(){
+  var u=allUndoRead();if(!u)return;
+  try{applySave(u.data);}catch(e){toast("Could not restore");return;}
+  try{localStorage.removeItem(ALL_UNDO);}catch(e){}
+  G.over=true;G.mode="classic";G.daily=false;G.survActive=false;updateHUD();renderHome();renderLevels();syncSettingsUI();newGame();persist();if(acct){forceNext=true;cloudSync();}
+  renderAllUndo();renderProfile();toast("Progress restored: Level "+player.level);winJingle();showScreen("settings");
+});
+/* ---- v2.31.0 Settings: profile, live feedback ---- */
+function renderProfile(){
+  var rk=rankFor(player.level),need=xpNeeded();
+  $("pfName").textContent=acct?(acct.username||acct.email):"Guest";$("pfRank").textContent=rk.name+" · Level "+player.level;$("pfLvl").textContent=player.level;
+  setBar($("pfBar"),player.xp/need);$("pfAv").setAttribute("data-p",Math.round(player.xp/need*100));
+  $("pfCoins").textContent=player.coins;$("pfWins").textContent=player.won||0;$("pfStreak").textContent=player.bestStreak||0;
+  renderAllUndo();
+}
+$("pfCard").addEventListener("click",function(){var a=$("pfAv");a.classList.remove("hit");void a.offsetWidth;a.classList.add("hit");rkOpen();});
+$("pfCard").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();this.click();}});
+document.querySelectorAll(".set-row[data-sw]").forEach(function(r){r.addEventListener("click",function(e){if(e.target.closest(".switch"))return;$(r.getAttribute("data-sw")).click();});
+  var s=r.querySelector(".switch");s.addEventListener("click",function(){var ic=r.querySelector(".tile-ic");ic.classList.remove("wig");void ic.offsetWidth;ic.classList.add("wig");renderProfile();
+    var id=s.id,on=s.classList.contains("on");
+    if(id==="swSound"&&on){beep(660,.1,"triangle");setTimeout(function(){beep(880,.12,"triangle");},110);}
+    else if(id==="swVibrate"&&on){buzz([60,40,60]);}
+    else if(id==="swAnim"&&on){launchConfetti();}
+    else if(id==="swCoach"){toast(on?"Coach is on: hints will appear":"Coach is off");}
+  });});
+var footTaps=0,footT=null;
+$("footNote").addEventListener("click",function(){footTaps++;clearTimeout(footT);footT=setTimeout(function(){footTaps=0;},1500);if(footTaps>=5){footTaps=0;launchConfetti();winJingle();toast("Made with love for Number Quest players");}});
+(function(){var _s=showScreen;showScreen=function(n){var r=_s.apply(this,arguments);if(n==="settings"){renderProfile();setTimeout(function(){var a=$("pfAv");if(a&&a.offsetParent!==null)tweenVar(a,"--p",+a.getAttribute("data-p")||0,900);},150);}return r;};})();
 document.addEventListener("keydown",function(e){if(!$("screen-game").classList.contains("active")||document.querySelector(".overlay.show"))return;if(e.key==="Enter")e.preventDefault();if(e.key>="0"&&e.key<="9")addKey(e.key);else if(e.key==="Backspace")addKey("back");else if(e.key==="Enter")doGuess();else if(e.key==="Escape")setInput("");});
 /* Install */
 var deferredPrompt=null;
@@ -2175,7 +2260,7 @@ document.addEventListener("visibilitychange",function(){if(!acct)return;if(docum
 setInterval(function(){if(acct&&!document.hidden)cloudSync();},45000);
 /* Account card in Settings */
 function renderAcct(){
-  var c=$("acctCard");if(!c)return;forceOut=false;
+  var c=$("acctCard");if(!c)return;forceOut=false;if(typeof renderProfile==="function"&&$("pfName"))renderProfile();
   if(!acct){c.innerHTML='<div class="acct-top"><span class="tile-ic" style="--t:#2a9df4"><svg class="icn" aria-hidden="true"><use href="#i-user"/></svg></span><div><b>Guest</b><small>Progress is saved on this device only</small></div></div><button class="btn btn-teal" id="acctOpen">Sign in or register</button><p class="acct-note">Sign in on any device to load your saved progress. A new account keeps what you have now.</p>';}
   else{c.innerHTML='<div class="acct-top"><span class="tile-ic" style="--t:#16a34a"><svg class="icn" aria-hidden="true"><use href="#i-cloud"/></svg></span><div><b>'+esc(acct.username||acct.email)+'</b><small>'+esc(acct.email)+'</small><small id="syncStat">'+esc(acctStatus||"Synced")+'</small></div></div>'+(acct.username?'':'<button class="btn btn-teal" id="acctName">Choose username</button>')+'<div class="acct-btns"><button class="btn btn-outline" id="acctSync"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> Sync now</button><button class="btn btn-outline" id="acctOut"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-logout"/></svg> Sign out</button></div>';}
 }

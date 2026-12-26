@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.31.0 — Settings redesign (27 Dec 2026)
+- Profile hero on top: level badge with an XP ring, name, rank, coins, wins and best streak. Tap it to open the Rank ladder.
+- Preferences: tap anywhere on a row to flip it. The icon wiggles and you get live feedback: a chime for Sound, a buzz for Vibration, confetti for Animations, a toast for Coach. Bigger, smoother switches.
+- Help is now four colourful tiles (How to Play, Ask the Guide, Pro Strategy, Install).
+- Save & Data grouped in one card with short descriptions; Danger zone below.
+- Reset All Progress is now safe: it needs a second tap, and an "Undo reset" button brings everything back (on this device).
+- The footer shows the real version number (it said v2.7). Tap it five times for a surprise.
+
 ## 2.30.0 — Awards come alive (27 Dec 2026)
 - Tap any award: a detail sheet opens with a big medal, an animated progress ring and bar, the reward, and a "Play <mode> now" button that starts the right mode. Unlocked awards celebrate with confetti and a jingle.
 - "Next up" card on top of Awards: the award you are closest to; tap it for details.

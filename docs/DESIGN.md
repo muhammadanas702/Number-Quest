@@ -96,3 +96,5 @@ v2.28.0: per-world scenery layer (`.lv-deco`), stat chips, cleared-world gold bo
 v2.29.0 Awards page: rank badge with XP ring (`.rk-badge`), award summary + filters (`.aw-sum`, `.aw-filter`), ring-around-icon progress on `.ach`, colour-accent `.stat-card` with `.sc-ring`, medal rows `.lb-row.r1-r3`.
 
 v2.30.0: award detail sheet (`#awOverlay`), next-up card (`#awNext`), rank ladder (`#rkOverlay`), ring tween + count-up (`awAnimate`), unlock popup (`awardPopup`, `.aw-pop`).
+
+v2.31.0 Settings: profile hero (`.pf-card`), tappable preference rows with live feedback, `.set-tiles` help tiles, grouped `.set-data`, `.danger-btn` two-tap reset with `nq_all_undo` backup.
