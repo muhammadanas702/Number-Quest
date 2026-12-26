@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.26.0 — wow layer: motion and celebration (26 Dec 2026)
+- Floating bubbles and twinkling sparks drift behind every screen.
+- Logo waves and shines; PLAY button has a shimmer sweep and a nudging arrow; mode icons bob; the Daily Spin tile wiggles when a spin is ready; the weekly event strip shimmers.
+- Game orb sends a ripple ring on every guess and a triple gold burst when you win.
+- Result sheet: rotating light rays behind the trophy, stars pop in one by one, rewards rise in.
+- All motion is transform/opacity only and is switched off by Settings > Animations and by the system reduced-motion setting.
+
 ## 2.25.1 — first-run flow and result sheet (26 Dec 2026)
 - Fixed: on the very first launch the Welcome tutorial and the Daily Reward popup opened on top of each other. Now only one popup shows at a time: tutorial first, then the welcome reward.
 - Result sheet: shows your next quest ("Quest: Win 2 games (1/2)") and turns gold with "A quest is ready" when you can claim; tap it to open Quests.
