@@ -4,7 +4,7 @@ Companion to [PROJECT_REPORT.md](PROJECT_REPORT.md) (the complete report). This 
 what has been done, and what is still to do. Keep it updated with every release.
 
 - Repository: `muhammadanas702/Number-Quest`
-- Current version: **3.1.0** (Android versionCode 52)
+- Current version: **3.1.1** (Android versionCode 53)
 - Owner: Muhammad Anas (GitHub `muhammadanas702`)
 - Package ID: `ai.muse.numberquest.twa`
 
@@ -128,6 +128,8 @@ Online rooms (2 to 6 players, 5-letter code, verified email needed): **Race**,
 
 ```
 web/index.html            screens, core game, progression and online features
+web/insets.js             camera and visible system bar layout
+tests/phone-layout.html   isolated browser checks for 20 viewport configurations
 web/arcade-rules.js       deterministic game and reward rules
 web/arcade.js             arcade controller, input, results and records
 web/arcade.css            arcade screens and controls
@@ -196,6 +198,7 @@ optimal play), Detective clue generator, Code Breaker scorer.
 | 2.33 | Sky Islands artwork and controls, Sky Run, opt-in tour and rewards, save compatibility and six more tests |
 | 3.0 | Four arcade games, Daily Mix, local Versus, world bosses, Survival choices, shared duel hints and a three-lock sprint |
 | 3.1 | Phone controls, safe areas and zoom lock, 11 illustrated worlds and 24 arcade trials |
+| 3.1.1 | Android camera clearance, compact layouts, keypad editing, timer and campaign fixes |
 
 Full detail is in `CHANGELOG.md`.
 
@@ -203,9 +206,9 @@ Full detail is in `CHANGELOG.md`.
 
 Owner review
 
-- Review the 3.1.0 pull request and merge it to main to start the release workflow.
+- Review the 3.1.1 pull request and merge it to main to start the release workflow.
   Android needs a fresh APK because the web files are bundled.
-- The existing Gradle build runs all 33 checks. No Firestore rules or Worker
+- The existing Gradle build runs all 38 checks. No Firestore rules or Worker
   deployment is needed. See the project report for the previous checks on issues #39–42.
 
 Ideas, in the order we suggest

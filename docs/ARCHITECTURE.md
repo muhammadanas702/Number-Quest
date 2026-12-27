@@ -195,7 +195,11 @@ builds a debug APK.
 
 ## Mobile campaign
 
-The Android wrapper reports cutout and bottom gesture insets in CSS pixels.
+The Android wrapper passes the top cutout bounds and safe edges to
+`web/insets.js` in CSS pixels. On Android 11 and later the edges include
+visible system bars. Hidden bars reserve no extra swipe area. The Home, Map and
+guessing headers can split around a narrow cutout or shift past a corner
+camera. Rotation, wide notches and visible status bars use the safe edges.
 `web/mobile.css` uses the remaining height to size the game and navigation.
 `web/mobile.js` moves the existing controls between the page and sheets at
 the compact breakpoint. `web/worlds.js` draws one island at a time.

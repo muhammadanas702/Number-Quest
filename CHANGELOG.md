@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.1 — Android screen edges and controls (27 Dec 2026)
+
+- Home, Map and the guessing screen use the space beside phone cameras when there is room. Hidden Android navigation bars no longer leave a blank strip below the controls.
+- Short screens keep the keypad, map and arcade controls clear of the navigation bar. World paths have more space between levels.
+- Delete removes one digit. Clear resets the entry. Rejected guesses free the keypad without spending a turn. Key taps respect vibration preferences.
+- Timed Rush stops on Home and resumes with the remaining time. Bomb hides the coach during the AI turn.
+- Reset and Restore clear stale campaign resumes. Background sync preserves the selected island and prevents duplicate world chest rewards.
+- Android versionCode 53. Added browser checks for 20 display configurations and expanded the automated suite to 38 tests.
+
 ## 3.1.0 — Island campaign (27 Dec 2026)
 
 - Phone home has five navigation buttons, three mode tabs and a Daily menu.

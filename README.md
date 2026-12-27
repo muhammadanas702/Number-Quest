@@ -4,7 +4,7 @@ An advanced number-guessing game with 15 individual games plus Daily Mix and Ver
 across 11 worlds, online rooms for up to 6 friends, daily quests, a weekly
 leaderboard, a coin shop and an in-app Guide.
 
-**Version: 3.1.0**
+**Version: 3.1.1**
 
 **Complete project report (purpose, how it works, architecture, deployment,
 work done, what is left): [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md)**
@@ -109,7 +109,7 @@ gradle assembleDebug
 `android/app/build.gradle` and merge to `main`. With the signing secrets set,
 the release is published and installed apps offer the update.
 
-Package ID: `ai.muse.numberquest.twa` — Version **3.1.0** (versionCode 52)
+Package ID: `ai.muse.numberquest.twa` — Version **3.1.1** (versionCode 53)
 
 ## Security — read this
 
@@ -133,7 +133,12 @@ the code already on GitHub. See `WORKFLOW.md` for the full rule.
 node tests/run-tests.js
 ```
 
-The 33 automated checks cover game rules, achievements, save compatibility,
+The 38 automated checks cover game rules, achievements, save compatibility,
 the offline art bundle, simulations for Bomb and the leaderboard, version
 consistency and UI safeguards. See [the project report](docs/PROJECT_REPORT.md)
 for details.
+
+For the separate browser checks, serve the repository root over HTTP and
+open `/tests/phone-layout.html`. Each size uses its own temporary in-memory
+save. Add `?cases=punch,small,corner&view=puzzles` for a visual comparison.
+The test page stays outside the APK.
