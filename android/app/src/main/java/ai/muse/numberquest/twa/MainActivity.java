@@ -6,6 +6,8 @@ import android.content.ContentValues;
 import android.content.Intent;
 import android.provider.DocumentsContract;
 import android.net.Uri;
+import android.graphics.Rect;
+import android.view.WindowInsets;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
@@ -42,6 +44,9 @@ public class MainActivity extends Activity {
     private int bottomInset;
     private int leftInset;
     private int rightInset;
+    private int cameraStart;
+    private int cameraEnd;
+    private int visibleTop;
     private ValueCallback<Uri[]> fileChooserCallback;
     private static final int FILE_CHOOSER_REQUEST = 1001;
 
@@ -63,19 +68,8 @@ public class MainActivity extends Activity {
         setContentView(webView);
         webView.setBackgroundColor(0xFF111854);
         webView.setOnApplyWindowInsetsListener((v, insets) -> {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                DisplayCutout cut = insets.getDisplayCutout();
-                float density = getResources().getDisplayMetrics().density;
-                topInset = cut == null ? 0 : (int) Math.ceil(cut.getSafeInsetTop() / density);
-                leftInset = cut == null ? 0 : (int) Math.ceil(cut.getSafeInsetLeft() / density);
-                rightInset = cut == null ? 0 : (int) Math.ceil(cut.getSafeInsetRight() / density);
-                int bottom = cut == null ? 0 : cut.getSafeInsetBottom();
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    bottom = Math.max(bottom, insets.getMandatorySystemGestureInsets().bottom);
-                }
-                bottomInset = (int) Math.ceil(bottom / density);
-                applyInsets();
-            }
+            readInsets(insets);
+            applyInsets();
             return v.onApplyWindowInsets(insets);
         });
 
@@ -226,15 +220,51 @@ public class MainActivity extends Activity {
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) hideSystemBars();
+        if (hasFocus) {
+            hideSystemBars();
+            if (webView != null) webView.requestApplyInsets();
+        }
     }
 
-    /** Tells the page how much room the notch needs. */
+    // All values cross the bridge in CSS pixels. The mandatory swipe region
+    // can equal a full three-button bar even while immersive mode hides it.
+    private void readInsets(WindowInsets insets) {
+        float density = getResources().getDisplayMetrics().density;
+        int top = 0, bottom = 0, left = 0, right = 0;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars());
+            top = bars.top;
+            bottom = bars.bottom;
+            left = bars.left;
+            right = bars.right;
+        }
+        visibleTop = (int) Math.ceil(top / density);
+        cameraStart = cameraEnd = 0;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            DisplayCutout cut = insets.getDisplayCutout();
+            if (cut != null) {
+                top = Math.max(top, cut.getSafeInsetTop());
+                bottom = Math.max(bottom, cut.getSafeInsetBottom());
+                left = Math.max(left, cut.getSafeInsetLeft());
+                right = Math.max(right, cut.getSafeInsetRight());
+                for (Rect bounds : cut.getBoundingRects()) {
+                    if (bounds.isEmpty() || bounds.top >= cut.getSafeInsetTop()) continue;
+                    int start = (int) Math.floor(bounds.left / density);
+                    cameraStart = cameraEnd == 0 ? start : Math.min(start, cameraStart);
+                    cameraEnd = Math.max(cameraEnd, (int) Math.ceil(bounds.right / density));
+                }
+            }
+        }
+        topInset = (int) Math.ceil(top / density);
+        bottomInset = (int) Math.ceil(bottom / density);
+        leftInset = (int) Math.ceil(left / density);
+        rightInset = (int) Math.ceil(right / density);
+    }
+
     private void applyInsets() {
-        webView.evaluateJavascript("document.documentElement.style.setProperty('--sat','" + topInset
-                + "px');document.documentElement.style.setProperty('--sab','" + bottomInset
-                + "px');document.documentElement.style.setProperty('--sal','" + leftInset
-                + "px');document.documentElement.style.setProperty('--sar','" + rightInset + "px')", null);
+        webView.evaluateJavascript("window.nqInsets && window.nqInsets(" + topInset + ","
+                + bottomInset + "," + leftInset + "," + rightInset + "," + cameraStart
+                + "," + cameraEnd + "," + visibleTop + ")", null);
     }
 
     @Override
@@ -255,8 +285,14 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    /** Receives a data: URL from the page and writes it into Downloads. */
+    /** Local page actions. Haptic feedback respects the device preference. */
     public class SaveBridge {
+        @JavascriptInterface
+        public void keyTap() {
+            runOnUiThread(() -> webView.performHapticFeedback(
+                    android.view.HapticFeedbackConstants.KEYBOARD_TAP));
+        }
+
         @JavascriptInterface
         public void saveFile(String dataUrl, String fileName) {
             runOnUiThread(() -> {

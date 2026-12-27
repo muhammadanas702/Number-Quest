@@ -930,6 +930,7 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
 <link rel="stylesheet" href="sky.css">
 <link rel="stylesheet" href="arcade.css">
 <link rel="stylesheet" href="mobile.css">
+<script src="insets.js"></script>
 <script src="arcade-rules.js"></script>
 <link rel="preload" as="image" href="assets/sky/title.webp">
 </head>
@@ -1176,7 +1177,7 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
     </div>
     <div class="g-input">
       <div class="coach" id="coachBox"><svg class="icn" style="color:var(--teal)" aria-hidden="true"><use href="#i-bulb"/></svg><p id="coachText"></p><button id="coachUseBtn">Use</button></div>
-      <div class="display" id="displayBox"><button id="toolsBtn" aria-label="Hints and power-ups"><svg class="icn"><use href="#i-bulb"/></svg><span>Hints</span></button><span id="readout" aria-hidden="true"></span><span class="display-ph" id="displayPh">Enter a number</span><span class="display-value" id="displayValue" style="display:none"></span><button class="display-clear" id="clearBtn" aria-label="Clear"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-delete"/></svg></button></div>
+      <div class="display" id="displayBox"><button id="toolsBtn" aria-label="Hints and power-ups"><svg class="icn"><use href="#i-bulb"/></svg><span>Hints</span></button><span id="readout" aria-hidden="true"></span><span class="display-ph" id="displayPh">Enter a number</span><span class="display-value" id="displayValue" style="display:none"></span><button class="display-clear" id="clearBtn" aria-label="Delete last digit"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-delete"/></svg></button></div>
       <div class="reverse-controls" id="reverseControls">
         <button class="rc-high" id="rcHigher">↑ Higher</button>
         <button class="rc-yes" id="rcCorrect">✓ Correct</button>
@@ -1262,7 +1263,7 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
     <div class="sec-head"><h2>Preferences</h2></div>
     <div class="set-card set-prefs">
       <div class="set-row" data-sw="swSound"><span class="tile-ic" style="--t:#2a9df4"><svg class="icn" aria-hidden="true"><use href="#i-volume"/></svg></span><div><b>Sound</b><p>Tap sounds and win jingles</p></div><button class="switch on" id="swSound" aria-label="Toggle sound"></button></div>
-      <div class="set-row" data-sw="swVibrate"><span class="tile-ic" style="--t:#7432d9"><svg class="icn" aria-hidden="true"><use href="#i-phone"/></svg></span><div><b>Vibration</b><p>Buzz on wrong guesses and wins</p></div><button class="switch on" id="swVibrate" aria-label="Toggle vibration"></button></div>
+      <div class="set-row" data-sw="swVibrate"><span class="tile-ic" style="--t:#7432d9"><svg class="icn" aria-hidden="true"><use href="#i-phone"/></svg></span><div><b>Vibration</b><p>Tap feedback, wrong guesses and wins</p></div><button class="switch on" id="swVibrate" aria-label="Toggle vibration"></button></div>
       <div class="set-row" data-sw="swAnim"><span class="tile-ic" style="--t:#f59e0b"><svg class="icn" aria-hidden="true"><use href="#i-sparkle"/></svg></span><div><b>Animations &amp; Confetti</b><p>Stars, bursts and celebrations</p></div><button class="switch on" id="swAnim" aria-label="Toggle animations"></button></div>
       <div class="set-row" data-sw="swCoach"><span class="tile-ic" style="--t:#16a34a"><svg class="icn" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Smart Coach</b><p>Hints about your next best guess</p></div><button class="switch on" id="swCoach" aria-label="Toggle coach"></button></div>
     </div>
@@ -1286,7 +1287,7 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
     <div class="sec-head"><h2>Danger zone</h2></div>
     <button class="list-btn restore-btn" id="restoreAllBtn" hidden><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> <b id="restoreAllTxt">Undo reset</b></span><span>›</span></button>
     <button class="list-btn danger-btn" id="resetAllBtn"><span class="lbl"><span class="tile-ic" style="--t:#dc2626"><svg class="icn" aria-hidden="true"><use href="#i-trash"/></svg></span><span><b>Reset All Progress</b><small>Needs a second tap. You can undo it.</small></span></span><span>›</span></button>
-    <p class="footer-note" id="footNote">Number Quest v3.1.0</p>
+    <p class="footer-note" id="footNote">Number Quest v3.1.1</p>
   </section>
 </div>
 
@@ -1549,6 +1550,8 @@ function showScreen(name){
   document.body.classList.toggle("playing",name==="game"||name==="sky"||name==="arcade");
   document.body.dataset.screen=name;
   if(cur&&cur.id==="screen-arcade")arcade.leave();
+  if(cur&&cur.id==="screen-game")stopTimer();
+  if(name==="game"&&G.mode==="timed"&&!G.over)startTimer();
   if(name==="stats")arcade.cabinet();
   if(name==="sky")skyRun.open();
   else if(cur&&cur.id==="screen-sky")skyRun.leave();
@@ -1560,14 +1563,28 @@ function xpNeeded(){return player.level*100;}
 function addXP(n){player.xp+=n;while(player.xp>=xpNeeded()){player.xp-=xpNeeded();player.level++;toast("Level Up! "+rankFor(player.level).name+" — Level "+player.level);beep(880,.15);setTimeout(function(){beep(1180,.2)},140);}updateHUD();}
 var hudCache={};
 function hudSet(id,val){if(hudCache[id]!==val){hudCache[id]=val;$(id).textContent=val;}}
+function walletText(n){
+  if(n<10000)return String(n);
+  var unit=n>=1000000000?1000000000:n>=1000000?1000000:1000;
+  return (Math.floor(n*10/unit)/10)+(unit===1000?"K":unit===1000000?"M":"B");
+}
 function updateHUD(){ if(typeof applyEquip==="function")applyEquip();
   if(hudCache.coins!==undefined&&player.coins>hudCache.coins&&settings.anim){var pill=$("coinVal").parentElement;pill.classList.remove("pop");void pill.offsetWidth;pill.classList.add("pop");}
   hudCache.coins=player.coins;
-  hudSet("coinVal",player.coins); hudSet("gameCoins",player.coins); hudSet("streakVal",player.streak);
+  var amount=walletText(player.coins);
+  hudSet("coinVal",amount);hudSet("gameCoins",amount);
+  $("coinsBtn").setAttribute("aria-label","Coin shop, "+player.coins+" coins");
+  $("gameCoins").title=player.coins+" coins"; hudSet("streakVal",player.streak);
   var need=xpNeeded(); setBar($("xpFill"),player.xp/need); hudSet("xpText",player.xp+"/"+need);
   hudSet("rankBadge",(acct&&acct.username?acct.username:"Guest")+" · "+rankFor(player.level).name);
   hudSet("avaLvl",player.level); updateComboBadge(); persist(); }
 function updateComboBadge(){ var m=comboMult(); var b=$("comboBadge"); if(m>1&&!G.over){ b.textContent="COMBO ×"+m+" — "+player.streak+" win streak bonus"; b.classList.add("show"); } else b.classList.remove("show"); }
+function endCampaignSession(){
+  if(G.mode!=="campaign")return;
+  clearTimeout(G.pending);
+  G.over=true;G.paused=false;G.mode="classic";G.lastMode=null;
+  G.guesses=[];G.input="";campaign.level=null;
+}
 function renderHome(){ if(window.arcadeReady)arcade.home(); renderQuests(); var n=campaign.unlocked, done=Object.keys(campaign.stars).length;
   var resume=G.lastMode&&!G.over&&(G.guesses.length||G.input||Object.keys(G.used||{}).length||G.triesLeft>cfg().tries||G.revPhase==="guess"||G.survRound>1&&G.survActive||G.mode==="timed"&&(G.timeLeft<60||G.rushStep>1));
   $("playBig").classList.toggle("resume",!!resume);
@@ -1653,7 +1670,11 @@ function optimalSteps(){var d=cfg();if(G.mode==="code")return 6;return need(d.ma
 function coachSuggestion(){ if(G.mode==="bomb")return G.low+bombTab().K[bombN()]-1; return Math.floor((G.low+G.high)/2); }
 function updateCoach(){
   var box=$("coachBox");
-  if(!settings.coach||G.over||G.mode==="duel"||G.mode==="survival"||G.mode==="timed"||G.mode==="code"||G.mode==="reverse"||G.mode==="zen"||G.mode==="hotcold"||G.mode==="detective"){box.classList.remove("show");return;}
+  if(G.mode==="bomb"){
+    $("toolsBtn").hidden=!settings.coach||G.paused||G.over;
+    $("toolsBtn").disabled=G.over||G.paused;
+  }
+  if(!settings.coach||G.over||(G.mode==="bomb"&&G.paused)||G.mode==="duel"||G.mode==="survival"||G.mode==="timed"||G.mode==="code"||G.mode==="reverse"||G.mode==="zen"||G.mode==="hotcold"||G.mode==="detective"){box.classList.remove("show");return;}
   if(G.mode==="bomb"){var bn=bombN();$("coachText").textContent="Coach: pick "+coachSuggestion()+". Best odds ("+Math.round(bombTab().W[bn]*100)+"% to win from here).";box.classList.add("show");return;}
   var s=coachSuggestion(); var left=G.high-G.low+1;
   $("coachText").textContent=left===1?"Only "+s+" is left. You’ve got this!":"Try "+s+" to split the "+left+" remaining numbers.";
@@ -1662,6 +1683,7 @@ function updateCoach(){
 function newGame(rush){
   var relay=rush===true && G.mode==="timed";
   if(G.mode==="campaign"&&!campaign.level)G.mode="classic";
+  document.querySelector("#screen-game .g-info").scrollTop=0;
   clearTimeout(G.pending); $("resultOverlay").classList.remove("show");
   if(!G.over&&(G.guesses.length||(G.lastMode==="timed"&&G.rushStep>1))&&G.lastMode!=="reverse"&&G.lastMode!=="zen"){player.played++;player.streak=0;updateHUD();}
   if(!relay){G.rushStep=1;G.rushMoves=0;}
@@ -1716,7 +1738,7 @@ function newGame(rush){
 }
 function updateSurvivalBar(){ $("survRound").textContent="Round "+G.survRound; $("survLives").textContent="♥".repeat(G.survLives)+" Lives: "+G.survLives; $("survScore").textContent="Score "+G.survScore; }
 function renderHearts(){
-  $("heartsLabel").setAttribute("aria-label",G.mode==="reverse"?"The AI is guessing":G.triesTotal>=999?"Unlimited tries":G.triesLeft+" tries left");
+  $("heartsLabel").setAttribute("aria-label",G.mode==="reverse"?"The AI is guessing":G.triesTotal>=999?"Unlimited tries":G.triesLeft+(G.triesLeft===1?" try left":" tries left"));
    if(G.mode==="reverse"){ $("heartsLabel").textContent="AI hunts you"; return; } if(G.triesTotal>=999){$("heartsLabel").textContent="∞ tries";return;} var s=""; for(var i=0;i<Math.min(G.triesTotal,10);i++) s+='<svg class="'+(i<G.triesLeft?"heart-on":"heart-off")+'" aria-hidden="true"><use href="#i-heart"/></svg>'; $("heartsLabel").innerHTML=s+(G.triesTotal>10?" ×"+G.triesLeft:""); }
 function updateRange(){
   var d=cfg(), picker=$("rangePick");
@@ -1724,6 +1746,7 @@ function updateRange(){
   picker.disabled=["hotcold","code","detective","reverse"].includes(G.mode);
   $("rangeCaption").textContent=picker.disabled?"Possible range":"Tap the range to aim";
   if(!picker.disabled){
+    $("rangeLabel").textContent=G.low===G.high?"Only "+G.low:G.low+" to "+G.high;
     picker.min=d.min; picker.max=d.max;
     picker.value=Math.floor((G.low+G.high)/2);
   }
@@ -1735,6 +1758,8 @@ function updateDisplay(){var has=G.input.length>0;
   $("readout").innerHTML=slots;
   $("screen-game").dataset.mode=G.mode;
   $("toolsBtn").hidden=$("powersRow").style.display==="none"&&!(settings.coach&&G.mode==="bomb");
+  $("toolsBtn").disabled=G.over||G.paused;
+  $("displayBox").setAttribute("role","group");
   $("displayBox").setAttribute("aria-label",has?"Your guess "+G.input:"Enter a number");
   $("displayValue").style.display=has?"block":"none";$("displayPh").style.display=has?"none":"block";$("displayValue").textContent=G.input;$("displayBox").classList.toggle("has",has);$("guessBtn").disabled=!has||G.over||(G.mode==="reverse"&&G.revPhase!=="set");}
 $("rangePick").addEventListener("input",function(){
@@ -1747,7 +1772,7 @@ function setInput(v){
   $("rangeFill").parentElement.classList.toggle("aiming",valid);
   if(valid)$("rangeFill").parentElement.style.setProperty("--aim",(100*(value-d.min+.5)/(d.max-d.min+1))+"%");
   G.input=v;updateDisplay();}
-function addKey(k){if(G.over||G.paused)return;var d=cfg();if(k==="clear"){setInput("");return;}if(k==="back"){setInput(G.input.slice(0,-1));return;}if(G.input.length>=String(d.max).length)return;if(G.input==="0")G.input="";setInput(G.input+k);beep(520,.05);
+function addKey(k){if(G.over||G.paused||(G.mode==="reverse"&&G.revPhase!=="set"))return;var d=cfg();if(k==="clear"){setInput("");return;}if(k==="back"){setInput(G.input.slice(0,-1));return;}if(G.input.length>=String(d.max).length){beep(190,.045);return;}if(G.input==="0")G.input="";setInput(G.input+k);beep(520,.05);
   if(settings.anim){var dv=$("displayValue");dv.classList.remove("digit-pop");void dv.offsetWidth;dv.classList.add("digit-pop");}}
 function proxOf(g){var d=cfg();var dist=Math.abs(g-G.secret);var range=d.max-d.min;return {dist:dist,pct:Math.max(.04,Math.min(1,1-dist/range))};}
 function tempText(dist,range){var r=dist/range;if(r<.03)return "Burning hot — almost there";if(r<.08)return "Very hot — super close";if(r<.16)return "Warm — getting closer";if(r<.32)return "Cool — still a way to go";return "Ice cold — far away";}
@@ -1827,7 +1852,8 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
     if(arrow)flip(arrow===tabs.firstElementChild?-1:1);
   });
   var deck=tabs.parentElement;
-  deck.addEventListener("touchstart",function(e){finger=e.touches[0];},{passive:true});
+  deck.addEventListener("touchstart",function(e){finger=e.touches.length===1?e.touches[0]:null;},{passive:true});
+  deck.addEventListener("touchcancel",function(){finger=null;},{passive:true});
   deck.addEventListener("touchend",function(e){
     var end=e.changedTouches[0];
     if(finger && Math.abs(end.clientX-finger.clientX)>55 && Math.abs(end.clientY-finger.clientY)<35)
@@ -1962,7 +1988,7 @@ function bombAfter(val){
   var below=val<G.secret;
   if(G.high-G.low+1===1){$("fbMain").textContent="Safe! Only the bomb is left";$("fbMain").className="fb-main win";$("fbSub").textContent="The AI has to pick it.";winGame();return;}
   $("fbMain").textContent="Safe! The bomb is "+(below?"higher":"lower");$("fbMain").className="fb-main cold";
-  $("fbSub").textContent="The AI is choosing…";$("aiLog").textContent="";G.paused=true;beep(520,.1);later(bombAI,900);
+  $("fbSub").textContent="The AI is choosing…";$("aiLog").textContent="";G.paused=true;updateCoach();beep(520,.1);later(bombAI,900);
 }
 function bombAI(){
   if(G.over||G.mode!=="bomb")return;
@@ -1984,7 +2010,7 @@ function aiTurn(){if(G.mode!=="duel"||G.over)return;var spread=({easy:.42,medium
 /* Reverse mode */
 function reverseLock(){
   var d=cfg(); var val=parseInt(G.input,10); if(isNaN(val))return;
-  if(val<d.min||val>d.max){$("fbMain").textContent="Out of range!";$("fbSub").textContent="Pick between "+d.min+" and "+d.max+".";beep(180,.15,"sawtooth");return;}
+  if(val<d.min||val>d.max){setInput("");$("fbMain").textContent="Out of range!";$("fbSub").textContent="Pick between "+d.min+" and "+d.max+".";beep(180,.15,"sawtooth");return;}
   G.revSecret=val; G.revPhase="guess"; G.low=d.min; G.high=d.max; setInput("");
   $("guessBtn").textContent="Guess →"; $("powersRow").style.display="none";
   $("fbMain").textContent="Locked in! AI is hunting…"; $("fbSub").textContent="Answer Higher / Lower honestly. The longer you stump it, the more you score.";
@@ -2050,13 +2076,14 @@ function loseReverse(contradiction){
   showResult(400);
 }
 function doGuess(){
+  document.querySelector("#screen-game .g-info").scrollTop=0;
   if(G.mode==="reverse"){if(!G.over&&!G.paused&&G.revPhase==="set")reverseLock(); return;}
   if(G.over||G.paused)return; var d=cfg(); var val=parseInt(G.input,10); if(isNaN(val))return;
-  if(val<d.min||val>d.max){$("fbMain").textContent="Out of range!";$("fbMain").className="fb-main warm";$("fbSub").textContent="Pick between "+d.min+" and "+d.max+".";shakeOrb();beep(180,.15,"sawtooth");buzz(80);return;}
-  if(G.mode==="bomb"&&(val<G.low||val>G.high)){$("fbMain").textContent="Not safe to pick";$("fbMain").className="fb-main warm";$("fbSub").textContent="The bomb is somewhere in "+G.low+" to "+G.high+". Pick inside it.";shakeOrb();beep(180,.15,"sawtooth");buzz(80);return;}
-  if(G.guesses.indexOf(val)!==-1){$("fbMain").textContent="Already tried "+val;$("fbSub").textContent="Save your tries — pick a new number.";beep(220,.1);return;}
-  if(G.mode==="detective"&&G.clues){for(var ci=0;ci<G.clues.length;ci++){if(!G.clues[ci].f(val)){$("fbMain").textContent="That breaks clue "+(ci+1);$("fbMain").className="fb-main warm";$("fbSub").textContent=G.clues[ci].t+". Pick a number that fits every clue.";shakeOrb();beep(220,.1);return;}}}
-  if(G.mode==="code"&&!cbValid(val)){$("fbMain").textContent="Use 4 different digits";$("fbMain").className="fb-main warm";$("fbSub").textContent="No digit can repeat. For example 4271 is fine, 4221 is not.";shakeOrb();beep(220,.1);return;}
+  if(val<d.min||val>d.max){setInput("");$("fbMain").textContent="Out of range!";$("fbMain").className="fb-main warm";$("fbSub").textContent="Pick between "+d.min+" and "+d.max+".";shakeOrb();beep(180,.15,"sawtooth");buzz(80);return;}
+  if(G.mode==="bomb"&&(val<G.low||val>G.high)){setInput("");$("fbMain").textContent="Not safe to pick";$("fbMain").className="fb-main warm";$("fbSub").textContent="The bomb is somewhere in "+G.low+" to "+G.high+". Pick inside it.";shakeOrb();beep(180,.15,"sawtooth");buzz(80);return;}
+  if(G.guesses.indexOf(val)!==-1){setInput("");$("fbMain").textContent="Already tried "+val;$("fbSub").textContent="Save your tries — pick a new number.";beep(220,.1);return;}
+  if(G.mode==="detective"&&G.clues){for(var ci=0;ci<G.clues.length;ci++){if(!G.clues[ci].f(val)){setInput("");$("fbMain").textContent="That breaks clue "+(ci+1);$("fbMain").className="fb-main warm";$("fbSub").textContent=G.clues[ci].t+". Pick a number that fits every clue.";shakeOrb();beep(220,.1);return;}}}
+  if(G.mode==="code"&&!cbValid(val)){setInput("");$("fbMain").textContent="Use 4 different digits";$("fbMain").className="fb-main warm";$("fbSub").textContent="No digit can repeat. For example 4271 is fine, 4221 is not.";shakeOrb();beep(220,.1);return;}
   if(!$("rangePick").disabled&&(val<G.low||val>G.high)){
     powerMsg("That’s ruled out","Try a number from "+G.low+" to "+G.high+".");setInput("");return;
   }
@@ -2073,7 +2100,7 @@ function doGuess(){
   var high=val>G.secret; $("orb").dataset.state=high?"lower":"higher";
   $("orbText").textContent=high?"↓":"↑";
   $("fbMain").textContent=high?"Go lower than "+val:"Go higher than "+val; $("fbMain").className="fb-main "+(p.pct>.82?"hot":p.pct>.55?"warm":"cold");
-  $("fbSub").textContent=tempText(p.dist,d.max-d.min)+" • "+(G.triesTotal>=999?"∞ tries":G.triesLeft+" tries left")+" • Range now "+G.low+" – "+G.high+".";
+  $("fbSub").textContent=G.low===G.high?"Only "+G.low+" is left!":tempText(p.dist,d.max-d.min);
   shakeOrb(); beep(high?300:380,.12); buzz(40);
   }
   if(G.mode==="duel"){
@@ -2214,7 +2241,7 @@ $("powParity").addEventListener("click",function(){if(G.over||G.mode==="reverse"
 $("powNarrow").addEventListener("click",function(){if(G.over||G.mode==="reverse")return;if(G.used.narrow){toast("Narrow already used this round");return;}if(!spend(30))return;G.used.narrow=true;$("powNarrow").disabled=true;var d=cfg(),size=Math.ceil((G.high-G.low+1)/3),lo=G.low+Math.min(2,Math.floor((G.secret-G.low)/size))*size;G.low=lo;G.high=Math.min(G.high,lo+size-1);updateRange();updateCoach();powerMsg("Range Narrowed","The number is between "+G.low+" and "+G.high+".");});
 $("powTry").addEventListener("click",function(){if(G.over||G.mode==="reverse")return;if(G.triesTotal>=999){toast("Unlimited tries already");return;}if(!spend(40))return;G.triesLeft++;G.triesTotal++;renderHearts();powerMsg("Extra Try Added","You now have "+G.triesLeft+" tries left.");});
 $("powReveal").addEventListener("click",function(){if(G.over||G.mode==="reverse")return;if(G.used.reveal){toast("Reveal already used this round");return;}if(!spend(60))return;G.used.reveal=true;$("powReveal").disabled=true;var s=G.secret;var clues=[];if(s>=10)clues.push("it has "+String(s).length+" digits");var divs=[3,5,7].filter(function(n){return s%n===0});clues.push(divs.length?("divisible by "+divs.join(" & ")):"NOT divisible by 3, 5 or 7");powerMsg("Reveal Hint","Secret intel: "+clues.join(" • ")+".");});
-$("coachUseBtn").addEventListener("click",function(){ if(G.over)return; setInput(String(coachSuggestion())); beep(700,.07); });
+$("coachUseBtn").addEventListener("click",function(){ if(G.over||G.paused)return; setInput(String(coachSuggestion())); beep(700,.07); });
 $("rcHigher").addEventListener("click",function(){reverseAnswer("higher");});
 $("rcLower").addEventListener("click",function(){reverseAnswer("lower");});
 $("rcCorrect").addEventListener("click",function(){reverseAnswer("correct");});
@@ -2231,8 +2258,8 @@ document.querySelectorAll("#diffChips .chip-sel").forEach(function(b){b.addEvent
 document.querySelectorAll("[data-goto]").forEach(function(el){el.addEventListener("click",function(){var target=el.getAttribute("data-goto");var m=el.getAttribute("data-mode");showScreen(target);if(target==="game"&&m){setMode(m);}});});
 document.querySelectorAll(".nav-btn[data-nav]").forEach(function(b){b.addEventListener("click",function(){var n=b.getAttribute("data-nav");showScreen(n);beep(540,.05);});});
 $("dailyBtn").addEventListener("click",function(){if(meta.dailyDate===today()){toast("Daily Challenge already played today");return;}G.mode="classic";G.daily=true;campaign.level=null;G.survActive=false;showScreen("game");newGame();toast("Daily Challenge — good luck!");});
-$("padGrid").addEventListener("click",function(e){var b=e.target.closest("[data-key]");if(!b)return;if(!G.over&&!G.paused){addKey(b.getAttribute("data-key"));buzz(9);}});
-$("clearBtn").addEventListener("click",function(){setInput("");});
+$("padGrid").addEventListener("click",function(e){var b=e.target.closest("[data-key]");if(!b)return;if(!G.over&&!G.paused){addKey(b.getAttribute("data-key"));if(settings.vibrate&&window.AndroidSave&&AndroidSave.keyTap)AndroidSave.keyTap();else buzz(9);}});
+$("clearBtn").addEventListener("click",function(){addKey("back");});
 $("guessBtn").addEventListener("click",doGuess);
 $("restartBtn").addEventListener("click",function(){$("pauseOverlay").classList.remove("show");G.survActive=false;newGame();toast("New round started");});
 $("giveUpBtn").addEventListener("click",function(){$("pauseOverlay").classList.remove("show");G.paused=false;if(G.over)return;if(G.mode==="reverse"){var locked=G.revPhase==="guess";G.over=true;toast(locked?"Round ended — your secret was "+G.revSecret:"Round ended");newGame();}else if(G.mode==="survival"){G.survLives=1;survivalLoseRound();}else loseGame("You gave up");});
@@ -2275,13 +2302,16 @@ $("resetCampaignBtn").addEventListener("click",function(){
   clearTimeout(resetArm);resetArm=null;t.lastChild.textContent=" Reset campaign";b.classList.remove("armed");
   var any=campaign.unlocked>1;for(var k in campaign.stars)if(campaign.stars[k])any=true;
   if(any){try{localStorage.setItem(CAMP_UNDO,JSON.stringify({unlocked:campaign.unlocked,stars:campaign.stars,t:Date.now()}));}catch(e){}}
-  campaign={unlocked:1,stars:{},level:null};renderLevels(true);renderHome();persist();if(acct){forceNext=true;cloudSync();}
+  endCampaignSession();
+  campaign={unlocked:1,stars:{},level:null};renderLevels(true);renderHome();$("islandsOverlay").classList.remove("show");persist();if(acct){forceNext=true;cloudSync();}
   toast(any?"Campaign reset. Tap Restore to undo":"Campaign reset");
 });
 $("restoreCampaignBtn").addEventListener("click",function(){
   var u=undoRead();if(!u)return;
   var st={};for(var i=1;i<=ArcadeRules.limit;i++){var a=u.stars[i]||0,c=campaign.stars[i]||0;if(Math.max(a,c))st[i]=Math.max(a,c);}
+  endCampaignSession();
   campaign={unlocked:Math.max(u.unlocked,campaign.unlocked),stars:st,level:null};
+  $("islandsOverlay").classList.remove("show");
   try{localStorage.removeItem(CAMP_UNDO);}catch(e){}
   renderLevels(true);renderHome();persist();if(acct){forceNext=true;cloudSync();}
   toast("Progress restored: Level "+campaign.unlocked);beep(660,.12,"triangle");
@@ -2451,14 +2481,20 @@ function mergeSaves(l,c,b){
   m.dailyDate=(lm.dailyDate===t||cm.dailyDate===t)?t:(cm.dailyDate||lm.dailyDate);
   if(lm.rewardDate===cm.rewardDate){m.rewardDate=lm.rewardDate;m.rewardDay=Math.max(lm.rewardDay,cm.rewardDay);}
   else{var pick=lm.rewardDate===t?lm:cm;m.rewardDate=pick.rewardDate;m.rewardDay=pick.rewardDay;}
-  ArcadeRules.worlds.forEach(function(world){var w=world.n;if(lm.chests[w]||cm.chests[w])m.chests[w]=true;});
+  ArcadeRules.worlds.forEach(function(world){var w=world.n;if(lm.chests[w]||cm.chests[w])m.chests[w]=true;
+    if(lm.chests[w]&&cm.chests[w]&&!b.meta.chests[w])p.coins=Math.max(0,p.coins-world.coins);});
   m.epoch=Math.max(lm.epoch,cm.epoch); m.tutorial=!!(lm.tutorial||cm.tutorial);
   return {app:"number-quest",version:2,player:p,campaign:{unlocked:Math.max(l.campaign.unlocked,c.campaign.unlocked),stars:stars},scores:sc,meta:m};
 }
 function baseKey(){return "nqBase_"+acct.uid;}
 function loadBase(){try{var t=localStorage.getItem(baseKey());return t?canon(JSON.parse(t)):null;}catch(e){return null;}}
 function saveBase(n){try{localStorage.setItem(baseKey(),JSON.stringify(n));}catch(e){}}
-function refreshAll(){updateHUD();renderHome();renderLevels(true);renderAcct();}
+function refreshAll(){
+  updateHUD();renderHome();
+  // A background sync must leave an open map on the island being browsed.
+  renderLevels(!$("screen-levels").classList.contains("active"));
+  renderAcct();
+}
 function setStatus(s){acctStatus=s;var e=$("syncStat");if(e)e.textContent=s;}
 function sessionLost(e){if(/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|CREDENTIAL_TOO_OLD/.test(String(e&&e.message))){acct=null;storeAcct();renderAcct();updateHUD();toast("Session expired. Please sign in again.");return true;}return false;}
 /* Read, merge, write with a precondition; if another device wrote in between, start again. */
@@ -2937,6 +2973,10 @@ function chStats(ru){
   return ru?("Aap Level "+player.level+" ("+rk+") par ho. "+p+" game khele, "+w+" jeete ("+pc+"%). Best streak "+player.bestStreak+", jeet mein average "+avg+" guesses, "+player.coins+" coins."+(p>=5&&pc<40?" Tip: Zen mein practice karo aur hamesha beech wala number guess karo.":"")):("You are Level "+player.level+" ("+rk+"). Played "+p+", won "+w+" ("+pc+"%). Best streak "+player.bestStreak+", average "+avg+" guesses per win, "+player.coins+" coins."+(p>=5&&pc<40?" Tip: practise in Zen and always guess the middle.":""));
 }
 function chLocal(q){
+  if(/campaign|world map|islands?|map levels?|level 100/i.test(q)){
+    var entry=GKB.find(function(item){return item.k[0]==="campaign";});
+    return CH_RU.test(chNorm(q))?entry.u:entry.a;
+  }
   if(/arcade|dragon|raid|comet|dash|gem ?link|echo|daily mix|versus|game modes/i.test(q))
     return arcade.guide(q,CH_RU.test(chNorm(q)));
   if(/sky ?run/i.test(q))return CH_RU.test(chNorm(q))

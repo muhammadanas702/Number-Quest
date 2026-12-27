@@ -45,11 +45,12 @@ function renderLevels(jump){
   field.style.cssText=scenery(w);
   const points=[],nodes=[];
   const x=[25,57,79,50,21,48,78,57,25,52];
-  const y=[90,85,73,65,56,46,38,26,19,9];
+  // On the short map, steps in the middle column need at least 44px between centers.
+  const y=[89,85,75,68,58,49,39,30,20,11];
   for(let i=0;i<count;i++){
     const n=w.from+i,stars=campaign.stars[n]||0,boss=n===w.to,trial=ArcadeRules.trial(n);
     const status=n>cur?"locked":stars?"done":"here";
-    const px=boss?(count===7?70:52):x[i],py=count===10?(boss?11:y[i]):89-i*77/(count-1);
+    const px=boss?(count===7?70:52):x[i],py=count===10?y[i]:89-i*77/(count-1);
     points.push([px,py]);
     const special=boss?"World boss":trial?({dash:"Comet Dash",link:"Gem Link",echo:"Echo Flip"})[trial.mode]:"";
     const icon=boss?'<i class="sprite ac-foe ac-foe'+ArcadeRules.worldBoss(n)+'"></i>':

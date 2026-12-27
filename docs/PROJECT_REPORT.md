@@ -5,7 +5,7 @@
 > inside it, how it works end to end, what work has been done and how it was verified,
 > what is deployed, what is still left, and exactly what to do next.
 >
-> Last updated: 27 December 2026 · Current version: **3.1.0** (Android versionCode 52)
+> Last updated: 27 December 2026 · Current version: **3.1.1** (Android versionCode 53)
 > Repository: `muhammadanas702/Number-Quest` · Owner: Muhammad Anas
 > Package ID: `ai.muse.numberquest.twa`
 > Companion documents: [README](../README.md) (short intro),
@@ -42,13 +42,13 @@ Cloudflare in one codebase.
 
 | Item | Status |
 |---|---|
-| Game version | **3.1.0** (Android versionCode 52) — Arcade Odyssey |
+| Game version | **3.1.1** (Android versionCode 53) — Arcade Odyssey |
 | Web game | Open `web/index.html` with the bundled styles, scripts and assets |
 | Android app | WebView wrapper in `android/`, builds via GitHub Actions (`build-apk.yml`) |
 | AI Guide Worker | **Deployed and live**: `https://number-quest-ai.anasali2988.workers.dev/` |
 | Firestore rules | **Published and verified live** 25 Dec 2026 by unauthenticated REST probes (see §11.2); repo file remains source of truth |
-| Automated tests | `tests/run-tests.js` — **33 tests**; run in CI on every push/PR via the Gradle `runGameTests` task in the Build APK workflow (see §11.1) |
-| Release status | Owner review and merge for 3.1.0. Earlier issues #39–#42 closed 25 Dec 2026 (see §11) |
+| Automated tests | `tests/run-tests.js` — **38 tests**; run in CI on every push/PR via the Gradle `runGameTests` task in the Build APK workflow (see §11.1) |
+| Release status | Owner review and merge for 3.1.1. Earlier issues #39–#42 closed 25 Dec 2026 (see §11) |
 
 ## 3. Features and modes
 
@@ -265,7 +265,7 @@ Run everything with one command (Node.js, no dependencies):
 node tests/run-tests.js
 ```
 
-The 33 tests cover the following areas.
+The 38 tests cover the following areas.
 
 1. The inline game script parses as valid JavaScript.
 2. All 10 modes + Daily Challenge + Campaign exist.
@@ -299,6 +299,28 @@ The 33 tests cover the following areas.
 math, upgrade choices, campaign unlocks, flight gates, shields and rings,
 legal gem paths, gravity and refill, memory reversal, same-seed matches,
 daily rewards, record merging and local resources.
+
+### Android screen edges and game controls (3.1.1)
+
+The 3.1.0 wrapper reserved the full camera height and the Android swipe
+region even when system bars were hidden. The wrapper now sends the cutout
+bounds and visible bar sizes to the game. Home, Map and the guessing
+screen can place controls beside the camera. A wide or unknown notch keeps its
+full clearance. Other screens keep centered headings below the cutout.
+
+The compact layout fits the map, keys and Guess action into the remaining
+space. A single tap on Delete removes one digit. Invalid guesses release
+the keypad without costing a turn. Reset and Restore discard stale campaign
+rounds. Background sync preserves the selected island and counts a world
+chest claimed offline on both devices once.
+
+Tests 31–33 cover the campaign, trials and Android packaging. Tests 34–38
+cover camera clearance, fallback and rotation, campaign reset and keypad
+editing. The separate browser page in `tests/phone-layout.html` tests 20
+simulated layouts, including 390 × 867, 320 × 480 and 568 × 320. It checks
+overlap, cutout clearance, navigation, map nodes, input and round state with
+in-memory saves. This pass did not use a physical Android device. The
+native cutout reports and haptic response still need a device check.
 
 ### Mobile layout and campaign (3.1.0)
 

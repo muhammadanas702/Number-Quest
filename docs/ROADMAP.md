@@ -1,6 +1,6 @@
 # Number Quest — Plan and Status
 
-Updated for version 3.1.0.
+Updated for version 3.1.1.
 
 ## Done (Parts 1 to 23)
 See `CHANGELOG.md` for every release. Highlights: core game and modes, Candy Pop design,
@@ -22,6 +22,12 @@ the work on issues #39–42.
 - Sky Run with a growing board, chain scoring and a personal best.
 - Review and merge the PR to build a new Android release. The bundled web
   files have changed. Firestore rules and the Worker remain unchanged.
+
+## Android layout fixes (3.1.1)
+
+- Use available space around phone cameras and hidden system bars.
+- Keep the keypad, map and arcade controls reachable on short displays.
+- Preserve the selected island during sync and correct stale campaign resumes.
 
 ## Mobile campaign (3.1.0)
 

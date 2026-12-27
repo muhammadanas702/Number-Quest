@@ -1,0 +1,209 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Number Quest · Phone layout checks</title>
+<style>
+  body{margin:0;display:flex;gap:6px;background:#111528;color:white}
+  iframe{border:none;flex:none}
+  pre{position:fixed;inset:0;z-index:3;background:#111528;padding:15px;margin:0;overflow:auto;font:14px/1.35 monospace;white-space:pre-wrap}
+</style>
+<body>
+<script type="module">
+// Serve the checkout over HTTP and open tests/phone-layout.html. Each frame
+// gets a memory-only save store. This test is never bundled with the game.
+const cases={
+  punch:[390,867,40,0,0,0,180,210,0],
+  small:[320,568,28,0,0,0,148,172,0],
+  smallBars:[320,568,32,48,0,0,145,175,24],
+  tinyWide:[568,320,0,0,24,0,0,0,0],
+  edge:[360,780,40,0,0,0,174,212,0],
+  right:[393,852,40,0,0,0,347,380,0],
+  tall:[412,960,0,0,0,0,0,0,0],
+  slim:[360,740,32,0,0,0,164,196,0],
+  offcenter:[412,915,39,0,0,0,132,161,0],
+  corner:[360,800,41,0,0,0,12,46,0],
+  plain:[384,853,0,0,0,0,0,0,0],
+  short:[360,640,0,0,0,0,0,0,0],
+  notch:[375,812,44,22,0,0,105,270,0],
+  bars:[393,873,40,48,0,0,180,213,24],
+  large:[430,932,37,0,0,0,202,228,0],
+  wide:[800,360,0,0,40,0,0,0,0],
+  narrow:[640,360,0,0,0,32,0,0,0],
+  compact:[320,480,0,0,0,0,0,0,0],
+  tablet:[768,1024,0,0,0,0,0,0,0],
+  desktop:[1366,768,0,0,0,0,0,0,0]
+};
+const url=new URL(location.pathname.includes("/tests/")?"../web/":"./",location.href);
+const source=await (await fetch(new URL("index.html",url))).text();
+const memory=()=>{
+  const data=new Map();
+  Object.defineProperty(window,"localStorage",{value:{
+    getItem:key=>data.get(key)??null,setItem:(k,v)=>data.set(k,String(v)),removeItem:k=>data.delete(k)
+  }});
+};
+const doc=source.replace("<head>",'<head><base href="'+url.href+'"><script>('+memory+')()<\/script><style>*{animation:none!important;transition:none!important}::-webkit-scrollbar{display:none}</style>');
+const params=new URLSearchParams(location.search),preview=params.get("view");
+const list=params.get("cases")?.split(",")||Object.keys(cases);
+const messages=[];
+let checks=0;
+const report=document.createElement("pre");
+if(!preview)document.body.append(report);
+function assert(ok,error){checks++;if(!ok)messages.push(error)}
+async function run(key){
+  const [w,h,...insets]=cases[key];
+  const [top,bottom,left,right,start,end]=insets;
+  const frame=document.createElement("iframe");
+  frame.id=key;frame.width=w;frame.height=h;
+  const ready=new Promise(resolve=>frame.onload=resolve);
+  frame.srcdoc=doc;document.body.append(frame);
+  await ready;
+  const page=frame.contentWindow,d=page.document,find=q=>d.querySelector(q),click=q=>find(q).click();
+  await d.fonts.ready;
+  page.settings.anim=page.settings.sound=page.settings.vibrate=false;
+  page.nqInsets(...insets);
+  Object.assign(page.player,{level:6,xp:475,coins:2281});
+  Object.assign(page.campaign,{unlocked:3,stars:{1:2,2:3}});
+  page.updateHUD();page.renderHome();
+  find("#rankBadge").textContent="Player · Hunter";
+  d.body.classList.add("th-forest");
+  const rect=el=>el.getBoundingClientRect();
+  const near=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+  const label=el=>el.id||el.className||el.textContent.trim().slice(0,14);
+  const box={left:start,right:end,top:0,bottom:top};
+  const underCamera=d.documentElement.hasAttribute("data-camera");
+  const check=(name,selectors,full=true)=>{
+    const elements=[...d.querySelectorAll(selectors)].filter(el=>el.offsetWidth&&getComputedStyle(el).visibility!=="hidden");
+    assert(elements.length,key+" "+name+" no controls");
+    for(const [index,el] of elements.entries()){
+      const a=rect(el),id=key+" "+name+" "+label(el);
+      assert(a.x>=left-1&&a.right<=w-right+1&&a.y>=-1&&a.bottom<=h-bottom+1,id+" out of bounds");
+      assert(!near(a,box),id+" behind cutout");
+      for(const other of elements.slice(index+1)){
+        if(el.contains(other)||other.contains(el))continue;
+        assert(!near(a,rect(other)),id+" overlaps "+label(other));
+      }
+    }
+    if(full)assert(d.documentElement.scrollHeight<=h+1,key+" "+name+" page overflow "+(d.documentElement.scrollHeight-h));
+    assert(d.documentElement.scrollWidth<=w+1,key+" "+name+" horizontal scroll");
+  };
+  if(preview){
+    if(preview==="map")click('[data-nav=levels]');
+    else if(preview==="play")click("#playBig");
+    else if(preview==="daily")click("#openDaily");
+    else if(preview==="puzzles")click("#phoneTabs button:last-child");
+    else if(preview==="sky")click("#skyBtn");
+    else if(preview==="raid")click("[data-arcade=raid]");
+    else if(preview==="guess"){click("#playBig");page.G.secret=31;page.setInput("22");click("#guessBtn")}
+    frame.dataset.ready="true";
+    return;
+  }
+  const mobile=w<860||h<=560;
+  for(let i=1;i<=3;i++){
+    click("#phoneTabs button:nth-child("+i+")");
+    check("home"+i,".hud button,.wordmark,#playBig,.quick-row button,#phoneTabs button,.mode-card,.nav-btn",mobile);
+    if(mobile){
+      assert(rect(find("#profileBtn")).top>=(underCamera?0:top),key+" covered by status bar");
+      assert(rect(find("#profileBtn")).top<=(underCamera?13:top+13),key+" excess top gap");
+      assert(h-bottom-rect(find(".bottom-nav")).bottom<=10,key+" excess bottom gap");
+      assert(find("#xpText").scrollWidth<=find("#xpText").clientWidth+1,key+" XP clipped");
+    }
+  }
+  if(mobile){
+    const old=page.player.coins;
+    page.player.coins=888888;page.updateHUD();
+    assert(find("#coinVal").scrollWidth<=find("#coinVal").clientWidth+1,key+" wallet clipped");
+    page.player.coins=old;page.updateHUD();
+    for(const [button,target] of [["#profileBtn","#rkOverlay.show"],["#shopHome","#shopOverlay.show"],["#settingsHome","#screen-settings.active"],["[data-nav=stats]","#screen-stats.active"],["[data-open=guideHome]","#screen-chat.active"]]){
+      click(button);
+      assert(find(target),key+" failed to open "+button);
+      if(target.includes("Overlay"))check(target,target+" .sheet");
+      else if(target.includes("chat"))check("guide","#chBack,#chIn,#chSend");
+      else check(target,".nav-btn,.hud button");
+      page.nqBack();
+      assert(find("#screen-home.active")&&!find(".overlay.show"),key+" back from "+button);
+    }
+    click("#openDaily");assert(find("#dailyHub.show"),key+" Daily missing");page.nqBack();
+    click("[data-open=onlineBtn]");assert(find("#screen-online.active"),key+" Online missing");page.nqBack();
+  }
+  click("[data-nav=levels]");
+  for(let n=1;n<=11;n++){
+    check("island "+n,".step,.island-head button,.island-foot button,.nav-btn");
+    const field=rect(find("#levelWrap"));
+    const title=find("#allWorlds");
+    if(mobile)assert(Math.min(field.top,rect(title).top)<=(underCamera?12:top+12),key+" map top gap");
+    assert(title.scrollWidth<=title.clientWidth+1,key+" map title clipped "+n);
+    for(const el of d.querySelectorAll(".step")){
+      const b=rect(el);
+      assert(b.top>=field.top&&b.bottom<=field.bottom,key+" map node clipped "+el.dataset.level);
+    }
+    if(n<11)click("#worldNext");
+  }
+  page.refreshAll();
+  assert(find("#worldNext").disabled,key+" sync moved map");
+  click("#allWorlds");
+  check("world list","#islandsOverlay.show .sheet");
+  click("#islandList [data-world='1']");
+  assert(!find("#islandsOverlay.show")&&find("[data-level='1']"),key+" world selection");
+  page.showScreen("home");click("#playBig");
+  const controls="#screen-game .g-bar>*,.g-info,.g-input .display,.pad-btn,#guessBtn,#reverseControls.show button";
+  const keypress=k=>click('#padGrid [data-key="'+k+'"]');
+  keypress(9);keypress(9);click("#guessBtn");
+  assert(!page.G.input&&!page.G.guesses.length,key+" invalid input stuck");
+  keypress(1);keypress(2);click("#clearBtn");assert(page.G.input==="1",key+" delete removed both digits");
+  keypress("clear");page.G.secret=35;keypress(2);keypress(4);click("#guessBtn");
+  check("after guess",controls);
+  assert(find("#rangeLabel").textContent==="25 to 50",key+" stale range after guess");
+  if(mobile){
+    const info=find(".g-info");
+    assert(info.scrollHeight<=info.clientHeight+1,key+" first clue scrolls by "+(info.scrollHeight-info.clientHeight));
+    for(const btn of d.querySelectorAll("#padGrid button")){
+      assert(rect(btn).height>=(w>h?36:44),key+" key too small");
+    }
+  }
+  if(mobile){click("#toolsBtn");click("#coachUseBtn");assert(page.G.input==="37"&&!find("#toolHub.show"),key+" coach");}
+  click("#gameHomeBtn");click("#playBig");
+  assert(page.G.guesses.length===1,key+" failed resume");
+  click("#gameHomeBtn");click("[data-nav=levels]");click("#allWorlds");
+  click("#resetCampaignBtn");click("#resetCampaignBtn");
+  assert(page.campaign.unlocked===1&&!find("#playBig.resume")&&!find("#islandsOverlay.show"),key+" reset kept old game");
+  click("#allWorlds");click("#restoreCampaignBtn");
+  assert(page.campaign.unlocked===3&&!find("#islandsOverlay.show"),key+" restore failed");
+  click("#lvGo");
+  assert(find("#screen-game.active")&&page.campaign.level===3,key+" wrong level after restore");
+  for(const mode of ["classic","duel","zen","survival","timed","reverse","code","bomb","hotcold","detective"]){
+    page.setMode(mode);check(mode,controls);
+    if(mobile)check(mode+" input","#readout,#clearBtn,#toolsBtn");
+    if(mode==="timed"){
+      assert(page.G.timer,key+" timer never started");page.G.timeLeft=35;
+      click("#gameHomeBtn");assert(!page.G.timer,key+" timer running on home");click("#playBig");
+      assert(page.G.timer&&page.G.timeLeft===35,key+" timer lost on resume");
+    }
+    if(mode==="code"){
+      [1,2,3,3].forEach(keypress);click("#guessBtn");
+      assert(!page.G.input&&!page.G.guesses.length,key+" invalid code stuck");
+    }
+    if(mode==="bomb"){
+      page.G.secret=44;keypress(1);click("#guessBtn");
+      assert(page.G.paused&&find("#toolsBtn").hidden,key+" coach during bomb AI");
+    }
+    if(mode==="reverse"){keypress(3);click("#guessBtn");check("reverse AI",controls)}
+  }
+  page.showScreen("home");
+  click("#skyBtn");check("sky","#screen-sky .g-bar button,#skyPrompt button");
+  click("#skyStart");check("sky play","#screen-sky .g-bar button,#skyBoard button");
+  page.showScreen("home");
+  for(const mode of ["raid","link","echo","dash","mix","vs"]){
+    click("[data-arcade="+mode+"]");check(mode,"#screen-arcade .g-bar button,#acMenu button");
+    if(!["mix","vs"].includes(mode)){
+      click("#acMenu button");check(mode+" board","#screen-arcade .g-bar button,#acPlay button");
+    }
+    page.showScreen("home");
+  }
+  frame.remove();
+}
+for(const key of list){
+  report.textContent="Checking "+key+" …";
+  try{await run(key)}catch(e){messages.push(key+" "+e.stack)}
+}
+report.id="complete";
+report.textContent=list.length+" sizes · "+checks+" checks · "+messages.length+" failures\n"+messages.join("\n");
+</script>

@@ -262,6 +262,10 @@ check("old saves retain campaign progress and Sky Run records merge by maximum",
   const merged=mergeSaves(end,canon(old),base);
   assert.deepStrictEqual(merged.campaign,{unlocked:100,stars:{19:3,20:1,99:3,100:2}});
   assert(merged.meta.chests[11]);
+  const a=canon(base),b=canon(base);
+  for(const remote of [a,b]){remote.meta.chests[1]=true;remote.player.coins+=150;}
+  assert.strictEqual(mergeSaves(a,b,base).player.coins,base.player.coins+150);
+  assert.strictEqual(mergeSaves(a,b,a).player.coins,a.player.coins);
   assert.strictEqual(base.player.bestSky,0);
   assert.strictEqual(base.player.arcade.best.raid,0);
   const local = canon(base), cloud = canon(base);
@@ -533,9 +537,13 @@ check("every seeded trial offers a route to three stars",()=>{
 check("Android scaling, safe areas and mobile controls are wired",()=>{
   const activity=fs.readFileSync(path.join(root,"android/app/src/main/java/ai/muse/numberquest/twa/MainActivity.java"),"utf8");
   for(const key of ["SupportZoom","BuiltInZoomControls","DisplayZoomControls","LoadWithOverviewMode"])assert(activity.includes("set"+key+"(false)"));
-  for(const key of ["--sat","--sab","--sal","--sar"])assert(activity.includes(key));
+  assert(activity.includes("window.nqInsets") && activity.includes("getBoundingRects()"));
+  assert(!activity.includes("getMandatorySystemGestureInsets()"));
+  assert(activity.includes("getInsets(WindowInsets.Type.systemBars())"));
+  const bridge=fs.readFileSync(path.join(root,"web/insets.js"),"utf8");
+  for(const key of ["--sat","--sab","--sal","--sar"])assert(bridge.includes(key));
   assert(html.includes("maximum-scale=1, user-scalable=no"));
-  for(const file of ["mobile.css","mobile.js","worlds.js"]){
+  for(const file of ["mobile.css","mobile.js","worlds.js","insets.js"]){
     assert(html.includes('"'+file+'"'));
     const src=fs.readFileSync(path.join(root,"web",file),"utf8");
     if(file.endsWith(".js"))new Function(src);
@@ -545,6 +553,75 @@ check("Android scaling, safe areas and mobile controls are wired",()=>{
     assert.strictEqual(data.toString("ascii",8,12),"WEBP");
   }
   assert.strictEqual(new Set([...html.matchAll(/class="pad-btn[^"]*" data-key="(.*?)"/g)].map(m=>m[1])).size,12);
+});
+
+const fit=require("../web/insets.js");
+check("center and corner camera layouts leave two usable control groups",()=>{
+  const centered=fit(390,867,40,0,0,180,210,0);
+  assert.deepStrictEqual(centered,{before:173,after:173,offsetLeft:0,offsetRight:0});
+  const corner=fit(360,800,37,0,0,10,40,0);
+  assert.strictEqual(corner.offsetLeft,47);
+  for(const width of [320,360,384,390,393,412,430,480,540]){
+    for(let a=0;a<width;a+=3){
+      const b=Math.min(width,a+31);
+      const plan=fit(width,width*2,38,0,0,a,b,0);
+      if(!plan)continue;
+      if(plan.before){
+        assert(plan.before<=a-7&&plan.before>=132);
+        assert(width-plan.after>=b+7&&plan.after>=137);
+      }else{
+        assert(plan.offsetLeft>=b+7||width-plan.offsetRight<=a-7);
+        assert(width-plan.offsetLeft-plan.offsetRight>=278);
+      }
+    }
+  }
+});
+check("wide notches, rotation, incomplete data and visible bars keep their safe inset",()=>{
+  for(const inputs of [[360,800,40,0,0,119,241,0],[390,867,40,0,0,0,0,0],
+    [800,360,40,0,0,376,425,0],[390,867,40,0,0,180,210,25],
+    [390,867,40,12,0,180,210,0],[390,867,60,0,0,180,210,0]])assert.strictEqual(fit(...inputs),null);
+});
+check("inset changes clear prior cutouts and restore edge-to-edge when bars hide",()=>{
+  const vm=require("vm"),style={},attrs=new Set(),listeners={};
+  const ctx={innerWidth:390,innerHeight:867,window:{addEventListener:(k,f)=>listeners[k]=f},
+    document:{documentElement:{style:{setProperty:(k,v)=>style[k]=v},
+      toggleAttribute:(name,on)=>on?attrs.add(name):attrs.delete(name)}}};
+  vm.runInNewContext(fs.readFileSync(path.join(root,"web/insets.js"),"utf8"),ctx);
+  ctx.window.nqInsets(40,0,0,0,180,210,0);
+  assert(attrs.has("data-split"));
+  ctx.innerWidth=867;ctx.innerHeight=390;listeners.resize();
+  assert(!attrs.has("data-camera"));
+  ctx.window.nqInsets(0,0,40,0,0,0,0);
+  assert.strictEqual(style["--sal"],"40px");
+  ctx.innerWidth=390;ctx.innerHeight=867;
+  ctx.window.nqInsets(40,48,0,0,180,210,24);
+  assert.strictEqual(style["--sab"],"48px");assert(!attrs.has("data-split"));
+  ctx.window.nqInsets(40,0,0,0,180,210,0);
+  assert.strictEqual(style["--sab"],"0px");assert(attrs.has("data-split"));
+  ctx.window.nqInsets(0,0,0,0,0,0,0);
+  assert(!attrs.has("data-camera"));assert.strictEqual(style["--camera-before"],"0px");
+});
+check("reset clears a resumable campaign without clearing a different mode",()=>{
+  const close=html.slice(html.indexOf("function endCampaignSession("),html.indexOf("function renderHome("));
+  const reset=new Function("G","campaign",close+";endCampaignSession();");
+  const game={mode:"campaign",lastMode:"campaign",over:false,guesses:[3],input:"4"},c={level:19};
+  reset(game,c);assert(game.over);assert.strictEqual(game.lastMode,null);assert.strictEqual(c.level,null);
+  const duel={mode:"duel",over:false,guesses:[1]};
+  reset(duel,c);assert.deepStrictEqual(duel,{mode:"duel",over:false,guesses:[1]});
+});
+
+check("keypad distinguishes Delete and Clear and ignores input during the AI turn",()=>{
+  const game={mode:"classic",input:""};
+  const src=html.slice(html.indexOf("function addKey("),html.indexOf("function proxOf("));
+  const key=new Function("G","settings","cfg","setInput","beep",src+";return addKey;")(
+    game,{anim:false},()=>({max:1000}),v=>game.input=v,()=>{});
+  for(const digit of "12345")key(digit);
+  assert.strictEqual(game.input,"1234");
+  key("back");assert.strictEqual(game.input,"123");
+  key("clear");assert.strictEqual(game.input,"");
+  game.mode="reverse";game.revPhase="guess";key("5");assert.strictEqual(game.input,"");
+  game.revPhase="set";key("6");assert.strictEqual(game.input,"6");
+  game.paused=true;key("back");assert.strictEqual(game.input,"6");
 });
 
 console.log("\nAll " + passed + " tests passed.");

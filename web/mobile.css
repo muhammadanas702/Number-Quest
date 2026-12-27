@@ -1,14 +1,17 @@
-/* Use the area inside the cutout and navigation gestures, in CSS pixels. */
+/* The Android bridge supplies the cutout and visible system bars in CSS pixels. */
 :root{
-  --top:max(var(--sat),env(safe-area-inset-top,0px));
-  --bottom:max(var(--sab),env(safe-area-inset-bottom,0px));
-  --left:max(var(--sal,0px),env(safe-area-inset-left,0px));
-  --right:max(var(--sar,0px),env(safe-area-inset-right,0px));
+  --top:var(--sat);
+  --bottom:var(--sab);
+  --left:var(--sal,env(safe-area-inset-left,0px));
+  --right:var(--sar,env(safe-area-inset-right,0px));
   --view:100vh;
+  --header-top:var(--top);
+  --header-room:calc(var(--view) - var(--header-top) - var(--bottom));
   --room:calc(var(--view) - var(--top) - var(--bottom));
   --unit:calc(var(--room) / 100);
 }
 @supports(height:100dvh){:root{--view:100dvh}}
+html[data-camera]{--header-top:0px}
 html,body{touch-action:pan-x pan-y;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html{scroll-padding-block:var(--top) calc(var(--dock) + var(--bottom) + 16px)}
 body{min-height:var(--view)}
@@ -35,10 +38,10 @@ button{-webkit-user-select:none;user-select:none}
 body[data-screen=levels]{padding-bottom:0}
 body[data-screen=levels] .hud{display:none}
 body[data-screen=levels]:not(.playing):not(.chatting) .app{
-  max-width:600px;padding:calc(var(--top) + 8px) calc(var(--right) + 10px) calc(var(--bottom) + var(--dock) + var(--dock-gap) + 12px) calc(var(--left) + 10px)
+  max-width:600px;padding:calc(var(--header-top) + 8px) calc(var(--right) + 10px) calc(var(--bottom) + var(--dock) + var(--dock-gap) + 12px) calc(var(--left) + 10px)
 }
 #screen-levels.active{
-  height:calc(var(--room) - var(--dock) - var(--dock-gap) - 20px);min-height:430px;max-height:1000px;margin:auto;
+  height:calc(var(--header-room) - var(--dock) - var(--dock-gap) - 20px);min-height:370px;max-height:1000px;margin:auto;
   display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;color:white;
 }
 .island-head,.island-foot{display:grid;align-items:stretch;gap:9px;grid-template-columns:48px minmax(0,1fr) 48px}
@@ -103,6 +106,35 @@ body[data-screen=levels]:not(.playing):not(.chatting) .app{
   input:not([type=range]),textarea{font-size:16px!important}
   .hud{gap:8px}
   #profileBtn{width:auto;max-width:250px;flex:1;min-width:0;padding:3px 10px 3px 0;gap:7px}
+  .hud .xp-text{white-space:nowrap}
+  .hud .xp-track{container-type:inline-size}
+  @container (max-width:83px){.hud .xp-text::after{content:""}}
+  @container (max-width:67px){.hud .xp-text{font-size:9px}}
+  #coinVal,#gameCoins{white-space:nowrap;min-width:0}
+  [data-camera] body[data-screen=home] .hud,[data-camera] #screen-game .g-bar,[data-camera] .island-head{
+    padding-inline:var(--camera-left) var(--camera-right)
+  }
+  /* Keep the island picker intact on the left of a camera, with both
+     navigation arrows grouped on the right. */
+  [data-split] .island-head{grid-template-columns:calc(var(--camera-before) - 10px) 1fr repeat(2,clamp(50px,14vw,55px))}
+  [data-split] #allWorlds{grid-area:1/1;font-size:clamp(14px,3.9vw,18px)}
+  [data-split] #levelProgress{font-size:12px}
+  [data-split] #worldPrev{grid-area:1/3}
+  [data-split] #worldNext{grid-area:1/4}
+  [data-camera] #screen-game .g-wallet,[data-camera] .hud .pill{font-size:14px;padding-right:6px}
+  [data-camera] #screen-game .g-wallet{padding-left:5px}
+  [data-camera] .hud .pill .art{width:26px;height:26px}
+  [data-camera] #screen-game #modeBtn{font-size:14px}
+  [data-camera] #profileBtn{padding-right:6px;gap:5px}
+  [data-split] body[data-screen=home] #profileBtn{
+    flex:none;width:calc(var(--camera-before) - var(--side))
+  }
+  [data-split] #screen-game #modeBtn{
+    width:calc(var(--camera-before) - 58px);justify-self:start
+  }
+  [data-split] #screen-game .g-wallet{max-width:calc(var(--camera-after) - 58px)}
+  [data-split] .hud #coinsBtn{max-width:calc(var(--camera-after) - var(--side) - 52px)}
+  [data-camera] .hud-mid .name{font-size:clamp(12px,3.25vw,15px)}
   #profileBtn .ava{flex-shrink:0;width:41px;height:41px;font-size:18px;margin-left:1px}
   .hud-mid{min-width:0;flex:1}
   .hud-mid .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(12px,3.6vw,16px)}
@@ -110,15 +142,15 @@ body[data-screen=levels]:not(.playing):not(.chatting) .app{
   .hud .pill .art{width:31px;height:31px}
   #settingsHome{width:44px;height:44px}
   body[data-screen=home] .app{
-    --hud:46px;max-width:550px;min-height:var(--view);
-    padding:calc(var(--top) + 7px) calc(var(--right) + var(--side)) calc(var(--bottom) + var(--dock) + var(--dock-gap) + 17px) calc(var(--left) + var(--side))
+    --hud:46px;--unit:calc(var(--header-room) / 100);max-width:550px;min-height:var(--view);
+    padding:calc(var(--header-top) + 7px) calc(var(--right) + var(--side)) calc(var(--bottom) + var(--dock) + var(--dock-gap) + 17px) calc(var(--left) + var(--side))
   }
   #screen-home.active{
     --space:clamp(8px,calc(1.65 * var(--unit)),18px);
     --launch:clamp(54px,calc(9.8 * var(--unit)),86px);
-    height:calc(var(--room) - var(--hud) - var(--dock) - var(--dock-gap) - 24px);
-    min-height:375px;max-height:930px;display:grid;grid-template-columns:minmax(0,1fr);
-    grid-template-rows:minmax(56px,1fr) var(--launch) auto minmax(186px,1.62fr);
+    height:calc(var(--header-room) - var(--hud) - var(--dock) - var(--dock-gap) - 24px);
+    min-height:0;max-height:930px;display:grid;grid-template-columns:minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr) var(--launch) auto minmax(158px,1.62fr);
     justify-items:center;gap:var(--space);padding-top:5px
   }
   #screen-home .wordmark{width:100%;height:100%;min-height:0}
@@ -134,7 +166,7 @@ body[data-screen=levels]:not(.playing):not(.chatting) .app{
   #phoneTabs{gap:2px;border-radius:18px;background:#0d1455e6;box-shadow:inset 0 0 0 1px #b2caff66}
   #phoneTabs button{border:none;background:none;box-shadow:none;color:#b9caf9}
   #phoneTabs [aria-pressed=true]{background:linear-gradient(#698eff,#3941cd);box-shadow:inset 0 0 0 2px #b8e7ff;color:white}
-  #screen-home .modes{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:13px 9px;height:100%;width:100%;min-height:0}
+  #screen-home .modes{max-height:none;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:13px 9px;height:100%;width:100%;min-height:0}
   #screen-home .modes-b{grid-template-columns:repeat(2,minmax(0,1fr))}
   #screen-home .mode-card{
     container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:1px 0 4px;border-radius:18px
@@ -166,7 +198,10 @@ body[data-screen=levels]:not(.playing):not(.chatting) .app{
     min-height:var(--view);grid-template-columns:minmax(0,1fr);
     padding:calc(var(--top) + 6px) calc(var(--right) + 8px) calc(var(--bottom) + 10px) calc(var(--left) + 8px)
   }
-  body[data-screen=game] .app{max-width:560px}
+  body[data-screen=game] .app{
+    --room:var(--header-room);--unit:calc(var(--room)/100);
+    max-width:560px;padding-top:calc(var(--header-top) + 6px)
+  }
   #screen-game.active{
     display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:44px minmax(0,1fr) clamp(339px,calc(var(--room)*.57),550px);
     min-height:0;height:calc(var(--room) - 16px);max-height:990px;gap:clamp(8px,calc(1.5 * var(--unit)),16px)
@@ -229,7 +264,7 @@ body[data-screen=levels]:not(.playing):not(.chatting) .app{
   #screen-game .reverse-controls.show{flex-direction:column;display:flex;justify-content:center;gap:12px}
   #reverseControls.show button{min-height:52px;font-size:20px}
   #screen-game #reverseHint{margin:0!important;color:#d4e2ff!important}
-  #screen-game:has(.reverse-controls.show){grid-template-rows:44px minmax(180px,1fr) minmax(273px,45%)}
+  #screen-game:has(.reverse-controls.show){grid-template-rows:44px minmax(0,1fr) minmax(245px,45%)}
   @container (max-height:225px){
     #screen-game .g-info .stage{padding:4px;gap:3px}
     #screen-game .stage .fb-main{font-size:16px}
@@ -246,7 +281,7 @@ body[data-screen=levels]:not(.playing):not(.chatting) .app{
 @media(orientation:landscape) and (max-height:560px) and (min-width:540px){
   body[data-screen=game] .app,body[data-screen=home] .app{max-width:965px}
   #screen-game.active,#screen-game.active:has(.reverse-controls.show){
-    min-height:340px;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:44px minmax(0,1fr);gap:8px
+    min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:44px minmax(0,1fr);gap:8px
   }
   #screen-game .g-input{gap:7px;padding:4px 7px 9px}
   #padGrid{grid-template-rows:repeat(4,minmax(36px,1fr));gap:7px!important}
@@ -298,7 +333,25 @@ body[data-screen=levels]:not(.playing):not(.chatting) .app{
   #screen-game[data-mode=duel] .meta-pill svg{display:none}
   #screen-game[data-mode=duel] .combo-badge,#screen-game[data-mode=timed] .combo-badge{display:none}
   #screen-game[data-mode=reverse] #aiLog{display:none}
-  body[data-screen=game] .app{height:var(--view);min-height:0;container:arena / size}
+  body.playing .app{height:var(--view);min-height:0;container:arena / size}
+  @container arena (max-height:525px) and (orientation:portrait){
+    #screen-sky .g-bar{margin-bottom:8px}
+    #screen-sky .run-panel{min-height:0;padding:8px}
+    #skyPrompt{gap:7px;padding:0}
+    #skyPrompt .sprite{font-size:56px}
+    #skyPrompt p{line-height:1.3}
+    #skyBoard{width:min(100%,calc(100cqh - 200px))}
+    #screen-arcade{--gap:6px}
+    #screen-arcade .ac-panel{padding:7px 8px 10px}
+    #screen-arcade #acMenu{padding-block:0;gap:6px}
+    #screen-arcade #acMenu>.sprite{font-size:53px}
+    #screen-arcade .ac-lineup .sprite{font-size:32px}
+    #screen-arcade .ac-flight{height:calc(100cqh - 210px)}
+    #screen-arcade .ac-arena .sprite{font-size:58px}
+    #screen-game .reverse-controls.show{gap:8px}
+    #screen-game #reverseControls.show button{min-height:44px;padding:4px}
+    #screen-game:has(.reverse-controls.show){grid-template-rows:44px minmax(0,1fr) 220px}
+  }
   @container (max-height:208px){
     #screen-game .g-info #orb{width:37px}
     #screen-game .g-info #clueBox{padding:4px 6px}
@@ -310,8 +363,10 @@ body[data-screen=levels]:not(.playing):not(.chatting) .app{
     #screen-game .g-info .scope{padding:1px 0}
     #screen-game .g-info .scope .meter-track{height:4px}
   }
-  @container arena (max-height:570px) and (max-width:544px){
-    #screen-game.active{min-height:475px;grid-template-rows:44px minmax(0,1fr) 287px;gap:8px}
+  @container arena (max-height:570px) and (orientation:portrait){
+    #screen-game.active{min-height:0;grid-template-rows:44px minmax(0,1fr) 287px;gap:8px}
+  }
+  @container arena ((max-height:570px) and (orientation:portrait)) or (max-height:339px){
     #screen-game .g-input{display:grid;grid-template-columns:minmax(0,1fr) 32%;grid-template-rows:47px minmax(0,1fr);gap:10px;padding:6px 8px 12px}
     #screen-game #displayBox{height:47px}
     #screen-game #displayBox #clearBtn{display:none}
@@ -321,6 +376,34 @@ body[data-screen=levels]:not(.playing):not(.chatting) .app{
     #screen-game #guessBtn{grid-area:1 / 2;height:46px;font-size:17px;line-height:1}
     #padGrid{grid-column:1/-1}
     #screen-game:has(.reverse-controls.show) .g-input{display:flex}
+  }
+  @container (max-height:270px) and (max-width:255px){
+    #screen-game .g-info #orb{width:42px}
+    #screen-game .stage .fb-main{font-size:17px}
+  }
+  @container arena (max-height:505px) and (orientation:portrait){
+    #screen-game.active:not(:has(.reverse-controls.show)){grid-template-rows:44px minmax(0,1fr) 270px}
+    #screen-game .g-input{grid-template-rows:44px minmax(0,1fr);gap:8px;padding:4px 8px 12px}
+    #screen-game #displayBox,#screen-game #guessBtn{height:44px;min-height:44px}
+    #screen-game .g-info{padding:3px 5px;gap:2px}
+    #screen-game .g-info .stage{padding:3px;gap:1px}
+    #screen-game .g-info .meta-pill svg{display:none}
+    #screen-game .g-info .stage .fb-sub{margin-top:1px}
+    #screen-game:not([data-mode=hotcold]) .g-info .scope .meter-track{display:none}
+  }
+  @container arena (max-height:339px) and (orientation:landscape){
+    #screen-game .g-input{padding:4px 6px 10px;gap:8px}
+    #readout{gap:3px}
+    #readout i{min-width:20px}
+    #screen-game .reverse-controls.show{gap:7px}
+    #screen-game #reverseControls.show button{min-height:44px;padding:4px}
+    #screen-arcade .ac-panel[data-game=mix] #acMenu{gap:4px 8px}
+    #screen-arcade .ac-panel[data-game=mix] #acMenu p{font-size:13px}
+    #screen-arcade #acMenu .ac-lineup div{gap:3px}
+    #screen-arcade #acMenu .ac-lineup small{font-size:12px}
+    #screen-arcade #acMenu .ac-record{padding:2px 6px;gap:1px}
+    #screen-arcade #acMenu .ac-record b{font-size:16px}
+    #screen-arcade #acMenu .ac-lineup .sprite{font-size:25px}
   }
 }
 @media(max-width:355px){
@@ -332,7 +415,7 @@ body[data-screen=levels]:not(.playing):not(.chatting) .app{
   #screen-game .g-info{gap:4px}
 }
 @media(orientation:landscape) and (max-height:560px) and (min-width:540px){
-  #screen-home.active{min-height:190px}
+  #screen-home.active{min-height:0}
   body[data-screen=levels]:not(.playing):not(.chatting) .app{max-width:905px;padding:calc(var(--top) + 7px) calc(var(--right) + 10px) calc(var(--bottom) + 10px) calc(var(--left) + 10px)}
   #screen-levels.active{height:calc(var(--room) - 17px);min-height:290px;grid-template-rows:1fr 1fr;grid-template-columns:minmax(198px,36%) minmax(0,1fr) 62px}
   #screen-levels #levelWrap{grid-area:1/2/3/3}
