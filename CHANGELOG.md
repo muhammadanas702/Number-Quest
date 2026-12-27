@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.0 — Island campaign (27 Dec 2026)
+
+- Phone home has five navigation buttons, three mode tabs and a Daily menu.
+- The keypad has illuminated digit slots, touch feedback, larger keys and a Hints panel.
+- Android disables WebView zoom and reserves the cutout and gesture areas.
+- Travel through 100 levels across 11 illustrated worlds. The eight new islands each include three arcade trials and a boss. Retry a trial on the same course.
+- Existing saves retain stars and chests. Players who cleared level 20 continue at 21.
+- Android versionCode 52. Added campaign, trial and Android checks.
+
 ## 3.0.0 — Arcade Odyssey (27 Dec 2026)
 
 - Fight Grub, Frostbite and Inferno with number cards in Dragon Raid. Pick upgrades between bosses.

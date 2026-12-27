@@ -40,6 +40,8 @@ public class MainActivity extends Activity {
     private Updater updater;
     private int topInset;
     private int bottomInset;
+    private int leftInset;
+    private int rightInset;
     private ValueCallback<Uri[]> fileChooserCallback;
     private static final int FILE_CHOOSER_REQUEST = 1001;
 
@@ -64,8 +66,14 @@ public class MainActivity extends Activity {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 DisplayCutout cut = insets.getDisplayCutout();
                 float density = getResources().getDisplayMetrics().density;
-                topInset = cut == null ? 0 : Math.round(cut.getSafeInsetTop() / density);
-                bottomInset = cut == null ? 0 : Math.round(cut.getSafeInsetBottom() / density);
+                topInset = cut == null ? 0 : (int) Math.ceil(cut.getSafeInsetTop() / density);
+                leftInset = cut == null ? 0 : (int) Math.ceil(cut.getSafeInsetLeft() / density);
+                rightInset = cut == null ? 0 : (int) Math.ceil(cut.getSafeInsetRight() / density);
+                int bottom = cut == null ? 0 : cut.getSafeInsetBottom();
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    bottom = Math.max(bottom, insets.getMandatorySystemGestureInsets().bottom);
+                }
+                bottomInset = (int) Math.ceil(bottom / density);
                 applyInsets();
             }
             return v.onApplyWindowInsets(insets);
@@ -74,7 +82,10 @@ public class MainActivity extends Activity {
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
         s.setUseWideViewPort(true);
-        s.setLoadWithOverviewMode(true);
+        s.setLoadWithOverviewMode(false);
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
         s.setTextZoom(100);                    // layout is sized by the page itself
         s.setDomStorageEnabled(true);          // localStorage / sessionStorage
         s.setDatabaseEnabled(true);
@@ -221,7 +232,9 @@ public class MainActivity extends Activity {
     /** Tells the page how much room the notch needs. */
     private void applyInsets() {
         webView.evaluateJavascript("document.documentElement.style.setProperty('--sat','" + topInset
-                + "px');document.documentElement.style.setProperty('--sab','" + bottomInset + "px')", null);
+                + "px');document.documentElement.style.setProperty('--sab','" + bottomInset
+                + "px');document.documentElement.style.setProperty('--sal','" + leftInset
+                + "px');document.documentElement.style.setProperty('--sar','" + rightInset + "px')", null);
     }
 
     @Override

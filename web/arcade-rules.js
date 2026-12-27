@@ -276,15 +276,57 @@ const ArcadeRules = (() => {
     return {ok:true};
   }
 
-  const worldBoss=level=>[7,14,20].indexOf(level);
-  function clearBoss(campaign,level,hp){
-    if (worldBoss(level)<0 || level>campaign.unlocked || hp<=0)return 0;
-    const count=hp>=8?3:hp>=4?2:1;
+  // The original three chapter boundaries are also save-file checkpoints.
+  const worlds=[
+    ["Windmill Vale",7,0,150],["Frostpeak",14,1,300],["Ember Crater",20,2,500],
+    ["Treasure Bay",30,3,550],["Glowcap Grove",40,4,600],["Sun Temple",50,5,650],
+    ["Amber Woods",60,6,700],["Sugar Springs",70,7,750],["Jade Summit",80,8,800],
+    ["Cloud Citadel",90,9,900],["Starlight Keep",100,11,1000]
+  ].map(([name,to,art,coins],i,rows)=>({name,to,art,coins,n:i+1,from:i?rows[i-1][1]+1:1}));
+  const limit=worlds[worlds.length-1].to;
+  const worldOf=level=>worlds.find(w=>level>=w.from&&level<=w.to);
+  function worldBoss(level){
+    const w=worldOf(level);
+    return w&&w.to===level?(level===limit?2:(w.n-1)%3):-1;
+  }
+  function trial(level){
+    const slot=[2,5,8].indexOf(level%10);
+    if(level<=20||level>limit||slot<0)return null;
+    const tier=Math.floor(level/10)-2;
+    const mode=["link","dash","echo"][(slot+tier)%3];
+    const target={link:240+tier*20,dash:340+tier*50,echo:tier<3?260:480}[mode];
+    const gold={link:620+tier*25,dash:900+tier*15,echo:660}[mode];
+    return {mode,target,gold,seed:"islands-"+level};
+  }
+  function levelConfig(level){
+    const sizes=[30,40,50,60,75,90,100,120,150,180,200,250,300,400,500,600,750,1000,1500,2000];
+    const tier=Math.floor(level/10)-2,step=level%10;
+    const size=level<=20?sizes[level-1]:[1,120,1,240,90,1,450,320,1,750][step]*(tier+2);
+    const min=level<=20?1:1+(level*137)%Math.min(2400,10000-size);
+    const fair=Math.floor(Math.log2(size))+1;
+    const tries=level<=20?Math.max(fair,size<=100?8:size<=300?9:10):fair+(step===9?0:step===1?2:1);
+    return {min,max:min+size-1,tries};
+  }
+  function unlocked(value,stars){
+    const n=Math.min(limit,Math.max(1,Math.floor(+value)||1));
+    return n===20&&stars[20]?21:n;
+  }
+  function advance(campaign,level,count){
+    if(!Number.isInteger(level)||!worldOf(level)||level>campaign.unlocked||!(count>0))return 0;
     campaign.stars[level]=Math.max(count,campaign.stars[level]||0);
-    if (campaign.unlocked===level && level<20)campaign.unlocked++;
+    if(campaign.unlocked===level&&level<limit)campaign.unlocked++;
     return count;
   }
-  return {worldBoss,clearBoss,modes,medals,stars,read,merge,trophyCount,award,overlap,daily,
+  function clearBoss(campaign,level,hp){
+    if(worldBoss(level)<0||!(hp>0))return 0;
+    return advance(campaign,level,hp>=8?3:hp>=4?2:1);
+  }
+  function clearTrial(campaign,level,score){
+    const t=trial(level);
+    if(!t||!(score>=t.target))return 0;
+    return advance(campaign,level,score>=t.gold?3:score>t.target?2:1);
+  }
+  return {worlds,limit,worldOf,levelConfig,unlocked,trial,clearTrial,advance,worldBoss,clearBoss,modes,medals,stars,read,merge,trophyCount,award,overlap,daily,
     foes,raid,select,preview,strike,upgrade,dash,ring,pass,link,hasMove,extend,linkValue,fuse,echo,repeat};
 })();
 if (typeof module!=="undefined" && module.exports) module.exports=ArcadeRules;
