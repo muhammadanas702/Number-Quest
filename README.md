@@ -1,10 +1,10 @@
 # Number Quest — Arcade Odyssey
 
-An advanced number-guessing game with 15 individual games plus Daily Mix and Versus, a 20-level campaign
-across 3 worlds, online rooms for up to 6 friends, daily quests, a weekly
+An advanced number-guessing game with 15 individual games plus Daily Mix and Versus, a 100-level campaign
+across 11 worlds, online rooms for up to 6 friends, daily quests, a weekly
 leaderboard, a coin shop and an in-app Guide.
 
-**Version: 3.0.0**
+**Version: 3.1.0**
 
 **Complete project report (purpose, how it works, architecture, deployment,
 work done, what is left): [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md)**
@@ -21,9 +21,14 @@ work done, what is left): [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md)**
 | Daily Mix | Three seeded short games per local day with a bonus at 650 points. |
 | Versus | Two players take turns on one device using the same starting challenge. |
 
-Tap a mode to start. Swipe the mode cards or use the arrows for Originals
-and Brain Twists. Play opens the campaign. Levels 7, 14 and 20 are boss
-battles. Keep at least 8 HP to earn all three stars.
+On phones, tap Arcade, Originals or Puzzles, or swipe the cards. Daily opens
+the spin, rewards, quests, leaderboard and weekly event. Use Hints next to
+the number slots for the coach and power-ups.
+
+Play continues the campaign. Tap the world name on Map to jump between
+islands. Each island ends in a card battle. Keep 8 HP for three stars.
+After level 20, each island also includes three arcade trials. Collect the
+chest after clearing every level on the island.
 
 - Use touch or a mouse. In Dragon Raid, keys 1–5 toggle cards and Enter strikes.
 - In Comet Dash, tap a lane or use the arrow keys or 1–3. Rings are optional.
@@ -56,7 +61,7 @@ Your personal best appears in Awards.
 - **Detective** — find the number that fits every clue, 3 tries
 - **Bomb** — take turns with the AI, whoever picks the bomb loses
 - **Code Breaker** — crack a 4-digit code with bulls and cows
-- **Daily Challenge** and a 20-level **Campaign**
+- **Daily Challenge** and a 100-level **Campaign**
 - **Online rooms** (2 to 6 players): Race, Think & Guess, Bomb
 
 Plus: Daily Quests, Daily Spin, weekly double-coins event, 7-day win calendar,
@@ -104,7 +109,7 @@ gradle assembleDebug
 `android/app/build.gradle` and merge to `main`. With the signing secrets set,
 the release is published and installed apps offer the update.
 
-Package ID: `ai.muse.numberquest.twa` — Version **3.0.0** (versionCode 51)
+Package ID: `ai.muse.numberquest.twa` — Version **3.1.0** (versionCode 52)
 
 ## Security — read this
 
@@ -128,7 +133,7 @@ the code already on GitHub. See `WORKFLOW.md` for the full rule.
 node tests/run-tests.js
 ```
 
-The 30 automated checks cover game rules, achievements, save compatibility,
+The 33 automated checks cover game rules, achievements, save compatibility,
 the offline art bundle, simulations for Bomb and the leaderboard, version
 consistency and UI safeguards. See [the project report](docs/PROJECT_REPORT.md)
 for details.

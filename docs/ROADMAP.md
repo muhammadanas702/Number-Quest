@@ -1,6 +1,6 @@
 # Number Quest — Plan and Status
 
-Updated for version 3.0.0.
+Updated for version 3.1.0.
 
 ## Done (Parts 1 to 23)
 See `CHANGELOG.md` for every release. Highlights: core game and modes, Candy Pop design,
@@ -22,6 +22,11 @@ the work on issues #39–42.
 - Sky Run with a growing board, chain scoring and a personal best.
 - Review and merge the PR to build a new Android release. The bundled web
   files have changed. Firestore rules and the Worker remain unchanged.
+
+## Mobile campaign (3.1.0)
+
+- Five mobile navigation buttons, three mode tabs, a compact keypad and safe areas.
+- Eleven islands, 100 levels, 24 seeded trials, boss battles and chapter rewards.
 
 ## Arcade Odyssey (3.0.0)
 

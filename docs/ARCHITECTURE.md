@@ -192,3 +192,14 @@ builds a debug APK.
 7. Guide knowledge base entry, weekly event list, quest definitions.
 8. Whitelist the mode name in the cloud-save mode list.
 9. Test in a headless browser, bump the version, update README and CHANGELOG.
+
+## Mobile campaign
+
+The Android wrapper reports cutout and bottom gesture insets in CSS pixels.
+`web/mobile.css` uses the remaining height to size the game and navigation.
+`web/mobile.js` moves the existing controls between the page and sheets at
+the compact breakpoint. `web/worlds.js` draws one island at a time.
+`web/arcade-rules.js` defines the campaign boundaries, generated ranges,
+trial seeds and star progression shared by guessing and arcade rounds.
+A version 2 save with level 20 unlocked and a star on that level opens at
+level 21. The save format and Firestore paths stay the same.

@@ -62,7 +62,7 @@ line icons. Keep labels as text and give icon-only buttons accessible names.
 - **Game:** mode title and range label, hero text, orb with the feedback, temperature
   meter, interactive range bar with guess dots, hearts for tries, feedback text, clue box
   (Detective), history chips, power-ups, keypad, Guess button. The bottom nav is hidden.
-- **Map:** 20 campaign levels in 3 worlds with stars.
+- **Map:** 100 campaign levels across 11 illustrated worlds with 24 arcade trials, 11 boss battles and up to 300 stars.
 - **Awards:** stats, achievements, local ranking.
 - **Settings:** sound, vibration, animations, confetti, coach, account, save file backup
   and restore, Guide.

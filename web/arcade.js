@@ -23,8 +23,8 @@ const arcade = (() => {
     const patterns={raid:/dragon|raid/i,dash:/comet|dash/i,link:/gem/i,echo:/echo/i,mix:/mix/i,vs:/versus/i};
     const k=Object.keys(patterns).find(id=>patterns[id].test(q));
     if(k) return names[k]+" — "+(roman?ru:tips)[k];
-    return roman?"Home pe Arcade mein Dragon Raid, Comet Dash, Gem Link, Echo Flip, Daily Mix aur Versus hain. Purane modes ke liye arrow dabao. Kisi bhi game ka naam likh ke tips lo!":
-      "Try Dragon Raid for battles, Comet Dash for speed, Gem Link for chains or Echo Flip for memory. Daily Mix changes every day. Play Versus with a friend on one device. Swipe to Originals or Brain Twists for the other modes. Ask me about any game!";
+    return roman?"Home pe Arcade mein Dragon Raid, Comet Dash, Gem Link, Echo Flip, Daily Mix aur Versus hain. Purane modes ke liye cards swipe karo. Kisi bhi game ka naam likh ke tips lo!":
+      "Try Dragon Raid for battles, Comet Dash for speed, Gem Link for chains or Echo Flip for memory. Daily Mix changes every day. Play Versus with a friend on one device. Swipe the cards for the other modes. Ask me about any game!";
   }
   const panel=$("acPanel"), stage=$("acStage"), menu=$("acMenu"), play=$("acPlay"), note=$("acNotice");
   const art=k=>'<i aria-hidden="true" class="sprite ac-art ac-'+k+'"></i>';
@@ -85,33 +85,41 @@ const arcade = (() => {
     window.scrollTo(0,0);
     if(after||mode==="dash"||mode==="echo") resumeClock();
   }
-  let bossLevel=0;
+  let stageLevel=0;
   function campaignFight(lv){
-    bossLevel=lv;
-    kind="boss";mode="raid";queue=["raid"];
+    stageLevel=lv;
+    const trial=R.trial(lv);
+    kind=trial?"trial":"boss";mode=trial?trial.mode:"raid";queue=[mode];
     showScreen("arcade");
     panel.dataset.game=mode;
+    if(trial){
+      title(names[mode],"Level "+lv+" · Trial");
+      show("intro",art(mode)+'<h3>Score '+trial.target+' points</h3><p>'+tips[mode]+'</p><strong>'+trial.gold+' points for 3 stars</strong>'+
+        button("begin","Start trial")+button("map","Back to Map","btn-outline"));
+      return;
+    }
     const index=R.worldBoss(lv);
     title(R.foes[index].name,"Level "+lv+" · World boss");
     show("intro",fighter("foe"+index)+'<h3>Defend the island!</h3><p>'+tips.raid+'</p><strong>Win with 8+ HP for 3 stars</strong>'+
       button("begin","Battle")+button("map","Back to Map","btn-outline"));
   }
-  function finishBoss(){
-    const count=R.clearBoss(campaign,bossLevel,state.hp);
-    title("Level "+bossLevel,"World boss");
-    const coins=count?20+bossLevel*2:0;
+  function finishCampaign(){
+    const trial=R.trial(stageLevel);
+    const count=trial?R.clearTrial(campaign,stageLevel,state.score):R.clearBoss(campaign,stageLevel,state.hp);
+    title("Level "+stageLevel,trial?names[mode]:"World boss");
+    const coins=count?20+Math.min(50,stageLevel)*2:0;
     if(count){
-      player.coins+=coins;addXP(20+bossLevel);checkAch();updateHUD();
+      player.coins+=coins;addXP(20+stageLevel);checkAch();updateHUD();
       dayMark();renderLevels();renderHome();persist();
-      questEvent({won:true,mode:"campaign",used:state.turn});
+      questEvent({won:true,mode:"campaign",used:trial?undefined:state.turn});
       celebrate(true);
     }else{beep(170,.22);buzz(85);}
-    const last=bossLevel===20;
-    const text=count?(last?"Campaign complete!":"Island saved!"):"Try another hand";
-    const info=count?("+"+coins+" coins · +"+(20+bossLevel)+" XP · "+state.hp+" HP left"):"Use a blue shield card before a big attack.";
-    show("results",fighter(count?"hero":"foe"+state.boss)+'<h3>'+text+'</h3><p>'+info+'</p>'+
+    const last=stageLevel===R.limit;
+    const text=count?(last?"Campaign complete!":trial?"Trial cleared!":"Island saved!"):trial?"So close!":"Try another hand";
+    const info=trial?(state.score+" / "+trial.target+" pts"+(count?" · +"+coins+" coins":" · Try the same course again")):count?("+"+coins+" coins · +"+(20+stageLevel)+" XP · "+state.hp+" HP left"):"Use a blue shield card before a big attack.";
+    show("results",(trial?art(mode):fighter(count?"hero":"foe"+state.boss))+'<h3>'+text+'</h3><p>'+info+'</p>'+
       '<span class="ac-stars">'+"★".repeat(count)+'<span>'+"★".repeat(3-count)+'</span></span>'+
-      (count&&!last?button("next","Level "+(bossLevel+1)):"")+button("replay",count?"Fight again":"Retry",count&&!last?"btn-outline":"btn-teal")+
+      (count&&!last?button("next","Level "+(stageLevel+1)):"")+button("replay",count?"Play again":"Retry",count&&!last?"btn-outline":"btn-teal")+
       button("map","Map","btn-outline"));
   }
   function intro(k){
@@ -146,17 +154,18 @@ const arcade = (() => {
   }
   function begin(){
     if(kind==="mix" && sessionDate!==dateKey()){intro("mix");return;}
-    seed=kind==="mix"?sessionDate:Date.now()+"-"+Math.random();
+    seed=kind==="trial"?R.trial(stageLevel).seed:kind==="mix"?sessionDate:Date.now()+"-"+Math.random();
     round=0;total=0;results=[];seat=0;first=0;
     if(kind==="mix"||kind==="vs") announce();
     else start();
   }
   function start(){
     mode=queue[round];panel.dataset.game=mode;
-    if(kind!=="boss")title(names[mode],kind==="vs"?"Player "+(seat+1):kind==="mix"?"Daily Mix · "+(round+1)+" / 3":"Arcade");
+    if(kind==="trial")title(names[mode],"Lv "+stageLevel+" · Goal "+R.trial(stageLevel).target);
+    else if(kind!=="boss")title(names[mode],kind==="vs"?"Player "+(seat+1):kind==="mix"?"Daily Mix · "+(round+1)+" / 3":"Arcade");
     if(kind==="boss"){
-      title(R.foes[R.worldBoss(bossLevel)].name,"Level "+bossLevel+" · World boss");
-      state=R.raid(seed,true,R.worldBoss(bossLevel));
+      title(R.foes[R.worldBoss(stageLevel)].name,"Level "+stageLevel+" · World boss");
+      state=R.raid(seed,true,R.worldBoss(stageLevel));
     }else state=R[mode](seed+"/"+mode,mode!==kind);
     elapsed=0;wait=0;after=null;busy=false;drag=null;
     note.textContent="";
@@ -197,7 +206,7 @@ const arcade = (() => {
   function endRound(){
     if(phase!=="play")return;
     stop();
-    if(kind==="boss")return finishBoss();
+    if(kind==="boss"||kind==="trial")return finishCampaign();
     const score=state.score;
     total+=score;
     results.push({mode,score});
@@ -509,7 +518,7 @@ const arcade = (() => {
   let secret=false;
   let code="";
   const actions={
-    begin,start,next:()=>startCampaign(bossLevel+1),map:()=>showScreen("levels"),home:()=>showScreen("home"),resume:showGame,pass:announce,continue:announce,
+    begin,start,next:()=>startCampaign(stageLevel+1),map:()=>showScreen("levels"),home:()=>showScreen("home"),resume:showGame,pass:announce,continue:announce,
     replay:()=>kind==="mix"&&dateKey()!==sessionDate?intro("mix"):begin(),
     choose:()=>intro("vs"),share,strike:attack,fuse,
     reset:()=>{state.path=[];refreshPath();say("Pick a fresh chain.");}

@@ -254,6 +254,14 @@ check("old saves retain campaign progress and Sky Run records merge by maximum",
   ].join("\n"))(require("../web/arcade-rules.js"));
   const base = canon({app:"number-quest",version:2,player:{coins:300,level:2,xp:14,streak:7},
     campaign:{unlocked:4,stars:{1:3,2:2,3:1}}});
+  const old=canon({...base,campaign:{unlocked:20,stars:{19:3}}});
+  assert.strictEqual(old.campaign.unlocked,20);
+  old.campaign.stars[20]=1;
+  assert.strictEqual(canon(old).campaign.unlocked,21);
+  const end=canon({...base,campaign:{unlocked:100,stars:{99:3,100:2,101:1}},meta:{chests:{11:true}}});
+  const merged=mergeSaves(end,canon(old),base);
+  assert.deepStrictEqual(merged.campaign,{unlocked:100,stars:{19:3,20:1,99:3,100:2}});
+  assert(merged.meta.chests[11]);
   assert.strictEqual(base.player.bestSky,0);
   assert.strictEqual(base.player.arcade.best.raid,0);
   const local = canon(base), cloud = canon(base);
@@ -347,7 +355,7 @@ check("campaign bosses unlock only on victory and preserve stars",()=>{
     assert.strictEqual(s.boss,i);
     while(!s.done){s.pick=choosePair(s,s.enemy<=10?0:1);A.strike(s);}
     assert.strictEqual(A.clearBoss(c,lv,s.hp),3);
-    assert.strictEqual(c.unlocked,Math.min(20,lv+1));
+    assert.strictEqual(c.unlocked,Math.min(A.limit,lv+1));
     A.clearBoss(c,lv,2);assert.strictEqual(c.stars[lv],3);
   }
   assert.strictEqual(c.stars[1],3);
@@ -461,6 +469,82 @@ check("arcade controller parses, art is bundled and integrations are connected",
   }
   for(const token of ["arcade-rules.js","arcade.js","arcade.css","G.rushStep<3","choosePath(true)","arcade.campaignFight(lv)"])assert(html.includes(token));
   assert(css.includes("prefers-reduced-motion:reduce")&&js.includes("visibilitychange"));
+});
+
+check("100 playable levels, no skips, 11 bosses and 24 trials",()=>{
+  const c={stars:{},unlocked:1};
+  assert.deepStrictEqual(A.worlds.map(w=>w.to),[7,14,20,30,40,50,60,70,80,90,100]);
+  const modes={link:0,dash:0,echo:0};
+  for(let level=1;level<=100;level++){
+    assert.strictEqual(c.unlocked,level);
+    assert.strictEqual(A.advance(c,level+1,3),0);
+    assert.strictEqual(A.advance(c,level,0),0);
+    const t=A.trial(level),w=A.worldOf(level);
+    assert(w.from<=level && level<=w.to);
+    assert.strictEqual(w.to===level,A.worldBoss(level)>=0);
+    if(w.to===level){
+      assert(!t);
+      const s=A.raid(level,true,A.worldBoss(level));
+      while(!s.done){s.pick=choosePair(s,s.enemy<=10?0:1);A.strike(s);}
+      assert.strictEqual(A.clearBoss(c,level,s.hp),3);
+    }else if(t){
+      modes[t.mode]++;
+      assert.strictEqual(A.clearTrial(c,level,t.target-1),0);
+      assert.strictEqual(c.unlocked,level);
+      assert.strictEqual(A.clearTrial(c,level,t.target),1);
+      assert.strictEqual(A.clearTrial(c,level,t.gold),3);
+    }else{
+      const {min,max,tries}=A.levelConfig(level);
+      assert(min>=1 && max>min && max<10000 && 2**tries>max-min+1);
+      assert.strictEqual(A.advance(c,level,3),3);
+    }
+    A.advance(c,level,1);
+    assert.strictEqual(c.stars[level],3);
+  }
+  assert.strictEqual(c.unlocked,100);
+  assert.strictEqual(Object.keys(c.stars).length,100);
+  assert.deepStrictEqual(modes,{link:8,dash:8,echo:8});
+});
+check("every seeded trial offers a route to three stars",()=>{
+  for(let n=21;n<=100;n++){
+    const t=A.trial(n);
+    if(!t)continue;
+    const s=A[t.mode](t.seed+"/"+t.mode,true);
+    while(!s.done){
+      if(t.mode==="dash"){s.lane=s.correct;A.pass(s);}
+      if(t.mode==="echo")A.repeat(s,s.seq[s.reverse?s.seq.length-1-s.cursor:s.cursor]);
+      if(t.mode==="link"){
+        let best=[],max=0;
+        function visit(){
+          const score=A.linkValue(s);
+          if(score>max){max=score;best=s.path.slice();}
+          if(s.path.length>=5)return;
+          for(let i=0;i<25;i++){
+            if(s.path.includes(i)||!A.extend(s,i))continue;
+            visit();s.path.pop();
+          }
+        }
+        visit();s.path=best;assert(A.fuse(s));
+      }
+    }
+    assert(s.score>=t.gold,"unattainable target at "+n);
+  }
+});
+check("Android scaling, safe areas and mobile controls are wired",()=>{
+  const activity=fs.readFileSync(path.join(root,"android/app/src/main/java/ai/muse/numberquest/twa/MainActivity.java"),"utf8");
+  for(const key of ["SupportZoom","BuiltInZoomControls","DisplayZoomControls","LoadWithOverviewMode"])assert(activity.includes("set"+key+"(false)"));
+  for(const key of ["--sat","--sab","--sal","--sar"])assert(activity.includes(key));
+  assert(html.includes("maximum-scale=1, user-scalable=no"));
+  for(const file of ["mobile.css","mobile.js","worlds.js"]){
+    assert(html.includes('"'+file+'"'));
+    const src=fs.readFileSync(path.join(root,"web",file),"utf8");
+    if(file.endsWith(".js"))new Function(src);
+  }
+  for(const name of ["meadows","dreams","heights"]){
+    const data=fs.readFileSync(path.join(root,"web/assets/worlds",name+".webp"));
+    assert.strictEqual(data.toString("ascii",8,12),"WEBP");
+  }
+  assert.strictEqual(new Set([...html.matchAll(/class="pad-btn[^"]*" data-key="(.*?)"/g)].map(m=>m[1])).size,12);
 });
 
 console.log("\nAll " + passed + " tests passed.");

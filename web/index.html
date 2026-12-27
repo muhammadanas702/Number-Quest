@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Number Quest — Arcade Odyssey with Dragon Raid, Comet Dash, Gem Link, Echo Flip, Sky Run, Hot & Cold, Detective, Bomb and Code Breaker, Smart Coach, combo streaks, 20-level campaign and ranks.">
+<meta name="description" content="Number Quest — Arcade Odyssey with Dragon Raid, Comet Dash, Gem Link, Echo Flip, Sky Run, Hot & Cold, Detective, Bomb and Code Breaker, Smart Coach, combo streaks, 100-level campaign and ranks.">
 <meta name="theme-color" content="#111854">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -929,6 +929,7 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
 </style>
 <link rel="stylesheet" href="sky.css">
 <link rel="stylesheet" href="arcade.css">
+<link rel="stylesheet" href="mobile.css">
 <script src="arcade-rules.js"></script>
 <link rel="preload" as="image" href="assets/sky/title.webp">
 </head>
@@ -1023,6 +1024,11 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
       <b><svg class="icn" aria-hidden="true"><use href="#i-play"/></svg><span id="playLabel">PLAY</span></b>
       <small id="playSub">Level 1 · World 1</small><i id="campFill"></i>
     </button>
+    <div class="quick-row">
+      <button id="openDaily"><i class="sprite gift"></i>Daily</button>
+      <button data-open="onlineBtn"><i class="sprite globe"></i>Online</button>
+      <button data-open="guideHome"><i class="sprite book"></i>Guide</button>
+    </div>
     <div class="bounties">
       <button id="dailyBtn"><i class="sprite calendar"></i><b>Daily<span> Challenge</span></b><small id="dailyText"></small></button>
       <button id="spinOpen"><i class="sprite wheel"></i><b>Daily Spin</b><small id="spinSub"></small><i class="t-dot" id="spinDot"></i></button>
@@ -1030,6 +1036,9 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
       <button id="giftOpen"><i class="sprite gift"></i><b>Rewards</b><small id="giftSub"></small><i class="t-dot" id="giftDot"></i></button>
     </div>
     <div class="deck">
+      <div id="phoneTabs" role="group" aria-label="Game modes">
+        <button aria-pressed="true">Arcade</button><button aria-pressed="false">Originals</button><button aria-pressed="false">Puzzles</button>
+      </div>
       <div id="modeTabs">
         <button aria-label="Previous game modes" class="deck-arrow"></button>
         <h2 id="deckName" aria-live="polite">Arcade</h2>
@@ -1167,7 +1176,7 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
     </div>
     <div class="g-input">
       <div class="coach" id="coachBox"><svg class="icn" style="color:var(--teal)" aria-hidden="true"><use href="#i-bulb"/></svg><p id="coachText"></p><button id="coachUseBtn">Use</button></div>
-      <div class="display" id="displayBox"><span class="display-ph" id="displayPh">Enter a number</span><span class="display-value" id="displayValue" style="display:none"></span><button class="display-clear" id="clearBtn" aria-label="Clear"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-delete"/></svg></button></div>
+      <div class="display" id="displayBox"><button id="toolsBtn" aria-label="Hints and power-ups"><svg class="icn"><use href="#i-bulb"/></svg><span>Hints</span></button><span id="readout" aria-hidden="true"></span><span class="display-ph" id="displayPh">Enter a number</span><span class="display-value" id="displayValue" style="display:none"></span><button class="display-clear" id="clearBtn" aria-label="Clear"><svg class="icn icn-sm" aria-hidden="true"><use href="#i-delete"/></svg></button></div>
       <div class="reverse-controls" id="reverseControls">
         <button class="rc-high" id="rcHigher">↑ Higher</button>
         <button class="rc-yes" id="rcCorrect">✓ Correct</button>
@@ -1192,10 +1201,16 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
 
   <!-- LEVELS -->
   <section class="screen" id="screen-levels">
-    <div class="sec-head" style="margin-top:2px"><h2><svg class="art" width="28" height="28" aria-hidden="true"><use href="#a-map"/></svg> Campaign</h2><span id="levelProgress">1 / 20 unlocked</span></div>
+    <div class="island-head">
+      <button id="worldPrev" aria-label="Previous world">‹</button>
+      <button id="allWorlds"><small id="levelProgress"></small><b><span id="worldName"></span> ▾</b></button>
+      <button id="worldNext" aria-label="Next world">›</button>
+    </div>
     <div id="levelWrap"></div>
-    <button class="list-btn restore-btn" id="restoreCampaignBtn" hidden><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> <b id="restoreTxt">Restore previous progress</b></span><span>›</span></button>
-    <button class="list-btn" id="resetCampaignBtn"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> Reset campaign</span><span>›</span></button>
+    <div class="island-foot">
+      <button id="claimIsland" aria-label="World chest"><i class="sprite"></i><b id="islandPrize"></b></button>
+      <button id="lvGo"></button>
+    </div>
   </section>
 
   <!-- STATS -->
@@ -1271,7 +1286,7 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
     <div class="sec-head"><h2>Danger zone</h2></div>
     <button class="list-btn restore-btn" id="restoreAllBtn" hidden><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> <b id="restoreAllTxt">Undo reset</b></span><span>›</span></button>
     <button class="list-btn danger-btn" id="resetAllBtn"><span class="lbl"><span class="tile-ic" style="--t:#dc2626"><svg class="icn" aria-hidden="true"><use href="#i-trash"/></svg></span><span><b>Reset All Progress</b><small>Needs a second tap. You can undo it.</small></span></span><span>›</span></button>
-    <p class="footer-note" id="footNote">Number Quest v3.0.0</p>
+    <p class="footer-note" id="footNote">Number Quest v3.1.0</p>
   </section>
 </div>
 
@@ -1404,6 +1419,25 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
   <button class="btn btn-teal" id="forkSafe">Scout · One extra guess</button>
   <button class="btn btn-amber" id="forkRisk">Dare · One less guess, 2× points</button>
 </div></div>
+<div class="overlay" id="islandsOverlay"><div class="sheet">
+  <h2>World map</h2><p class="sub">100 levels · 11 worlds</p>
+  <div id="islandList"></div>
+  <button class="btn btn-teal" data-dismiss>Back to map</button>
+  <details><summary>Manage campaign</summary>
+    <button class="list-btn restore-btn" id="restoreCampaignBtn" hidden><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> <b id="restoreTxt">Restore previous progress</b></span><span>›</span></button>
+    <button class="list-btn" id="resetCampaignBtn"><span><svg class="icn icn-sm" aria-hidden="true"><use href="#i-rotate"/></svg> Reset campaign</span><span>›</span></button>
+  </details>
+</div></div>
+<div class="overlay" id="dailyHub"><div class="sheet">
+  <h2>Daily rewards</h2>
+  <div id="dailyActions"></div>
+  <button class="btn btn-outline" data-open="lbHome">Weekly leaderboard</button>
+  <button class="btn btn-teal" data-dismiss>Back to home</button>
+</div></div>
+<div class="overlay" id="toolHub"><div class="sheet">
+  <h2>Hints</h2><div id="toolActions"></div>
+  <button class="btn btn-teal" data-dismiss>Back to game</button>
+</div></div>
 <div class="overlay" id="tutOverlay"><div class="sheet">
   <i id="tourArt" class="sprite crystal"></i>
   <h2 id="tutTitle">Welcome to Number Quest!</h2><p class="sub" id="tutText"></p>
@@ -1417,6 +1451,7 @@ body.no-anim .radar>i,body.no-anim .orbit,body.no-anim .ob,body.no-anim .rd-core
 <div class="overlay" id="rkOverlay"><div class="sheet rkl"><h2>Rank ladder</h2><div id="rklBody"></div><button class="btn btn-outline" id="rklClose">Close</button></div></div>
 <div class="confetti" id="confetti"></div>
 
+<script src="worlds.js"></script>
 <script>
 var DIFFS={
   easy:{min:1,max:50,tries:10,label:"1 to 50",base:100,coins:20,xp:20},
@@ -1478,10 +1513,10 @@ function applySave(data){
   var p=data.player;
   player={coins:num(p.coins,0),xp:num(p.xp,0),level:num(p.level,1),score:num(p.score,0),played:num(p.played,0),won:num(p.won,0),revWins:num(p.revWins,0),streak:num(p.streak,0),bestStreak:num(p.bestStreak,0),fastest:(p.fastest==null?null:num(p.fastest,1)),totalWinGuesses:num(p.totalWinGuesses,0),expertWin:!!p.expertWin,timedWin:!!p.timedWin,duelWin:!!p.duelWin,reverseWin:!!p.reverseWin,perfectWin:!!p.perfectWin,hotcoldWin:!!p.hotcoldWin,detectiveWin:!!p.detectiveWin,bombWin:!!p.bombWin,codeWin:!!p.codeWin,bestSurvival:num(p.bestSurvival,0),bestSky:num(p.bestSky,0),arcade:ArcadeRules.read(p.arcade),unlocked:(p.unlocked&&typeof p.unlocked==="object")?p.unlocked:{}};
   var st=data.settings; if(st)settings={sound:st.sound!==false,vibrate:st.vibrate!==false,anim:st.anim!==false,confetti:st.confetti!==false,coach:st.coach!==false};
-  var c=data.campaign; if(c){var stars={};for(var i=1;i<=20;i++){var v=c.stars&&Math.floor(+c.stars[i]);if(v>=1)stars[i]=Math.min(3,v);}campaign={unlocked:Math.min(20,num(c.unlocked,1)),stars:stars,level:(campaign&&campaign.level)||null};}
+  var c=data.campaign; if(c){var stars={};for(var i=1;i<=ArcadeRules.limit;i++){var v=c.stars&&Math.floor(+c.stars[i]);if(v>=1)stars[i]=Math.min(3,v);}campaign={unlocked:ArcadeRules.unlocked(num(c.unlocked,1),stars),stars:stars,level:(campaign&&campaign.level)||null};}
   var OKM=["Classic","Timed Rush","Zen Mode","AI Duel","Daily Challenge","Campaign","Reverse","Survival","Hot & Cold","Detective","Bomb","Code Breaker"],OKD=["easy","medium","hard","expert","daily","run"];
-  scores=Array.isArray(data.scores)?data.scores.filter(function(x){return x&&typeof x.pts==="number"&&isFinite(x.pts)&&OKM.indexOf(x.mode)!==-1&&(OKD.indexOf(x.diff)!==-1||/^Level \d{1,2}$/.test(x.diff));}).map(function(x){return {mode:x.mode,diff:x.diff,guesses:num(x.guesses,0),pts:x.pts};}):[];
-  var m=data.meta||{}; meta=newMeta(); if(typeof m.dailyDate==="string")meta.dailyDate=m.dailyDate; if(typeof m.rewardDate==="string")meta.rewardDate=m.rewardDate; meta.rewardDay=Math.min(7,num(m.rewardDay,0)); [1,2,3].forEach(function(w){if(m.chests&&m.chests[w])meta.chests[w]=true;}); meta.epoch=num(m.epoch,0); meta.tutorial=!!m.tutorial;
+  scores=Array.isArray(data.scores)?data.scores.filter(function(x){return x&&typeof x.pts==="number"&&isFinite(x.pts)&&OKM.indexOf(x.mode)!==-1&&(OKD.indexOf(x.diff)!==-1||/^Level \d{1,3}$/.test(x.diff));}).map(function(x){return {mode:x.mode,diff:x.diff,guesses:num(x.guesses,0),pts:x.pts};}):[];
+  var m=data.meta||{}; meta=newMeta(); if(typeof m.dailyDate==="string")meta.dailyDate=m.dailyDate; if(typeof m.rewardDate==="string")meta.rewardDate=m.rewardDate; meta.rewardDay=Math.min(7,num(m.rewardDay,0)); ArcadeRules.worlds.forEach(function(world){var w=world.n;if(m.chests&&m.chests[w])meta.chests[w]=true;}); meta.epoch=num(m.epoch,0); meta.tutorial=!!m.tutorial;
 }
 function addScore(e){scores.push(e);scores.sort(function(a,b){return b.pts-a.pts});scores.length=Math.min(scores.length,20);}
 function later(fn,ms){G.pending=setTimeout(fn,ms);}
@@ -1518,8 +1553,8 @@ function showScreen(name){
   if(name==="sky")skyRun.open();
   else if(cur&&cur.id==="screen-sky")skyRun.leave();
   navEls.forEach(function(b){b.classList.toggle("active",b.getAttribute("data-nav")===name)});
-  window.scrollTo(0,0); /* instant: smooth-scrolling a fresh screen only feels slow */
-  if(name==="stats")renderStats(); if(name==="levels")renderLevels(); if(name==="home")renderHome();
+  document.querySelector(".app").scrollTop=0; window.scrollTo(0,0); /* instant: smooth-scrolling a fresh screen only feels slow */
+  if(name==="stats")renderStats(); if(name==="levels")renderLevels(true); if(name==="home")renderHome();
 }
 function xpNeeded(){return player.level*100;}
 function addXP(n){player.xp+=n;while(player.xp>=xpNeeded()){player.xp-=xpNeeded();player.level++;toast("Level Up! "+rankFor(player.level).name+" — Level "+player.level);beep(880,.15);setTimeout(function(){beep(1180,.2)},140);}updateHUD();}
@@ -1537,54 +1572,9 @@ function renderHome(){ if(window.arcadeReady)arcade.home(); renderQuests(); var 
   var resume=G.lastMode&&!G.over&&(G.guesses.length||G.input||Object.keys(G.used||{}).length||G.triesLeft>cfg().tries||G.revPhase==="guess"||G.survRound>1&&G.survActive||G.mode==="timed"&&(G.timeLeft<60||G.rushStep>1));
   $("playBig").classList.toggle("resume",!!resume);
   $("playLabel").textContent=resume?"RESUME":"PLAY";
-  $("playSub").textContent=resume?$("modeLabel").textContent:done>=20?"All 20 levels cleared!":"Level "+n+(ArcadeRules.worldBoss(n)>=0?" · Boss fight":" · World "+worldOf(n)); setBar($("campFill"),done/20); renderDaily(); persist(); }
-function levelConfig(n){var max=[30,40,50,60,75,90,100,120,150,180,200,250,300,400,500,600,750,1000,1500,2000][n-1];var tries=Math.max(need(max),max<=100?8:(max<=300?9:10));return {min:1,max:max,tries:tries};}
-function worldOf(n){ return n<=7?1:(n<=14?2:3); }
-var CHESTS={1:150,2:300,3:500};
-function claimChest(w,ready){
-  if(meta.chests[w])return;
-  if(!ready){toast("Clear every level in this world to open the chest");return;}
-  meta.chests[w]=true; player.coins+=CHESTS[w]; checkAch(); updateHUD(); renderLevels(); persist();
-  toast("Chest opened: +"+CHESTS[w]+" coins"); beep(880,.15); if(settings.anim)launchConfetti();
-}
-function renderLevels(){
-  var worlds=[{n:1,label:"Warm-Up",icon:"a-leaf",from:1,to:7,c1:"#6ee7a8",c2:"#16a34a"},{n:2,label:"Hunter",icon:"a-flame",from:8,to:14,c1:"#fdba74",c2:"#ea580c"},{n:3,label:"Expert",icon:"a-zap",from:15,to:20,c1:"#c4b5fd",c2:"#6d28d9"}];
-  var XS=[22,50,78,50],STEP=100,TOP=54,cur=Math.min(20,campaign.unlocked),html="",totalStars=0,doneCount=0,k;
-  for(k=1;k<=20;k++){totalStars+=campaign.stars[k]||0;if(campaign.stars[k])doneCount++;}
-  var cc=levelConfig(cur),foe=ArcadeRules.foes[ArcadeRules.worldBoss(cur)];
-  html+='<div class="lv-hero"><div class="lv-ring" style="--p:'+Math.round(doneCount/20*100)+'"><b>'+doneCount+'</b><small>of 20</small></div><div class="lv-hero-t"><small>'+(doneCount>=20?"Campaign complete":"Next up")+'</small><b>Level '+cur+'</b><span>'+(foe?"Battle "+foe.name:"Guess 1 to "+cc.max+" in "+cc.tries+" tries")+'</span><em>★ '+totalStars+' / 60 stars</em></div><button class="btn btn-amber lv-go" id="lvGo">'+(doneCount>=20?"Replay":"Continue")+'</button></div>';
-  var perfect=0,nextW=null;for(k=1;k<=20;k++)if((campaign.stars[k]||0)>=3)perfect++;
-  [1,2,3].forEach(function(wn){if(nextW)return;var ww=worlds[wn-1],left=0;for(k=ww.from;k<=ww.to;k++)if(!campaign.stars[k])left++;if(left>0)nextW={n:wn,left:left};});
-  html+='<div class="lv-chips"><span><svg width="16" height="16" aria-hidden="true"><use href="#a-trophy"/></svg>'+perfect+' perfect</span><span><svg width="16" height="16" aria-hidden="true"><use href="#a-flame"/></svg>'+(campaign.unlocked>=20?"All unlocked":(20-Math.min(20,campaign.unlocked))+" to unlock")+'</span>'+(nextW?'<span><svg width="16" height="16" aria-hidden="true"><use href="#a-gift"/></svg>Chest '+nextW.n+': '+nextW.left+' to go</span>':'')+'</div>';
-  worlds.forEach(function(w){
-    var got=0,all=true,n=w.to-w.from+1,H=TOP*2+STEP*(n-1);
-    for(k=w.from;k<=w.to;k++){got+=campaign.stars[k]||0;if(!campaign.stars[k])all=false;}
-    var open=!!meta.chests[w.n],wLock=w.from>campaign.unlocked,pts=[],reach=[];
-    for(k=0;k<n;k++){var pt=[XS[k%4],TOP+STEP*k];pts.push(pt);if(w.from+k<=Math.min(campaign.unlocked,w.to))reach.push(pt);}
-    function curve(a){var d="";a.forEach(function(q,x){if(!x)d="M"+q[0]+","+q[1];else{var pr=a[x-1],my=(pr[1]+q[1])/2;d+=" C"+pr[0]+","+my+" "+q[0]+","+my+" "+q[0]+","+q[1];}});return d;}
-    var deco="",dp=[[8,6,14],[84,14,10],[18,30,8],[90,40,16],[10,54,10],[80,68,12],[14,82,16],[88,92,9]];
-    dp.forEach(function(q,x){deco+='<i style="left:'+q[0]+'%;top:'+q[1]+'%;width:'+q[2]+'px;height:'+q[2]+'px;animation-delay:-'+(x*0.7).toFixed(1)+'s"></i>';});
-    html+='<div class="lv-world w'+w.n+(wLock?" far":"")+(all?" cleared":"")+'" style="--c1:'+w.c1+';--c2:'+w.c2+'"><div class="lv-banner"><svg class="art" width="40" height="40" aria-hidden="true"><use href="#'+w.icon+'"/></svg><div><b>World '+w.n+' · '+w.label+'</b><small>'+(all?"Cleared · ":"")+'1 to '+levelConfig(w.to-1).max+' · ★ '+got+' / '+(n*3)+'</small></div><button class="chest'+(all&&!open?" ready":"")+'" data-chest="'+w.n+'" '+(open?"disabled":"")+'><svg width="22" height="22" aria-hidden="true"><use href="#a-gift"/></svg>'+(open?"Claimed":CHESTS[w.n])+'</button></div>';
-    html+='<div class="lv-path" style="height:'+H+'px"><div class="lv-deco" aria-hidden="true">'+deco+'</div>'+(wLock?'<div class="lv-gate"><svg width="16" height="16" aria-hidden="true"><use href="#a-lock"/></svg>Clear level '+(w.from-1)+'</div>':'')+'<svg class="lv-svg" viewBox="0 0 100 '+H+'" preserveAspectRatio="none" aria-hidden="true"><path class="lv-base" d="'+curve(pts)+'"/>'+(reach.length>1?'<path class="lv-prog" d="'+curve(reach)+'"/>':'')+'</svg>';
-    for(var l=w.from;l<=w.to;l++){
-      var idx=l-w.from,locked=l>campaign.unlocked,st=campaign.stars[l]||0,boss=(l===w.to),isCur=(l===cur&&!st);
-      var stars=locked?"":(st?"★".repeat(st)+'<u>'+"★".repeat(3-st)+'</u>':'<u>★★★</u>');
-      html+='<button class="lvn'+(locked?" locked":"")+(st?" done":"")+(isCur?" current":"")+(boss?" boss":"")+'" data-level="'+l+'" style="left:'+pts[idx][0]+'%;top:'+(pts[idx][1]-(boss?37:31))+'px;--d:'+(idx*0.06).toFixed(2)+'s" aria-label="Level '+l+(boss?", boss battle":", 1 to "+levelConfig(l).max)+(locked?", locked":"")+'">'+
-        (isCur?'<i class="lvn-bub">PLAY</i>':'')+(boss?'<i class="lvn-tag">BOSS</i>':'')+
-        (locked?'<svg width="22" height="22" aria-hidden="true"><use href="#a-lock"/></svg><small>'+l+'</small>':'<b>'+l+'</b><small>'+(boss?"Raid":"1-"+levelConfig(l).max)+'</small>')+
-        (locked?'':'<span class="lvn-st">'+stars+'</span>')+'</button>';
-    }
-    html+='</div></div>';
-  });
-  $("levelWrap").innerHTML=html;
-  document.querySelectorAll(".chest").forEach(function(c){c.addEventListener("click",function(){claimChest(+c.getAttribute("data-chest"),c.classList.contains("ready"));});}); $("levelProgress").textContent=cur+" / 20 unlocked";
-  document.querySelectorAll(".lvn").forEach(function(c){c.addEventListener("click",function(){var lv=parseInt(c.getAttribute("data-level"),10);if(lv>campaign.unlocked){c.classList.remove("nope");void c.offsetWidth;c.classList.add("nope");toast("Clear level "+(lv-1)+" first");beep(180,.12,"square");return;}startCampaign(lv);});});
-  $("lvGo").addEventListener("click",function(){startCampaign(cur);});
-  renderRestore();
-}
-function centerCurrent(){var c=document.querySelector(".lvn.current")||document.querySelector(".lvn.done:last-of-type");if(c&&c.scrollIntoView)c.scrollIntoView({block:"center",behavior:settings.anim?"smooth":"auto"});}
+  $("playSub").textContent=resume?$("modeLabel").textContent:done>=ArcadeRules.limit?"All levels cleared!":"Level "+n+(ArcadeRules.worldBoss(n)>=0?" · Boss fight":" · World "+worldOf(n)); setBar($("campFill"),done/ArcadeRules.limit); renderDaily(); persist(); }
 function renderStats(){ $("stSky").textContent=player.bestSky||0; $("stScore").textContent=player.score; $("stCoins").textContent=player.coins; var wr=player.played?Math.round(player.won/player.played*100):0; $("stWinRate").textContent=player.played?wr+"%":"—"; $("stRing").style.setProperty("--p",wr); $("stWinDetail").textContent=player.played?(player.won+" wins from "+player.played+" games"):"No games yet"; $("stBestStreak").textContent=player.bestStreak; $("stAvg").textContent=player.won>player.revWins?(player.totalWinGuesses/Math.max(1,player.won-player.revWins)).toFixed(1):"—"; $("stSurvival").textContent=player.bestSurvival||0;
-  var cs=0,ck;for(ck=1;ck<=20;ck++)cs+=campaign.stars[ck]||0; $("stStars").textContent=cs+" / 60";
+  var cs=0,ck;for(ck=1;ck<=ArcadeRules.limit;ck++)cs+=campaign.stars[ck]||0; $("stStars").textContent=cs+" / "+(3*ArcadeRules.limit);
   var rk=rankFor(player.level), nx=nextRank(player.level); $("rankBig").textContent=rk.name; $("rkLvl").textContent=player.level;
   $("rankNext").textContent=nx?("Next rank: "+nx.name+" at Level "+nx.min):"Top rank reached. You are a Legend.";
   var need=xpNeeded(); setBar($("rankFill"),player.xp/need); $("rkBadge").style.setProperty("--p",Math.round(player.xp/need*100)); $("rankXpText").textContent=player.xp+" / "+need+" XP to Level "+(player.level+1);
@@ -1646,7 +1636,7 @@ function checkAch(){var any=false;ACHS.forEach(function(a){if(!player.unlocked[a
 function stopTimer(){if(G.timer){clearInterval(G.timer);G.timer=null;}}
 function startTimer(){stopTimer();if(G.mode!=="timed")return;G.timer=setInterval(function(){if(G.paused||G.over||document.hidden||!$("screen-game").classList.contains("active")||document.querySelector(".overlay.show"))return;G.timeLeft--;$("timerNum").textContent=G.timeLeft+"s";setBar($("timerFill"),G.timeLeft/60);if(G.timeLeft<=10)beep(440,.06);if(G.timeLeft<=0){stopTimer();loseGame("Time's up!");}},1000);}
 function cfg(){
-  if(G.mode==="campaign"&&campaign.level){var c=levelConfig(campaign.level);return {min:c.min,max:c.max,tries:c.tries,label:"1 to "+c.max,base:80+campaign.level*25,coins:15+campaign.level*4,xp:15+campaign.level*3};}
+  if(G.mode==="campaign"&&campaign.level){var c=levelConfig(campaign.level);return {min:c.min,max:c.max,tries:c.tries,label:c.min+" to "+c.max,base:80+Math.min(campaign.level,40)*25,coins:15+Math.min(campaign.level,30)*4,xp:15+Math.min(campaign.level,35)*3};}
   if(G.daily){return {min:1,max:200,tries:8,label:"1 to 200",base:260,coins:80,xp:60};}
   if(G.mode==="survival"){var r=G.survRound;var max=Math.min(1000,50+r*40);return {min:1,max:max,tries:need(max)+(r<4?1:0)+(r>1?(G.survRisk?-1:1):0),label:"1 to "+max,base:90+r*25,coins:18+r*4,xp:18+r*3};}
   if(G.mode==="code")return {min:1023,max:9876,tries:10,label:"4-digit code",base:200,coins:60,xp:45};
@@ -1739,7 +1729,14 @@ function updateRange(){
   }
   var total=d.max-d.min+1, left=(G.low-d.min)/total, w=(G.high-G.low+1)/total;
   $("rangeFill").style.transform="translateX("+(left*100)+"%) scaleX("+w+")";$("lowNum").textContent=G.low;$("highNum").textContent=G.high;renderDots();}
-function updateDisplay(){var has=G.input.length>0;$("displayValue").style.display=has?"block":"none";$("displayPh").style.display=has?"none":"block";$("displayValue").textContent=G.input;$("displayBox").classList.toggle("has",has);$("guessBtn").disabled=!has||G.over||(G.mode==="reverse"&&G.revPhase!=="set");}
+function updateDisplay(){var has=G.input.length>0;
+  var count=String(cfg().max).length,slots="";
+  for(var i=0;i<count;i++)slots+='<i class="'+(i<G.input.length?"lit":i===G.input.length?"next":"")+'">'+(G.input[i]||"")+'</i>';
+  $("readout").innerHTML=slots;
+  $("screen-game").dataset.mode=G.mode;
+  $("toolsBtn").hidden=$("powersRow").style.display==="none"&&!(settings.coach&&G.mode==="bomb");
+  $("displayBox").setAttribute("aria-label",has?"Your guess "+G.input:"Enter a number");
+  $("displayValue").style.display=has?"block":"none";$("displayPh").style.display=has?"none":"block";$("displayValue").textContent=G.input;$("displayBox").classList.toggle("has",has);$("guessBtn").disabled=!has||G.over||(G.mode==="reverse"&&G.revPhase!=="set");}
 $("rangePick").addEventListener("input",function(){
   if(!G.paused&&!G.over)setInput(String(Math.max(G.low,Math.min(G.high,+this.value))));
 });
@@ -1795,7 +1792,6 @@ function renderQuests(){var b=$("questCard");if(!b)return;questLoad();var left=Q
     else rq.style.display="none";}
   var et=$("evText");if(et)et.textContent="This week · 2× coins in "+em;}
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".q-btn");if(t&&t.dataset.q!==undefined)questClaim(+t.dataset.q);});
-(function(){var _ss=showScreen;showScreen=function(n){var r=_ss.apply(this,arguments);if(n==="levels"){renderLevels();setTimeout(centerCurrent,380);}return r;};})();
 /* ===== v2.26.0 wow layer ===== */
 (function(){var a=$("ambient"),i,s="";for(i=0;i<9;i++){var sz=14+Math.round(Math.random()*40);s+='<i style="left:'+Math.round(4+i*10.5+Math.random()*6)+'%;width:'+sz+'px;height:'+sz+'px;--sw:'+(Math.round(Math.random()*60)-30)+'px;animation-duration:'+(16+Math.round(Math.random()*14))+'s;animation-delay:-'+Math.round(Math.random()*20)+'s"></i>';}
  for(i=0;i<7;i++)s+='<b style="left:'+Math.round(Math.random()*96)+'%;top:'+Math.round(6+Math.random()*80)+'%;animation-delay:-'+(Math.random()*3).toFixed(1)+'s"></b>';a.innerHTML=s;})();
@@ -1818,9 +1814,11 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 /* Three decks. Keep the player's chosen page when returning home. */
 (function(){
   var tabs=$("modeTabs"),pages=[$("arcadeDeck"),$("modesA"),$("modesB")],page=0,finger;
+  var selectors=$("phoneTabs").querySelectorAll("button");
+  selectors.forEach(function(el,i){el.onclick=function(){flip(i-page);};});
   function flip(step){
     page=(page+step+pages.length)%pages.length;
-    pages.forEach(function(el,i){el.hidden=i!==page;});
+    pages.forEach(function(el,i){el.hidden=i!==page;selectors[i].setAttribute("aria-pressed",i===page);});
     $("deckName").textContent=["Arcade","Originals","Brain Twists"][page];
     beep(490,.06);
   }
@@ -2124,7 +2122,7 @@ function winGame(){
   if(used===1)player.perfectWin=true;
   if(G.diff==="expert"&&!daily&&G.mode!=="campaign")player.expertWin=true; if(G.mode==="timed")player.timedWin=true; if(G.mode==="duel")player.duelWin=true; if(G.mode==="hotcold")player.hotcoldWin=true; if(G.mode==="detective")player.detectiveWin=true; if(G.mode==="bomb")player.bombWin=true; if(G.mode==="code")player.codeWin=true;
   var stars=starsFor(used,G.mode==="timed"?3*G.triesTotal:G.triesTotal>=999?10:G.triesTotal);
-  if(G.mode==="campaign"&&campaign.level){var lv=campaign.level;if(stars>(campaign.stars[lv]||0))campaign.stars[lv]=stars;if(lv===campaign.unlocked&&campaign.unlocked<20)campaign.unlocked++;}
+  if(G.mode==="campaign"&&campaign.level){ArcadeRules.advance(campaign,campaign.level,stars);}
   addScore({mode:daily?"Daily Challenge":MODES[G.mode].name,diff:daily?"daily":G.mode==="campaign"?("Level "+campaign.level):G.diff,guesses:used,pts:pts});
   addXP(xp); checkAch(); updateHUD(); renderHome();
   var eff=Math.min(100,Math.round(opt/Math.max(1,used)*100));
@@ -2146,7 +2144,7 @@ function winGame(){
     $("fbSub").textContent="Vault cleared · +"+pts+" points";
   }
   if(G.mode==="code")$("resEff").textContent="Code cracked in "+used+" of 10 attempts.";
-  $("resNextBtn").textContent=G.mode==="campaign"?(campaign.level<20?"Next Level":"Replay Level 20"):daily?"Play Classic":"Play Again";
+  $("resNextBtn").textContent=G.mode==="campaign"?(campaign.level<ArcadeRules.limit?"Next Level":"Replay Final Level"):daily?"Play Classic":"Play Again";
   lbAdd(pts); buildShare(true,used); questEvent({won:true,used:used,mode:G.mode,diff:G.diff}); if(evOn)toast("Weekly event: double coins!"); winJingle(); flash(true); buzz([80,50,120,50,200]);
   if(settings.confetti&&settings.anim)launchConfetti();
   showResult(450);
@@ -2222,7 +2220,8 @@ $("rcLower").addEventListener("click",function(){reverseAnswer("lower");});
 $("rcCorrect").addEventListener("click",function(){reverseAnswer("correct");});
 function setMode(m){G.mode=m;G.daily=false;campaign.level=null;G.survActive=false;document.querySelectorAll("#modeChips .chip-sel").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-mode")===m)});newGame();}
 function startCampaign(lv){
-  if(ArcadeRules.worldBoss(lv)>=0){
+  if(lv<1||lv>campaign.unlocked)return;
+  if(ArcadeRules.worldBoss(lv)>=0||ArcadeRules.trial(lv)){
     stopTimer();G.over=true;G.survActive=false;G.daily=false;G.lastMode=null;
     arcade.campaignFight(lv);return;
   }
@@ -2232,7 +2231,7 @@ document.querySelectorAll("#diffChips .chip-sel").forEach(function(b){b.addEvent
 document.querySelectorAll("[data-goto]").forEach(function(el){el.addEventListener("click",function(){var target=el.getAttribute("data-goto");var m=el.getAttribute("data-mode");showScreen(target);if(target==="game"&&m){setMode(m);}});});
 document.querySelectorAll(".nav-btn[data-nav]").forEach(function(b){b.addEventListener("click",function(){var n=b.getAttribute("data-nav");showScreen(n);beep(540,.05);});});
 $("dailyBtn").addEventListener("click",function(){if(meta.dailyDate===today()){toast("Daily Challenge already played today");return;}G.mode="classic";G.daily=true;campaign.level=null;G.survActive=false;showScreen("game");newGame();toast("Daily Challenge — good luck!");});
-$("padGrid").addEventListener("click",function(e){var b=e.target.closest("[data-key]");if(!b)return;addKey(b.getAttribute("data-key"));});
+$("padGrid").addEventListener("click",function(e){var b=e.target.closest("[data-key]");if(!b)return;if(!G.over&&!G.paused){addKey(b.getAttribute("data-key"));buzz(9);}});
 $("clearBtn").addEventListener("click",function(){setInput("");});
 $("guessBtn").addEventListener("click",doGuess);
 $("restartBtn").addEventListener("click",function(){$("pauseOverlay").classList.remove("show");G.survActive=false;newGame();toast("New round started");});
@@ -2241,7 +2240,7 @@ $("pauseBtn").addEventListener("click",function(){if(G.over||G.paused)return;G.p
 $("resumeBtn").addEventListener("click",function(){G.paused=false;$("pauseOverlay").classList.remove("show");});
 $("pauseHomeBtn").addEventListener("click",function(){$("pauseOverlay").classList.remove("show");stopTimer();if(G.guesses.length&&G.mode!=="zen"&&G.mode!=="reverse"){player.played++;player.streak=0;}G.over=true;G.paused=false;G.survActive=false;G.daily=false;updateHUD();showScreen("home");});
 $("soundBtn2").addEventListener("click",function(){settings.sound=!settings.sound;syncSettingsUI();toast(settings.sound?"Sound ON":"Sound OFF");if(settings.sound)beep(700,.08);});
-$("resNextBtn").addEventListener("click",function(){$("resultOverlay").classList.remove("show");if(G.mode==="campaign"&&G.won){startCampaign(Math.min(20,campaign.level+1));}else{G.survActive=false;newGame();}window.scrollTo(0,0);});
+$("resNextBtn").addEventListener("click",function(){$("resultOverlay").classList.remove("show");if(G.mode==="campaign"&&G.won){startCampaign(Math.min(ArcadeRules.limit,campaign.level+1));}else{G.survActive=false;newGame();}window.scrollTo(0,0);});
 $("resHomeBtn").addEventListener("click",function(){$("resultOverlay").classList.remove("show");G.survActive=false;showScreen("home");});
 $("gameHomeBtn").addEventListener("click",function(){if(!G.over&&!G.paused)showScreen("home");});
 $("modeBtn").addEventListener("click",function(){if(!G.over&&!G.paused)$("modeOverlay").classList.add("show");});
@@ -2264,11 +2263,11 @@ $("swAnim").addEventListener("click",function(){ var on=!(settings.anim&&setting
 bindSwitch("swCoach","coach");
 function showInfo(title,html){$("tourBtn").hidden=title!=="How to Play";$("infoTitle").textContent=title;$("infoBody").innerHTML=html;$("infoOverlay").classList.add("show");}
 $("infoCloseBtn").addEventListener("click",function(){$("infoOverlay").classList.remove("show");});
-$("howBtn").addEventListener("click",function(){showInfo("How to Play",'<div class="how-step"><div class="n">★</div><div><b>Arcade</b><p>Try four games, a Daily Mix or two-player Versus. Earn 5 arcade stars to unlock prism engines. Use the arrows on Home for Originals and Brain Twists. Campaign levels 7, 14 and 20 are card battles.</p></div><div class="how-step"><div class="n">1</div><div><b>Classic / Timed / Zen / Duel</b><p>Guess the secret number. ↑ go higher, ↓ go lower. Timed has 3 locks in 60s, Duel races the AI, Zen is unlimited practice.</p></div></div><div class="how-step"><div class="n">2</div><div><b>Reverse</b><p>You pick a secret number, the AI hunts it. Answer Higher/Lower honestly. More AI guesses = more points for you.</p></div></div><div class="how-step"><div class="n">3</div><div><b>Survival</b><p>Clear rounds back-to-back with only 3 lives for the whole run. Ranges grow every round.</p></div></div><div class="how-step"><div class="n">4</div><div><b>Combos, Coach &amp; Power-ups</b><p>Win streaks build a ×1.5 / ×2 combo bonus. Smart Coach shows the optimal guess. Coins buy Parity, Narrow, +1 Try and Reveal hints.</p></div></div><div class="how-step"><div class="n">5</div><div><b>Hot &amp; Cold / Detective / Bomb</b><p>Hot &amp; Cold gives no higher/lower, only warmer or colder. Detective gives clues about a 2-digit secret — 3 tries. In Bomb you and the AI take turns picking safe numbers; whoever picks the bomb loses.</p></div></div><div class="how-step"><div class="n">6</div><div><b>Code Breaker</b><p>Crack a code of 4 different digits in 10 tries. A bull is the right digit in the right place, a cow is the right digit in the wrong place.</p></div></div>');});
+$("howBtn").addEventListener("click",function(){showInfo("How to Play",'<div class="how-step"><div class="n">★</div><div><b>Arcade</b><p>Try four games, a Daily Mix or two-player Versus. Earn 5 arcade stars to unlock prism engines. Swipe between modes on Home. Travel through 100 levels across 11 worlds. Each ends in a boss battle. After level 20, arcade trials appear along the path. Tap the map title to jump between worlds.</p></div><div class="how-step"><div class="n">1</div><div><b>Classic / Timed / Zen / Duel</b><p>Guess the secret number. ↑ go higher, ↓ go lower. Timed has 3 locks in 60s, Duel races the AI, Zen is unlimited practice.</p></div></div><div class="how-step"><div class="n">2</div><div><b>Reverse</b><p>You pick a secret number, the AI hunts it. Answer Higher/Lower honestly. More AI guesses = more points for you.</p></div></div><div class="how-step"><div class="n">3</div><div><b>Survival</b><p>Clear rounds back-to-back with only 3 lives for the whole run. Ranges grow every round.</p></div></div><div class="how-step"><div class="n">4</div><div><b>Combos, Coach &amp; Power-ups</b><p>Win streaks build a ×1.5 / ×2 combo bonus. Smart Coach shows the optimal guess. Coins buy Parity, Narrow, +1 Try and Reveal hints.</p></div></div><div class="how-step"><div class="n">5</div><div><b>Hot &amp; Cold / Detective / Bomb</b><p>Hot &amp; Cold gives no higher/lower, only warmer or colder. Detective gives clues about a 2-digit secret — 3 tries. In Bomb you and the AI take turns picking safe numbers; whoever picks the bomb loses.</p></div></div><div class="how-step"><div class="n">6</div><div><b>Code Breaker</b><p>Crack a code of 4 different digits in 10 tries. A bull is the right digit in the right place, a cow is the right digit in the wrong place.</p></div></div>');});
 $("strategyBtn").addEventListener("click",function(){showInfo("Pro Strategy Guide",'<div class="tip"><b>Binary search:</b> Always guess the middle. 1–100 falls in at most 7 guesses, 1–1000 in 10.</div><div class="tip"><b>Use the Coach:</b> It always shows the true midpoint — follow it until the pattern clicks, then play solo.</div><div class="tip"><b>Reverse trick:</b> The top number of the range takes this AI the longest. Centre numbers fall fastest.</div><div class="tip"><b>Survival:</b> Never waste a guess — one sloppy round can cost a life. Use Narrow before Reveal (cheaper first).</div><div class="tip"><b>Protect the streak:</b> At 3+ wins your combo pays ×1.5, at 6+ it pays ×2. Play Zen to warm up before risking it.</div>');});
 /* Campaign reset needs a second tap, and the old progress is kept so it can be restored */
 var CAMP_UNDO="nq_camp_undo",resetArm=null;
-function undoRead(){try{var u=JSON.parse(localStorage.getItem(CAMP_UNDO)||"null");if(!u||!(u.unlocked>=1))return null;var st={},n=0;for(var i=1;i<=20;i++){var v=u.stars&&Math.floor(+u.stars[i]);if(v>=1){st[i]=Math.min(3,v);n+=st[i];}}return {unlocked:Math.min(20,Math.floor(u.unlocked)),stars:st,n:n};}catch(e){return null;}}
+function undoRead(){try{var u=JSON.parse(localStorage.getItem(CAMP_UNDO)||"null");if(!u||!(u.unlocked>=1))return null;var st={},n=0;for(var i=1;i<=ArcadeRules.limit;i++){var v=u.stars&&Math.floor(+u.stars[i]);if(v>=1){st[i]=Math.min(3,v);n+=st[i];}}return {unlocked:ArcadeRules.unlocked(u.unlocked,st),stars:st,n:n};}catch(e){return null;}}
 function renderRestore(){var u=undoRead(),b=$("restoreCampaignBtn");if(!b)return;b.hidden=!u;if(u)$("restoreTxt").textContent="Restore Level "+u.unlocked+" · "+u.n+" stars";}
 $("resetCampaignBtn").addEventListener("click",function(){
   var b=this,t=b.querySelector("span");
@@ -2276,15 +2275,15 @@ $("resetCampaignBtn").addEventListener("click",function(){
   clearTimeout(resetArm);resetArm=null;t.lastChild.textContent=" Reset campaign";b.classList.remove("armed");
   var any=campaign.unlocked>1;for(var k in campaign.stars)if(campaign.stars[k])any=true;
   if(any){try{localStorage.setItem(CAMP_UNDO,JSON.stringify({unlocked:campaign.unlocked,stars:campaign.stars,t:Date.now()}));}catch(e){}}
-  campaign={unlocked:1,stars:{},level:null};renderLevels();renderHome();persist();if(acct){forceNext=true;cloudSync();}
+  campaign={unlocked:1,stars:{},level:null};renderLevels(true);renderHome();persist();if(acct){forceNext=true;cloudSync();}
   toast(any?"Campaign reset. Tap Restore to undo":"Campaign reset");
 });
 $("restoreCampaignBtn").addEventListener("click",function(){
   var u=undoRead();if(!u)return;
-  var st={};for(var i=1;i<=20;i++){var a=u.stars[i]||0,c=campaign.stars[i]||0;if(Math.max(a,c))st[i]=Math.max(a,c);}
+  var st={};for(var i=1;i<=ArcadeRules.limit;i++){var a=u.stars[i]||0,c=campaign.stars[i]||0;if(Math.max(a,c))st[i]=Math.max(a,c);}
   campaign={unlocked:Math.max(u.unlocked,campaign.unlocked),stars:st,level:null};
   try{localStorage.removeItem(CAMP_UNDO);}catch(e){}
-  renderLevels();renderHome();persist();if(acct){forceNext=true;cloudSync();}
+  renderLevels(true);renderHome();persist();if(acct){forceNext=true;cloudSync();}
   toast("Progress restored: Level "+campaign.unlocked);beep(660,.12,"triangle");
 });
 var ALL_UNDO="nq_all_undo",allArm=null;
@@ -2301,7 +2300,7 @@ $("restoreAllBtn").addEventListener("click",function(){
   var u=allUndoRead();if(!u)return;
   try{applySave(u.data);}catch(e){toast("Could not restore");return;}
   try{localStorage.removeItem(ALL_UNDO);}catch(e){}
-  G.over=true;G.mode="classic";G.daily=false;G.survActive=false;updateHUD();renderHome();renderLevels();syncSettingsUI();newGame();persist();if(acct){forceNext=true;cloudSync();}
+  G.over=true;G.mode="classic";G.daily=false;G.survActive=false;updateHUD();renderHome();renderLevels(true);syncSettingsUI();newGame();persist();if(acct){forceNext=true;cloudSync();}
   renderAllUndo();renderProfile();toast("Progress restored: Level "+player.level);winJingle();showScreen("settings");
 });
 /* ---- v2.32.0 Settings: profile, live feedback ---- */
@@ -2341,7 +2340,7 @@ $("installCloseBtn").addEventListener("click",function(){$("installOverlay").cla
 function saveData(){return {app:"number-quest",version:2,savedAt:new Date().toISOString(),player:player,settings:settings,campaign:{unlocked:campaign.unlocked,stars:campaign.stars},scores:scores,meta:meta};}
 $("exportBtn").addEventListener("click",function(){var blob=new Blob([JSON.stringify(saveData(),null,2)],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");var d=new Date();var stamp=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");a.href=url;a.download="number-quest-save-"+stamp+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500);toast("Save file downloaded — keep it safe");beep(760,.1);});
 $("importBtn").addEventListener("click",function(){$("importFile").click();});
-$("importFile").addEventListener("change",function(){var f=this.files&&this.files[0];this.value="";if(!f)return;var reader=new FileReader();reader.onload=function(){try{applySave(JSON.parse(reader.result));G.over=true;G.mode="classic";G.daily=false;G.survActive=false;document.querySelectorAll("#modeChips .chip-sel").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-mode")==="classic")});updateHUD();renderHome();renderLevels();syncSettingsUI();newGame();if(acct){forceNext=true;cloudSync();}toast("Save restored — welcome back, Level "+player.level+"!");beep(880,.15);showScreen("home");}catch(e){toast("That file isn't a Number Quest save — nothing changed");beep(200,.15,"sawtooth");}};reader.readAsText(f);});
+$("importFile").addEventListener("change",function(){var f=this.files&&this.files[0];this.value="";if(!f)return;var reader=new FileReader();reader.onload=function(){try{applySave(JSON.parse(reader.result));G.over=true;G.mode="classic";G.daily=false;G.survActive=false;document.querySelectorAll("#modeChips .chip-sel").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-mode")==="classic")});updateHUD();renderHome();renderLevels(true);syncSettingsUI();newGame();if(acct){forceNext=true;cloudSync();}toast("Save restored — welcome back, Level "+player.level+"!");beep(880,.15);showScreen("home");}catch(e){toast("That file isn't a Number Quest save — nothing changed");beep(200,.15,"sawtooth");}};reader.readAsText(f);});
 /* Android back button: returns true when the page handled it */
 window.nqBack=function(){
   var shown=document.querySelectorAll(".overlay.show"), o=shown[shown.length-1];
@@ -2446,20 +2445,20 @@ function mergeSaves(l,c,b){
   ["expertWin","timedWin","duelWin","reverseWin","perfectWin","hotcoldWin","detectiveWin","bombWin","codeWin"].forEach(function(f){p[f]=!!(lp[f]||cp[f]);});
   p.fastest=lp.fastest==null?cp.fastest:(cp.fastest==null?lp.fastest:Math.min(lp.fastest,cp.fastest));
   p.unlocked=Object.assign({},cp.unlocked,lp.unlocked);
-  var stars={},i;for(i=1;i<=20;i++){var s=Math.max(l.campaign.stars[i]||0,c.campaign.stars[i]||0);if(s)stars[i]=s;}
+  var stars={},i;for(i=1;i<=ArcadeRules.limit;i++){var s=Math.max(l.campaign.stars[i]||0,c.campaign.stars[i]||0);if(s)stars[i]=s;}
   var seen={},sc=l.scores.concat(c.scores).filter(function(x){var key=x.mode+"|"+x.diff+"|"+x.guesses+"|"+x.pts;if(seen[key])return false;seen[key]=1;return true;}).sort(function(a,b){return b.pts-a.pts;}).slice(0,20);
   var lm=l.meta,cm=c.meta,t=today(),m=newMeta();
   m.dailyDate=(lm.dailyDate===t||cm.dailyDate===t)?t:(cm.dailyDate||lm.dailyDate);
   if(lm.rewardDate===cm.rewardDate){m.rewardDate=lm.rewardDate;m.rewardDay=Math.max(lm.rewardDay,cm.rewardDay);}
   else{var pick=lm.rewardDate===t?lm:cm;m.rewardDate=pick.rewardDate;m.rewardDay=pick.rewardDay;}
-  [1,2,3].forEach(function(w){if(lm.chests[w]||cm.chests[w])m.chests[w]=true;});
+  ArcadeRules.worlds.forEach(function(world){var w=world.n;if(lm.chests[w]||cm.chests[w])m.chests[w]=true;});
   m.epoch=Math.max(lm.epoch,cm.epoch); m.tutorial=!!(lm.tutorial||cm.tutorial);
   return {app:"number-quest",version:2,player:p,campaign:{unlocked:Math.max(l.campaign.unlocked,c.campaign.unlocked),stars:stars},scores:sc,meta:m};
 }
 function baseKey(){return "nqBase_"+acct.uid;}
 function loadBase(){try{var t=localStorage.getItem(baseKey());return t?canon(JSON.parse(t)):null;}catch(e){return null;}}
 function saveBase(n){try{localStorage.setItem(baseKey(),JSON.stringify(n));}catch(e){}}
-function refreshAll(){updateHUD();renderHome();renderLevels();renderAcct();}
+function refreshAll(){updateHUD();renderHome();renderLevels(true);renderAcct();}
 function setStatus(s){acctStatus=s;var e=$("syncStat");if(e)e.textContent=s;}
 function sessionLost(e){if(/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|CREDENTIAL_TOO_OLD/.test(String(e&&e.message))){acct=null;storeAcct();renderAcct();updateHUD();toast("Session expired. Please sign in again.");return true;}return false;}
 /* Read, merge, write with a precondition; if another device wrote in between, start again. */
@@ -2528,7 +2527,7 @@ $("acctCard").addEventListener("click",function(e){
     });
   }
 });
-function freshLocal(){G.mode="classic";G.daily=false;player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,bestSurvival:0,bestSky:0,arcade:ArcadeRules.read(),unlocked:{}};scores=[];campaign={unlocked:1,stars:{},level:null};meta=newMeta();G.survActive=false;G.over=true;updateHUD();renderHome();renderLevels();renderAcct();newGame();}
+function freshLocal(){G.mode="classic";G.daily=false;player={coins:250,xp:0,level:1,score:0,played:0,won:0,streak:0,bestStreak:0,fastest:null,totalWinGuesses:0,revWins:0,expertWin:false,timedWin:false,duelWin:false,reverseWin:false,perfectWin:false,bestSurvival:0,bestSky:0,arcade:ArcadeRules.read(),unlocked:{}};scores=[];campaign={unlocked:1,stars:{},level:null};meta=newMeta();G.survActive=false;G.over=true;updateHUD();renderHome();renderLevels(true);renderAcct();newGame();}
 /* Sign in / register / forgot / username sheet */
 var authMode="login",authBusy=false,UN=/^[a-z0-9_]{3,16}$/;
 function openAuth(m){authMode=m;$("authPass").value="";$("authPass").type="password";$("authOverlay").classList.add("show");drawAuth();}
@@ -2914,7 +2913,7 @@ var GKB=[
  {k:["reverse"],a:"In Reverse you pick a secret number and the AI hunts it. Answer Higher or Lower honestly. The more guesses the AI needs, the more points you get. The top of the range takes it longest.",u:"Reverse mein aap number chunte ho aur AI dhoondta hai. Higher ya Lower sach sach batao. AI jitne zyada guesses le, utne zyada points. Range ka sabse bara number sabse der mein milta hai."},
  {k:["survival","lives","life","jaan"],a:"Survival gives you 3 lives for the whole run. Clear rounds back to back; the range grows every round. Never waste a guess.",u:"Survival mein poori run ke liye 3 lives hoti hain. Round ek ke baad ek jeeto; har round range barhti hai. Koi guess zaya mat karo."},
  {k:["daily","everyday","roz"],a:"Daily Challenge is a new puzzle each day: range 1 to 200 with 8 tries. Find it on Home.",u:"Daily Challenge roz ka naya puzzle hai: range 1 se 200, 8 tries. Home par milta hai."},
- {k:["campaign","world","stars","star"],a:"Campaign has 20 levels in 3 worlds. Ranges grow to 1500. Levels 7, 14 and 20 are card battles. Clear a level to unlock the next and earn stars. Tap PLAY on Home to continue.",u:"Campaign mein 3 worlds ke 20 levels hain. Range 1500 tak jati hai. Levels 7, 14 aur 20 par boss se cards khel ke jeeto. Level jeeto to agla khulta hai aur stars milte hain. Home par PLAY dabao."},
+ {k:["campaign","world","stars","star"],a:"100 levels, 11 worlds. Beat the boss at the end of each world. Arcade trials start after level 20. Tap the world name on Map to travel. Clear every level in a world and claim its chest.",u:"11 worlds mein 100 levels hain. Har world ke end pe boss hai aur 20 ke baad arcade trials bhi hain. Map pe world ka naam tap karke world badlo. Saare levels clear karke chest kholo."},
  {k:["difficulty","easy","medium","hard","expert","range","tries","attempt","chances"],a:"Classic ranges: Easy 1-50 (10 tries), Medium 1-100 (8 tries), Hard 1-500 (10 tries), Expert 1-1000 (10 tries). Harder ranges give more coins, XP and points.",u:"Classic ranges: Easy 1-50 (10 tries), Medium 1-100 (8 tries), Hard 1-500 (10 tries), Expert 1-1000 (10 tries). Mushkil range mein zyada coins, XP aur points."},
  {k:["account","sign in","signin","login","log in","sync","email","verify","username","cloud","register"],a:"Sign in to keep coins, progress and stats on every device. You need a unique username and a verified email. On a new device your latest cloud data loads when you log in.",u:"Sign in karo to coins, progress aur stats har device par milte hain. Unique username aur verified email chahiye. Naye device par login karte hi latest cloud data load hota hai."},
  {k:["backup","restore","save file","export","import","transfer"],a:"In Settings, use Save file to export your progress to a file and Restore to load it back.",u:"Settings mein Save file se progress file mein save hota hai aur Restore se wapas aata hai."},
@@ -2924,7 +2923,7 @@ var GKB=[
  {k:["code breaker","bulls","cows","bull and cow","4 digit","mastermind"],a:"Code Breaker: crack a secret code of 4 different digits in 10 tries. Bulls are right digits in the right place, cows are right digits in the wrong place. Use each answer to rule digits in or out.",u:"Code Breaker mein 4 alag digits ka secret code 10 tries mein todna hai. Bull yaani sahi digit sahi jagah, cow yaani sahi digit ghalat jagah. Har jawab se digits nikalte jao."},
  {k:["spin","lucky","free coins"],a:"Daily Spin: one free spin every day on Home, in the Daily Quests card. It gives 10 to 250 coins.",u:"Daily Spin: Home par Daily Quests card mein roz ek free spin milta hai. 10 se 250 coins tak."},
  {k:["bomb","boom","bam"],a:"Bomb: a bomb hides in the range. You and the AI take turns picking safe numbers, and every safe pick shrinks the range. Whoever picks the bomb loses. The coach shows the best pick.",u:"Bomb mein range ke andar bomb chhupa hai. Aap aur AI bari bari safe number chunte ho, jo bomb chune wo haar jata hai. Coach behtareen pick batata hai."},
- {k:["mode","modes","game type"],a:"Modes: Classic, Timed Rush (3 locks in 60 seconds), Zen (practice), AI Duel (race the AI), Reverse (the AI hunts your number), Survival (3 lives), Hot & Cold (no higher/lower), Detective (clues), Bomb (do not pick the bomb), Daily Challenge (1-200, 8 tries) and Campaign (20 levels). Ask about any of them.",u:"Modes: Classic, Timed Rush (60 second), Zen (practice), AI Duel (AI se race), Reverse (AI aapka number dhoondta hai), Survival (3 lives), Hot & Cold, Detective, Bomb, Daily Challenge (1-200, 8 tries) aur Campaign (20 levels). Kisi ke baare mein poochho."},
+ {k:["mode","modes","game type"],a:"Modes: Classic, Timed Rush (3 locks in 60 seconds), Zen (practice), AI Duel (race the AI), Reverse (the AI hunts your number), Survival (3 lives), Hot & Cold (no higher/lower), Detective (clues), Bomb (do not pick the bomb), Daily Challenge (1-200, 8 tries) and Campaign (100 levels). Ask about any of them.",u:"Modes: Classic, Timed Rush (60 second), Zen (practice), AI Duel (AI se race), Reverse (AI aapka number dhoondta hai), Survival (3 lives), Hot & Cold, Detective, Bomb, Daily Challenge (1-200, 8 tries) aur Campaign (100 levels). Kisi ke baare mein poochho."},
  {f:"tip",k:["tip","tips","advice","trick","tricks","help me win","how to win","kaise jeet","jeetne","jeetna","salah"]},
  {k:["strategy","binary","middle","best way","method","technique","tarika","approach"],a:"Binary search: always guess the middle of what is left. 1 to 100 takes at most 7 guesses and 1 to 1000 takes 10. Turn on Smart Coach to see the middle number until it becomes a habit.",u:"Hamesha bachi range ka beech wala number guess karo. 1 se 100 mein zyada se zyada 7 guesses, 1 se 1000 mein 10. Smart Coach on rakho, wo beech ka number dikhata hai."},
  {k:["how to play","how do i play","how does","rules","rule","kaise khel","khelna","khelte","khel","goal","objective","what is this game","instructions","how to use","game kya","guess","start"],a:"Pick a number on the keypad and press Guess. The game says go higher (up arrow) or go lower (down arrow). Find the secret before your tries run out. Start with the middle of the range, then keep halving.",u:"Keypad se number chuno aur Guess dabao. Game batata hai higher (upar teer) ya lower (neeche teer) jao. Tries khatam hone se pehle secret number dhoondo. Range ke beech se shuru karo aur aadha karte jao."}
@@ -3005,7 +3004,7 @@ var TUT=[["Welcome to Number Quest!","I am thinking of a secret number. Guess it
 ["Win coins, XP and ranks","Winning earns points, coins and XP. Spend coins on power-ups like Parity, Narrow and Reveal, and on themes in the Shop. Win streaks pay a combo bonus."],
 ["Arcade","Fight monsters, fly a rocket, link gems or test your memory. Try Daily Mix for three short games, or pass your phone to a friend in Versus."],
 ["Sky Run","Tap numbers to hunt for stars. A wrong guess rules out a whole group of tiles. Find the star in three taps or less to build a chain."],
-["More modes to explore","Race the clock in Timed Rush, duel the AI, survive growing ranges, crack codes in Code Breaker, play the 20-level Campaign — or invite friends to an online room. Daily Quests and the Daily Spin give free coins every day."]];
+["More modes to explore","Race the clock in Timed Rush, duel the AI, survive growing ranges, crack codes in Code Breaker, play the 100-level Campaign — or invite friends to an online room. Daily Quests and the Daily Spin give free coins every day."]];
 var tutStep=0;
 $("tourBtn").addEventListener("click",function(){$("infoOverlay").classList.remove("show");showTut(0);});
 function showTut(step){
@@ -3043,7 +3042,7 @@ $("tutSkipBtn").addEventListener("click",endTut);
     }
   });
 })();
-loadSaved(); updateHUD(); renderHome(); renderLevels(); syncSettingsUI(); newGame();
+loadSaved(); updateHUD(); renderHome(); renderLevels(true); syncSettingsUI(); newGame();
 // Keep the first visit playable. The illustrated tour is available from Settings.
 $("giftOpen").addEventListener("click",offerReward);
 $("giftClose").addEventListener("click",function(){$("rewardOverlay").classList.remove("show");});
@@ -3051,5 +3050,6 @@ if(acct)cloudSync();
 </script>
 <script src="sky-run.js"></script>
 <script src="arcade.js"></script>
+<script src="mobile.js"></script>
 </body>
 </html>

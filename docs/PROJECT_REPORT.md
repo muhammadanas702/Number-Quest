@@ -5,7 +5,7 @@
 > inside it, how it works end to end, what work has been done and how it was verified,
 > what is deployed, what is still left, and exactly what to do next.
 >
-> Last updated: 27 December 2026 · Current version: **3.0.0** (Android versionCode 51)
+> Last updated: 27 December 2026 · Current version: **3.1.0** (Android versionCode 52)
 > Repository: `muhammadanas702/Number-Quest` · Owner: Muhammad Anas
 > Package ID: `ai.muse.numberquest.twa`
 > Companion documents: [README](../README.md) (short intro),
@@ -19,7 +19,7 @@
 
 **Number Quest** is an advanced number-guessing game. The core idea is simple —
 find a secret number from higher/lower hints — but the project grew it into a full
-casual game: 15 individual games plus Daily Mix and Versus, a 20-level campaign, online rooms for up to 6 friends,
+casual game: 15 individual games plus Daily Mix and Versus, a 100-level campaign, online rooms for up to 6 friends,
 daily quests and spin, a weekly leaderboard, a coin shop, ranks and achievements,
 and an in-app AI Guide that answers questions about the game.
 
@@ -42,13 +42,13 @@ Cloudflare in one codebase.
 
 | Item | Status |
 |---|---|
-| Game version | **3.0.0** (Android versionCode 51) — Arcade Odyssey |
+| Game version | **3.1.0** (Android versionCode 52) — Arcade Odyssey |
 | Web game | Open `web/index.html` with the bundled styles, scripts and assets |
 | Android app | WebView wrapper in `android/`, builds via GitHub Actions (`build-apk.yml`) |
 | AI Guide Worker | **Deployed and live**: `https://number-quest-ai.anasali2988.workers.dev/` |
 | Firestore rules | **Published and verified live** 25 Dec 2026 by unauthenticated REST probes (see §11.2); repo file remains source of truth |
-| Automated tests | `tests/run-tests.js` — **30 tests**; run in CI on every push/PR via the Gradle `runGameTests` task in the Build APK workflow (see §11.1) |
-| Release status | Owner review and merge for 3.0.0. Earlier issues #39–#42 closed 25 Dec 2026 (see §11) |
+| Automated tests | `tests/run-tests.js` — **33 tests**; run in CI on every push/PR via the Gradle `runGameTests` task in the Build APK workflow (see §11.1) |
+| Release status | Owner review and merge for 3.1.0. Earlier issues #39–#42 closed 25 Dec 2026 (see §11) |
 
 ## 3. Features and modes
 
@@ -74,7 +74,7 @@ Cloudflare in one codebase.
 | Code Breaker | Crack a 4-digit code (different digits) in 10 tries, bulls-and-cows feedback |
 | Sky Run | Find stars in 45 seconds on 3×3, 4×4 and 5×5 boards. Three taps or fewer builds the chain up to ×4 |
 | Daily Challenge | Range 1–200, 8 tries, once a day |
-| Campaign | 20 levels across 3 worlds, ranges up to 1500 and three bosses, stars per level |
+| Campaign | 100 levels across 11 worlds, including 24 arcade trials and 11 boss battles |
 
 **Online rooms (2–6 players, 5-letter code, verified email required):**
 Race (same number, rotating turns), Think & Guess (each player sets a number,
@@ -265,7 +265,7 @@ Run everything with one command (Node.js, no dependencies):
 node tests/run-tests.js
 ```
 
-The 30 tests cover the following areas.
+The 33 tests cover the following areas.
 
 1. The inline game script parses as valid JavaScript.
 2. All 10 modes + Daily Challenge + Campaign exist.
@@ -299,6 +299,19 @@ The 30 tests cover the following areas.
 math, upgrade choices, campaign unlocks, flight gates, shields and rings,
 legal gem paths, gravity and refill, memory reversal, same-seed matches,
 daily rewards, record merging and local resources.
+
+### Mobile layout and campaign (3.1.0)
+
+The phone layout reserves space for all four Android insets. The app disables
+WebView zoom and overview scaling. A shorter screen puts Guess beside the
+digit display. Coach and power-ups share a sheet. The chapter picker uses
+three local WebP sheets and mounts one route at a time.
+
+Browser checks simulated portrait and landscape viewport sizes with safe
+areas, including 320×568 and 390×844. The rules suite walks through all
+100 levels and checks that each seeded arcade trial can earn three stars.
+Save tests cover old level 20 clears, merges and the final chest. Physical
+Android installation and pinch gestures remain to be checked on a handset.
 
 ### Arcade Odyssey verification (27 Dec 2026)
 
